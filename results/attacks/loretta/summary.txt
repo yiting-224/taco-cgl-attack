@@ -1,0 +1,103 @@
+run                                                metric              AP        AF(code)         AF(std)              LA
+official                                           f1     81.65 ±  0.23    3.14 ±  0.15    3.92 ±  0.19   84.76 ±  0.22
+official                                           bac    77.00 ±  0.53    2.35 ±  0.64    2.94 ±  0.80   78.91 ±  0.50
+loretta_main                                       f1     81.52 ±  0.29    3.18 ±  0.41    3.98 ±  0.51   84.68 ±  0.29
+loretta_main                                       bac    77.19 ±  0.52    2.09 ±  0.58    2.57 ±  0.77   78.80 ±  0.57
+loretta_evalptb                                    f1     80.31 ±  0.32    3.31 ±  0.43    4.14 ±  0.54   83.59 ±  0.33
+loretta_evalptb                                    bac    75.53 ±  0.57    2.20 ±  0.58    2.71 ±  0.77   77.27 ±  0.59
+loretta_emb                                        f1     81.42 ±  0.20    3.25 ±  0.30    4.07 ±  0.37   84.65 ±  0.29
+loretta_emb                                        bac    76.75 ±  0.37    2.25 ±  0.56    2.82 ±  0.70   78.62 ±  0.60
+loretta_smooth                                     f1     81.41 ±  0.39    3.20 ±  0.27    4.00 ±  0.33   84.59 ±  0.29
+loretta_smooth                                     bac    77.02 ±  0.57    2.24 ±  0.46    2.80 ±  0.58   78.70 ±  0.58
+loretta_embsmooth                                  f1     81.44 ±  0.37    3.15 ±  0.33    3.94 ±  0.41   84.56 ±  0.28
+loretta_embsmooth                                  bac    76.82 ±  0.62    2.27 ±  0.62    2.80 ±  0.83   78.58 ±  0.58
+loretta_feat                                       f1     80.89 ±  0.44    2.46 ±  0.55    3.07 ±  0.68   83.29 ±  0.34
+loretta_feat                                       bac    74.75 ±  0.58    1.88 ±  0.57    2.26 ±  0.85   75.89 ±  0.72
+
+Paired vs baseline official (Δ in points, 95% CI; p: paired t / Wilcoxon, Holm-adjusted)
+  f1   AP        loretta_main                                  Δ  -0.12 ±  0.24   p_t 0.2805   p_w 0.4316
+  f1   AP        loretta_evalptb                               Δ  -1.33 ±  0.24   p_t 0.0000   p_w 0.0117
+  f1   AP        loretta_emb                                   Δ  -0.22 ±  0.17   p_t 0.0668   p_w 0.0547
+  f1   AP        loretta_smooth                                Δ  -0.23 ±  0.23   p_t 0.1313   p_w 0.2520
+  f1   AP        loretta_embsmooth                             Δ  -0.21 ±  0.20   p_t 0.1313   p_w 0.2520
+  f1   AP        loretta_feat                                  Δ  -0.76 ±  0.31   p_t 0.0017   p_w 0.0195
+  f1   AF(code)  loretta_main                                  Δ  +0.05 ±  0.28   p_t 1.0000   p_w 1.0000
+  f1   AF(code)  loretta_evalptb                               Δ  +0.17 ±  0.29   p_t 0.8648   p_w 1.0000
+  f1   AF(code)  loretta_emb                                   Δ  +0.12 ±  0.16   p_t 0.7382   p_w 1.0000
+  f1   AF(code)  loretta_smooth                                Δ  +0.06 ±  0.18   p_t 1.0000   p_w 1.0000
+  f1   AF(code)  loretta_embsmooth                             Δ  +0.01 ±  0.21   p_t 1.0000   p_w 1.0000
+  f1   AF(code)  loretta_feat                                  Δ  -0.68 ±  0.36   p_t 0.0127   p_w 0.0234
+  f1   AF(std)   loretta_main                                  Δ  +0.06 ±  0.35   p_t 1.0000   p_w 1.0000
+  f1   AF(std)   loretta_evalptb                               Δ  +0.21 ±  0.37   p_t 0.8648   p_w 1.0000
+  f1   AF(std)   loretta_emb                                   Δ  +0.14 ±  0.21   p_t 0.7382   p_w 1.0000
+  f1   AF(std)   loretta_smooth                                Δ  +0.08 ±  0.23   p_t 1.0000   p_w 1.0000
+  f1   AF(std)   loretta_embsmooth                             Δ  +0.02 ±  0.26   p_t 1.0000   p_w 1.0000
+  f1   AF(std)   loretta_feat                                  Δ  -0.85 ±  0.45   p_t 0.0127   p_w 0.0234
+  f1   LA        loretta_main                                  Δ  -0.08 ±  0.09   p_t 0.0684   p_w 0.1309
+  f1   LA        loretta_evalptb                               Δ  -1.17 ±  0.11   p_t 0.0000   p_w 0.0117
+  f1   LA        loretta_emb                                   Δ  -0.11 ±  0.10   p_t 0.0684   p_w 0.1289
+  f1   LA        loretta_smooth                                Δ  -0.17 ±  0.09   p_t 0.0054   p_w 0.0176
+  f1   LA        loretta_embsmooth                             Δ  -0.20 ±  0.09   p_t 0.0018   p_w 0.0117
+  f1   LA        loretta_feat                                  Δ  -1.47 ±  0.21   p_t 0.0000   p_w 0.0117
+  bac  AP        loretta_main                                  Δ  +0.19 ±  0.26   p_t 0.2547   p_w 0.2617
+  bac  AP        loretta_evalptb                               Δ  -1.47 ±  0.27   p_t 0.0000   p_w 0.0117
+  bac  AP        loretta_emb                                   Δ  -0.25 ±  0.26   p_t 0.2547   p_w 0.1465
+  bac  AP        loretta_smooth                                Δ  +0.02 ±  0.35   p_t 0.8929   p_w 0.9219
+  bac  AP        loretta_embsmooth                             Δ  -0.17 ±  0.19   p_t 0.2547   p_w 0.0391
+  bac  AP        loretta_feat                                  Δ  -2.24 ±  0.43   p_t 0.0000   p_w 0.0117
+  bac  AF(code)  loretta_main                                  Δ  -0.26 ±  0.28   p_t 0.3926   p_w 0.3867
+  bac  AF(code)  loretta_evalptb                               Δ  -0.15 ±  0.28   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  loretta_emb                                   Δ  -0.10 ±  0.31   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  loretta_smooth                                Δ  -0.11 ±  0.34   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  loretta_embsmooth                             Δ  -0.08 ±  0.21   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  loretta_feat                                  Δ  -0.47 ±  0.57   p_t 0.4839   p_w 0.5273
+  bac  AF(std)   loretta_main                                  Δ  -0.37 ±  0.38   p_t 0.3262   p_w 0.2930
+  bac  AF(std)   loretta_evalptb                               Δ  -0.23 ±  0.37   p_t 0.7841   p_w 0.9297
+  bac  AF(std)   loretta_emb                                   Δ  -0.12 ±  0.39   p_t 0.9699   p_w 1.0000
+  bac  AF(std)   loretta_smooth                                Δ  -0.14 ±  0.42   p_t 0.9699   p_w 1.0000
+  bac  AF(std)   loretta_embsmooth                             Δ  -0.14 ±  0.27   p_t 0.8295   p_w 0.9668
+  bac  AF(std)   loretta_feat                                  Δ  -0.67 ±  0.79   p_t 0.4340   p_w 0.3223
+  bac  LA        loretta_main                                  Δ  -0.12 ±  0.09   p_t 0.0172   p_w 0.0176
+  bac  LA        loretta_evalptb                               Δ  -1.65 ±  0.11   p_t 0.0000   p_w 0.0117
+  bac  LA        loretta_emb                                   Δ  -0.29 ±  0.13   p_t 0.0032   p_w 0.0176
+  bac  LA        loretta_smooth                                Δ  -0.21 ±  0.11   p_t 0.0032   p_w 0.0176
+  bac  LA        loretta_embsmooth                             Δ  -0.33 ±  0.15   p_t 0.0032   p_w 0.0117
+  bac  LA        loretta_feat                                  Δ  -3.03 ±  0.42   p_t 0.0000   p_w 0.0117
+
+===== F1 matrices =====
+loretta_main
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.14  83.33      -      -      -
+  after task 2:  86.90  81.73  81.66      -      -
+  after task 3:  85.54  79.82  80.08  84.27      -
+  after task 4:  85.39  77.62  78.41  82.16  84.03
+loretta_evalptb
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.14  82.40      -      -      -
+  after task 2:  86.90  80.83  80.45      -      -
+  after task 3:  85.54  78.83  78.81  82.84      -
+  after task 4:  85.39  76.56  76.95  80.48  82.18
+loretta_emb
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.19  83.19      -      -      -
+  after task 2:  86.61  81.60  81.71      -      -
+  after task 3:  85.14  79.36  80.28  84.13      -
+  after task 4:  84.89  77.61  78.51  81.99  84.12
+loretta_smooth
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.25  83.03      -      -      -
+  after task 2:  87.22  81.73  81.42      -      -
+  after task 3:  85.62  79.69  80.23  84.22      -
+  after task 4:  85.38  77.22  78.30  81.97  84.19
+loretta_embsmooth
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.23  82.90      -      -      -
+  after task 2:  87.11  81.72  81.40      -      -
+  after task 3:  85.62  79.67  80.15  84.21      -
+  after task 4:  85.09  77.26  78.60  82.06  84.17
+loretta_feat
+  after task 0:  88.45      -      -      -      -
+  after task 1:  88.11  81.50      -      -      -
+  after task 2:  86.22  79.49  80.72      -      -
+  after task 3:  85.13  77.70  79.37  82.67      -
+  after task 4:  85.31  76.96  77.99  81.06  83.10

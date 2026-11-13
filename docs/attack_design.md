@@ -46,7 +46,19 @@ T-SPEAR 原本針對 **CTDG 連結預測**：用預訓練的 TGN 代理模型，
 3. **候選規模與 Hungarian → 候選池 + 貪婪的 per-node cap。** 理由：任務動輒上萬節點，完整 product（如任務 3 約 2×10⁸ 對）不可行；T-SPEAR 本身也靠分 batch 縮小。我們改成：每任務抽一個候選池（隨機節點對，過抽 `--pool_factor` 倍），打分後**貪婪**由高分往下選，選到的邊若會讓任一端點的新增邊數超過 cap 就跳過。這直接實現「單節點擾動上限」約束，也等價於 Hungarian 想達到的分散效果。cap 預設為「平均每節點新增邊數」的數倍，可調。
 4. **輸出格式**：符合第 6 節。KDE 抽時間戳 / 邊特徵在此退化：快照內無連續時間戳，Kindle 邊也沒有邊特徵，故這兩步省略，僅保留「邊放進正確任務」。
 
-LoReTTA 部分待撰寫。
+### 3b. LoReTTA 的最小改動與理由
+
+LoReTTA（AAAI 2026，`../ref/LoReTTA/`）原本也針對 **CTDG 連結預測**，但和 T-SPEAR 不同的是它**不需要代理模型**（low-resource、surrogate-free），而是兩階段的結構投毒：
+
+1. **稀疏化（remove）**：`preprocess_data/sparsify_data.py` 的 `EL_sparsify`。用時間 PageRank / 結構重要度（`strategy` 可為 `tpr_remove`、`pagerank`、`degree`、`ts_tpr_remove_TER` 等）把邊排序，移除最重要的前 `(1-upto)` 比例。核心想法是**刪掉高影響力的邊**，直接破壞有用的結構。
+2. **替換（replace）**：`hh_attack_data*.py` 的 `add_negative_samples`。用被刪邊端點的度數缺額，透過 **Havel-Hakimi 度數保持圖**（`nx.*havel_hakimi_graph`）+ 時間窗取樣（`TemporalSampler`）重新接線，加回**數量相同**但連到不同、且原本不存在的 (u,v) 的邊。因為度數序列與時間分布都被保持，所以在「度分布」「時間分布」兩個不可察覺軸上幾乎不留痕跡，但實際連通性被打亂。
+
+移植到 TACO（快照圖節點分類）需要四項改動：
+
+1. **移除階段的重要度：時間邊排序 → 快照內的 PageRank 邊重要度。** 理由：TACO 的快照在單一任務內沒有更細的時間戳（只有年份粒度，見第 2 節），`ts_tpr_remove_*` 這類 timestamp 級策略無法對應。退化為 `EL_sparsify` 本身就提供的靜態結構策略：在任務 t 去重後的無向圖上算 PageRank，每條邊打分 s(u,i)=PR(u)+PR(i)，移除分數最高的前 k 條。這忠於「surrogate-free、刪高影響力邊」的核心。
+2. **替換階段：Havel-Hakimi + 時間窗 → 度數保持的 stub 重接線（configuration model）。** 理由：HH 圖加上 `create_node_mapping` 的淨效果，就是「讓每個被刪邊的節點，用**相同的度數缺額**重新接到別的節點」。在快照上我把它實作成等價、而且更直接保證度數守恒的做法：把每個端點依其被刪邊數放入 stub 清單，洗牌後兩兩配對，拒絕自環、已存在邊、重複邊，必要時重試。因為刪了 k 條無向邊 → 總 stub = 2k（偶數），每個節點恰好「失去 d 條、補回 d 條」，**全域度分布精確保持**。時間窗約束在快照上自動滿足：同任務的節點本就共享該任務的時間切片，只在任務內重接線即不跨任務。
+3. **surrogate-free，不用標籤。** 和 LoReTTA 一致：移除與替換都只用結構（PageRank、度數），不訓練代理、不看標籤。對節點分類造成的傷害是**附帶效果**：被刪的高 PageRank 邊多半是連接樞紐的同類邊（對分類有用），補回的隨機重接線在多類別圖上大多會變成跨類別邊，兩者合起來破壞訊息傳遞。這也是 LoReTTA 和 T-SPEAR 的關鍵差異——T-SPEAR 只加邊、會抬高度數（可被偵測），LoReTTA 刪＋補、度數守恒（更隱蔽），而且真的刪掉了有用結構。
+4. **預算與輸出**：每任務移除 k = round(rate · |E_t|) 條、再補回同樣 k 條（淨邊數不變），分母與 T-SPEAR、隨機對照相同，三者可逐任務對比。輸出符合第 6 節：`perturbation_log` 同時記 `removed`（被刪的 k 條）與 `added`（補回的 k 條）。
 
 ---
 
@@ -198,8 +210,8 @@ taco_official/data/kindle_<attack>_<設定>/
 
 | 項目 | 負責 | 狀態 |
 |---|---|---|
-| 第 1–3 節攻擊設計 | 研究者 + 指導教授 | 待撰寫 |
-| 攻擊實作（輸出第 6 節格式） | 研究者 | 待開始 |
+| 第 1–3 節 T-SPEAR + 3b 節 LoReTTA 攻擊設計 | 研究者 + 指導教授 | 完成 |
+| 攻擊實作（`attacks/tspear_cgl.py`、`attacks/loretta_cgl.py`，輸出第 6 節格式） | 研究者 | 完成，10-run 主實驗見 progress_notes 第 11–12 節 |
 | `train.py` 加 `--data_dir`、`--eval_data_dir`、`--defense` | Claude | 完成，已通過回歸與冒煙測試（見 progress_notes 第 9 節） |
 | `scripts/check_stealth.py` | Claude | 完成 |
 | `summarize_taco.py` 加成對檢定、Holm 校正、LA、`--matrix` | Claude | 完成 |

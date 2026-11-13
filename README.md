@@ -4,7 +4,7 @@
 
 > **目前狀態：** 原始 TACO 已在 Kindle（GCN，10 runs）上重現：F1-AP 81.65 ± 0.23（論文 82.97 ± 2.05），BACC-AP 77.00 ± 0.53（論文 76.43 ± 2.53）。
 >
-> 改良版 **T-SPEAR** 已移植到 TACO 的快照圖節點分類設定並完成 10-run 實驗（[結果](results/attacks/tspear/)）：在相同的 10% 加邊預算下，**訓練時投毒沒有造成災難性遺忘**（乾淨評估 F1-AP −0.26、AF +0.26，皆不顯著），與同預算隨機對照一致；而且其跨類別邊高度可被不可察覺性檢查偵測。LoReTTA 移植尚待進行。詳見 [docs/progress_notes.md](docs/progress_notes.md) 第 10–11 節。
+> 改良版 **T-SPEAR**（[結果](results/attacks/tspear/)）與 **LoReTTA**（[結果](results/attacks/loretta/)）都已移植到 TACO 的快照圖節點分類設定並各自完成 10-run 實驗。在相同的 10% 邊預算下，**兩者的訓練時投毒都沒有造成災難性遺忘**（乾淨評估 F1-AP 分別 −0.26 / −0.12、AF 分別 +0.26 / +0.05，皆不顯著），與同預算隨機對照一致。LoReTTA 透過刪高 PageRank 邊 + 度數保持重接線，隱蔽性遠勝 T-SPEAR（度分布 KS p = 1.0），但仍打不動 TACO。詳見 [docs/progress_notes.md](docs/progress_notes.md) 第 10–12 節。
 
 ## 參考論文與官方程式碼
 
