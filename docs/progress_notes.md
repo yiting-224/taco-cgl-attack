@@ -20,6 +20,7 @@
 | GCN / GAT / GIN 骨幹模型（DGL-free 移植） | 完成，已通過形狀測試 |
 | TACO 主框架（改用官方程式碼 + 最小修補） | 完成（2026-11-13） |
 | 重現原始 TACO（Kindle, GCN, 10 runs） | 完成，見第 6 節 |
+| 攻擊實驗設計文件 `docs/attack_design.md` | 部分完成：評估與防禦對照已寫；攻擊設計（第 1–3 節）待研究者撰寫（見第 8 節） |
 | 改良版 T-SPEAR / LoReTTA | **未完成** |
 | 實驗與結果 | **未完成** |
 
@@ -169,3 +170,16 @@ cd ../src
 DGLBACKEND=pytorch ../../.venv-taco/bin/python -W ignore train.py --Dataset kindle --method DYGRA --gnn GCN --reduction_rate 0.5 --buffer_size 200 --num_runs 10 --seed 0 --tag _official
 cd .. && ../.venv-taco/bin/python ../scripts/summarize_taco.py results/kindle/DYGRA_GCN_kindle_reduction_0.5_official_raw.pkl
 ```
+
+## 8. 攻擊設計文件（2026-11-13）
+
+### 8.1 完成項目
+- 建立 `docs/attack_design.md`，其中：
+  - 第 4 節「評估方式」已完成：實驗組與 tag、AP / AF 的兩種定義、weighted 與 macro F1 的差異、10 runs 成對檢定（t 檢定、Wilcoxon、Holm 校正）、區分「遺忘」與「當前任務變差」，以及不可察覺性的統計檢查（度分布 KS、端點年份卡方、特徵相似度、同質性等，以效果量為主）。
+  - 第 5 節「防禦對照」已完成：在 `train.py` 的 `combine_graph` 之前接入預設關閉的 `--defense`；三種防禦是特徵相似度過濾、嵌入相似度過濾（對應 T-SHIELD 的 cosine 變體）、時間平滑項（對應 T-SHIELD 的 temporal smoothness）；另外規劃了防禦在乾淨資料上的代價、過濾精確率與召回率、恢復比例，以及 16 組實驗格。
+  - 第 6 節「攻擊資料介面」：規定攻擊輸出的目錄格式與 `perturbation_log.pkl`，讓評估、防禦和攻擊實作彼此分開。
+
+### 8.2 困難：攻擊設計部分再次被中斷
+- 困難：撰寫第 1–3 節（威脅模型、四個約束在快照圖下的對應、兩種方法的改動）時，AI 助手在閱讀攻擊程式碼的過程中被安全機制中斷，情況和第 3.7 節相同。
+- 處理：助手沒有重新產生被中斷的內容。第 1–3 節只留下待回答的問題和官方程式碼位置，**由研究者依論文撰寫，並與指導教授討論後定稿**。
+- 分工：攻擊的核心設計與實作由研究者負責；助手負責和攻擊產生方式無關的部分，包括資料讀取介面、評估、統計檢定、不可察覺性量測與防禦對照。
