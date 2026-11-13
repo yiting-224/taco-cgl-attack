@@ -98,7 +98,11 @@
 
 - 圖很大（每個任務 1 萬到 7 萬條邊），p 值很容易就非常小。所以**以效果量（D、V、比例差）為主**，p 值為輔，並事先訂好門檻，例如 D < 0.05。
 - 「同類別邊的比例」和「端點特徵相似度」也是很多防禦用來偵測的訊號（見第 5 節）。如果這兩項的差異很明顯，防禦就容易奏效。這可以作為攻擊和防禦結果之間的連結。
-- 預計實作為 `scripts/check_stealth.py`：輸入兩個 graph pickle，輸出一列 CSV。
+- 已實作為 `scripts/check_stealth.py`：輸入乾淨與被修改的資料目錄，每個任務輸出一列到 `<ptb>/stealth.csv`。
+  - 所有統計都在「簡單無向圖」上計算（重複邊與反向邊合併、去掉自迴圈）。官方的 Kindle 圖有重複邊，例如任務 0 的 33,478 條有向邊中有 12,394 條重複。
+  - 新增與刪除的邊由兩張圖直接比對得出，**不依賴**攻擊自己寫的 `perturbation_log.pkl`。
+  - 有兩種比較：圖層級（乾淨圖對被修改圖），以及邊層級（新增的邊對乾淨的邊）。邊層級比較更敏感，因為圖層級的兩個樣本大部分是重疊的。
+- **檢查腳本的健全性測試**（隨機對照，rate 0.1、任務 1–4、seed 0）：新增的邊特徵 cosine 對乾淨邊 KS D = 0.38–0.43，新增邊的同質性 0.22–0.28（乾淨邊 0.90–0.93），整張圖的同質性下降約 6 個百分點，平均聚類係數從 0.30–0.38 降到 0.24–0.31。也就是說，隨機加邊在這些指標上很容易被看出來，檢查腳本確實分辨得出差異。
 
 ---
 
@@ -110,10 +114,13 @@
 
 ```
 g = g_list[train_slot]
-g = defense.apply(g, gcl.net, train_slot, args)   # 新增；--defense none 時直接回傳 g
+if defense.uses_filter(args):                         # 新增；--defense none 時不執行
+    g, st = defense.filter_edges(g, gcl.net, train_slot, args)   # 回傳過濾後的複本，g_list 不變
 er_buffer = gcl.update_er_buffer(g)
 combined_g, c2n, n2c = combine_graph(g, ...)
 ```
+
+評估迴圈改讀 `eval_g_list`。沒有 `--eval_data_dir` 時，它就是同一個 `g_list`，行為和官方相同。因為過濾回傳的是複本，評估用的圖不會被過濾。
 
 - 防禦程式碼放在新檔 `taco_official/src/defense.py`，`train.py` 只加一行呼叫和參數，並標記 `# [patch]`。新增參數 `--defense`，預設 `none`，即官方行為。
 - 防禦只處理「當前任務的新圖」。舊任務的資訊已經進入粗化圖 `coarsened_g`，在這裡不處理。
@@ -129,6 +136,8 @@ combined_g, c2n, n2c = combine_graph(g, ...)
 | 嵌入相似度過濾（T-SHIELD 類比） | `emb` | 用「訓練完上一個任務的模型」算節點隱藏表示，端點 cosine 低於門檻的邊移除。任務 0 沒有先前的模型，改用 `feat` 或不過濾 | T-SHIELD 的邊過濾 |
 | 嵌入過濾 + 時間平滑 | `emb+smooth` | 在上一列之外，訓練時加入平滑損失（見 5.3） | T-SHIELD 的 temporal smoothness |
 
+**Kindle 上特徵相似度過濾的限制**（2026-11-13 實測，乾淨圖）：節點特徵是書名在 457 個詞上的詞頻。每個任務有 15–20% 的節點特徵全零，20–33% 的邊至少有一端特徵全零（這些邊沒有定義相似度，實作上一律保留）。在有定義的邊中，45–60% 的 cosine 剛好等於 0，中位數只有 0–0.24。因此 `feat` 只要 τ > 0，就會刪掉大約一半的真實邊。它只能當作參考下限，主要的防禦對照是 `emb`。
+
 **T-SHIELD 原始作法**（依官方程式碼 `../ref/T-spear-shield/tatk/utils_train.py` 的 `robust_train_model_link_pred_v2`）：
 
 - 邊過濾：每個 batch 用受害模型自己的連結預測分數，sigmoid 低於門檻就移除。門檻隨 epoch 以 cosine 排程從 `threshold_s=0.6` 升到 `threshold_e=0.9`。另有 `cosine` 變體，改用端點嵌入的 cosine，門檻 0.5。
@@ -142,11 +151,13 @@ combined_g, c2n, n2c = combine_graph(g, ...)
 
 ### 5.3 時間平滑項如何接進 TACO
 
-- **h_before**：`train.py` 在每個任務結束、做粗化前，已經算出 `node_hidden_features`（全部 combined graph 節點的隱藏表示）。把它依 `c2n` 對應回原始節點 id（`node_idxs`）存起來，就不需要額外的前向傳播。
-- **h_now**：`observe()` 中，模型在當前 combined graph 上的隱藏表示。
-- **配對**：當前任務圖中「之前出現過」的節點（`new_nodes_mask` 為 False 的那些），以及它們在上一個任務所屬的超節點。
-- **損失**：L = CE + λ · mean_v [ −exp(−θ·Δt_v) · cos(h_now(v), h_before(v)) ]，Δt 以年為單位。
-- **實作方式**：在 `defense.py` 中繼承 `DYGRA_reservior`，覆寫 `observe()`，不修改 `gcl_methods.py` 原檔。
+實作時的定義（`defense.DYGRA_reservior_smooth`）：
+
+- **對象**：粗化後的超節點。下一個任務的 combined graph 中，前 Nc 個節點正好是上一個任務粗化出來的 Nc 個超節點（`combine_graph` 把新節點接在後面）。所以平滑項作用在這 Nc 個節點上，不必再透過 `c2n` 對應回原始節點。
+- **h_before**：`train.py` 在每個任務結束、做粗化前，已經算出 `node_hidden_features`。粗化矩陣 C（Nc × N）把多個節點合併成一個超節點，取 C 的二值化並逐列正規化後，h_before = C̄ · node_hidden_features，也就是每個超節點所含節點表示的平均。不需要額外的前向傳播。
+- **h_now**：`observe()` 中，模型在當前 combined graph 上前 Nc 個節點的隱藏表示（會多一次前向傳播，GCN 全圖計算的成本很小）。
+- **損失**：L = CE + λ · mean_j (1 − cos(h_now(j), h_before(j)))。T-SHIELD 的權重是 exp(−θ·Δt)，但在這裡每個超節點都恰好在「上一個任務」被嵌入過，Δt 全部等於 1，這個權重是常數，已經併入 λ，所以沒有 θ 參數。
+- **實作方式**：在 `defense.py` 中繼承 `DYGRA_reservior`，覆寫 `observe()`，不修改 `gcl_methods.py` 原檔。`train.py` 在粗化之後呼叫 `gcl.set_reference(C, node_hidden_features)`。
 - 這個平滑項的作用很接近 CGL 本身的「知識保留」正則化（例如 LwF 類方法），結果討論時可以一併說明。
 
 ### 5.4 防禦的評估
@@ -181,7 +192,10 @@ taco_official/data/kindle_<attack>_<設定>/
 |---|---|---|
 | 第 1–3 節攻擊設計 | 研究者 + 指導教授 | 待撰寫 |
 | 攻擊實作（輸出第 6 節格式） | 研究者 | 待開始 |
-| `train.py` 加 `--data_dir`、`--defense` | Claude | 可開始 |
-| `scripts/check_stealth.py` | Claude | 可開始 |
-| `summarize_taco.py` 加成對檢定與 Holm 校正 | Claude | 可開始 |
-| `defense.py`（feat / emb / smooth） | Claude | 可開始，可先用隨機對照資料測試 |
+| `train.py` 加 `--data_dir`、`--eval_data_dir`、`--defense` | Claude | 完成，已通過回歸與冒煙測試（見 progress_notes 第 9 節） |
+| `scripts/check_stealth.py` | Claude | 完成 |
+| `summarize_taco.py` 加成對檢定、Holm 校正、LA、`--matrix` | Claude | 完成 |
+| `defense.py`（feat / emb / smooth / emb+smooth） | Claude | 完成，已用隨機對照資料做冒煙測試 |
+| `scripts/make_random_perturbation.py`（同預算隨機對照） | Claude | 完成 |
+| 完整實驗：隨機對照 × 4 種防禦，10 runs | Claude | 待執行（約 2.8 小時） |
+| `--defense emb` 的 τ 掃描 | Claude | 待執行 |

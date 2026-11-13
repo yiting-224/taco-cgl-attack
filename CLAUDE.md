@@ -23,8 +23,11 @@
 
 - `taco_official/`：TACO 官方程式碼加最小修補。官方原樣在 commit `d887d0a`，之後的修補分開 commit，標記為 `# [patch]`。
   - `src/train.py` 新增的參數：`--fix_best`、`--fix_cast`（預設 0，即官方行為）、`--seed`、`--tag`。執行後會把 a[i][j][run] 矩陣存成 `results/kindle/*_raw.pkl`。
+  - 另有 `--data_dir`、`--eval_data_dir`（讀被修改的資料 / 指定評估用的圖）與 `--defense {none,feat,emb,smooth,emb+smooth}`（實作在 `src/defense.py`），全部預設為官方行為。
   - 資料在 `taco_official/data/kindle/`，是 DGL graph 的 pickle：`sub_graph_{t}_by_edges`、`mask_seed_{run}`、`statistics`。
-- `scripts/summarize_taco.py`：從 raw pkl 計算 AP / AF。AF 有兩種定義：官方程式碼版和標準版。
+- `scripts/summarize_taco.py`：從 raw pkl 計算 AP / AF / LA。AF 有兩種定義：官方程式碼版和標準版。`--baseline` 做成對檢定，`--matrix` 印出各任務矩陣。
+- `scripts/check_stealth.py`：不可察覺性統計。`scripts/make_random_perturbation.py`：同預算隨機對照資料，也是攻擊輸出格式的範例（見 `docs/attack_design.md` 第 6 節）。
+- `attacks/`：改良版攻擊，由研究者實作（見 `docs/progress_notes.md` 第 8.2、9.5 節）。
 - `data/prepare_kindle.py`、`taco/models.py`：早期的 DGL-free 移植。目前實驗不使用，以官方程式碼為準。
 - `../ref/`（不在 repo 內）：三篇論文的官方程式碼 clone。
 

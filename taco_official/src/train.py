@@ -20,6 +20,7 @@ import time
 from models import *
 from utils import *
 from gcl_methods import *
+import defense  # [patch] defense baselines, no-op with --defense none
 # from models_twp import get_model
 
 def run(args):
@@ -28,7 +29,12 @@ def run(args):
     hidden_dim = args.hidden_dim
     num_heads = args.num_heads
     num_runs = args.num_runs
-    datapath = f'../data/{args.Dataset}/'
+    datapath = args.data_dir or f'../data/{args.Dataset}/'  # [patch] --data_dir
+    eval_datapath = args.eval_data_dir or datapath  # [patch] --eval_data_dir (default: same graphs)
+    ptb_log = None  # [patch] attack's perturbation_log.pkl, used only for filter precision / recall
+    if os.path.exists(datapath + 'perturbation_log.pkl'):
+        ptb_log = pickle.load(open(datapath + 'perturbation_log.pkl', 'rb'))
+    defense_stats = []  # [patch]
     with open(datapath+'statistics', 'rb') as file:
         num_task, num_class = pickle.load(file)
     ave_test_acc, ave_test_bac, ave_test_f1 = 0.,0.,0.
@@ -61,6 +67,15 @@ def run(args):
                 g = g.to(device)
             g_list.append(g)
         input_dim = g.ndata['x'].size()[1]
+        # [patch] evaluation graphs: same objects as g_list unless --eval_data_dir points elsewhere
+        eval_g_list = g_list
+        if os.path.abspath(eval_datapath) != os.path.abspath(datapath):
+            eval_g_list = []
+            for time_slot in range(num_task):
+                with open(eval_datapath+f'sub_graph_{time_slot}_by_edges', 'rb') as file:
+                    ge = pickle.load(file)
+                ge.ndata['train_mask'], ge.ndata['valid_mask'], ge.ndata['test_mask'] = masks_supgraphs_list[time_slot]
+                eval_g_list.append(ge.to(device) if use_gpu else ge)
 
         if args.method == "DYGRA":
             gcl_method = DYGRA_reservior
@@ -68,6 +83,9 @@ def run(args):
             gcl_method = DYGRA_meanfeature
         elif args.method == "DYGRA_ringbuffer":
             gcl_method = DYGRA_ringbuffer
+        if defense.uses_smooth(args):  # [patch]
+            assert args.method == "DYGRA", '--defense *smooth is implemented for DYGRA only'
+            gcl_method = defense.DYGRA_reservior_smooth
 
         test_acc_list, test_bac_list, test_f1_list = [],[],[]
         num_test_list = []
@@ -87,6 +105,14 @@ def run(args):
         for train_slot in range(num_task):
             print ('train_slot:', train_slot)
             g = g_list[train_slot]
+            if defense.uses_filter(args):  # [patch] filtered copy for training only; g_list is untouched
+                g, st = defense.filter_edges(g, gcl.net, train_slot, args)
+                if ptb_log is not None and train_slot in ptb_log:
+                    st.update(defense.filter_precision_recall(st, ptb_log[train_slot].get('added')))
+                st['run'] = run
+                st.pop('removed_global', None)
+                defense_stats.append(st)
+                print('defense:', st)
             if args.nfp:
                 er_buffer = gcl.update_er_buffer(g)
             else:
@@ -128,14 +154,16 @@ def run(args):
             node_hidden_features = gcl.net(combined_g_copy, combined_g_copy.ndata['x']).detach()
             gcl.net.return_hidden = False
             coarsened_g, C, c2n, n2c = graph_coarsening(combined_g, node_hidden_features, c2n, n2c, 0.6, args.reduction_rate, replay_nodes, fix_cast=args.fix_cast)
+            if defense.uses_smooth(args):  # [patch] reference embeddings for the smoothness loss
+                gcl.set_reference(C, node_hidden_features)
 
             avg_test_acc, avg_test_bac, avg_test_f1 = 0., 0., 0.
             for test_slot in range(num_task):
                 # print ('test slot:', test_slot)
-                g = g_list[test_slot]
+                g = eval_g_list[test_slot]  # [patch] was g_list; identical unless --eval_data_dir
                 features = g.ndata['x']
-                if test_slot <= train_slot:
-                    labels = torch.max(g.ndata['y'],1).indices
+                if g.ndata['y'].dim() == 2:  # [patch] was `test_slot <= train_slot`; same result, but also
+                    labels = torch.max(g.ndata['y'],1).indices  # handles graphs not one-hot-ed by combine_graph
                 else:
                     labels = g.ndata['y']
                 test_mask = g.ndata['test_mask']
@@ -176,7 +204,8 @@ def run(args):
     f = open(result_path+f'{args.method}_{args.gnn}_{args.Dataset}_reduction_{args.reduction_rate}{args.tag}.csv', 'w')
     record_results(f, ave_test_acc_raw, ave_test_bac_raw, ave_test_f1_raw)
     # [patch] also dump the full a[i][j][run] matrices for our own metric computation
-    pickle.dump({'acc': ave_test_acc_raw, 'bac': ave_test_bac_raw, 'f1': ave_test_f1_raw, 'args': vars(args)},
+    pickle.dump({'acc': ave_test_acc_raw, 'bac': ave_test_bac_raw, 'f1': ave_test_f1_raw, 'args': vars(args),
+                 'defense_stats': defense_stats},
                 open(result_path + f'{args.method}_{args.gnn}_{args.Dataset}_reduction_{args.reduction_rate}{args.tag}_raw.pkl', 'wb'))
 
 
@@ -226,6 +255,9 @@ if __name__ == '__main__':
     parser.add_argument('--fix_cast', type=int, default=0, help='do not truncate coarsening weights to int32')
     parser.add_argument('--seed', type=int, default=-1, help='>=0: seed python/numpy/torch per run')
     parser.add_argument('--tag', type=str, default='')
+    parser.add_argument('--data_dir', type=str, default='', help='[patch] task graphs dir; default ../data/{Dataset}/')
+    parser.add_argument('--eval_data_dir', type=str, default='', help='[patch] graphs used for evaluation; default = data_dir')
+    defense.add_args(parser)  # [patch] --defense (default none) and its options
 
 
     args = parser.parse_args()
