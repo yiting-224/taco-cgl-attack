@@ -4,7 +4,9 @@ __pycache__/
 data/kindle/
 raw-data/
 *.log
-results/
+!results/taco_reproduction/*.log
+/results/*
+!/results/taco_reproduction/
 .vscode/
 taco_official/raw-data
 taco_official/data/

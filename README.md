@@ -2,7 +2,7 @@
 
 研究目標：以 TACO（NeurIPS 2024）為持續圖學習（CGL）基底，評估 CTDG 投毒攻擊（T-SPEAR, AAAI 2024；LoReTTA, AAAI 2026）移植到 CGL 後，能否造成災難性遺忘。
 
-> **目前狀態：前期建置階段。** 只完成資料前處理與骨幹模型；TACO 主框架、攻擊、實驗與結果都還沒做。詳見 [docs/progress_notes.md](docs/progress_notes.md)。
+> **目前狀態：** 原始 TACO 已在 Kindle（GCN，10 runs）上重現：F1-AP 81.65 ± 0.23（論文 82.97 ± 2.05），BACC-AP 77.00 ± 0.53（論文 76.43 ± 2.53）。攻擊部分尚未實作。詳見 [docs/progress_notes.md](docs/progress_notes.md)。
 
 ## 參考論文與官方程式碼
 
@@ -15,6 +15,9 @@
 ## 目前內容
 
 ```
+taco_official/           TACO 官方程式碼 + 最小修補（diff 見 commit 歷史）
+scripts/summarize_taco.py 由原始結果矩陣計算 AP / AF
+results/taco_reproduction/ 重現實驗的原始結果與 log
 data/prepare_kindle.py   TACO Kindle 前處理（三個步驟合併；不依賴 DGL）
 taco/models.py           GCN / GAT / GIN，純 PyTorch 重寫（對應 TACO src/models.py）
 docs/progress_notes.md   進度、困難與解決方案（報告用）
@@ -29,6 +32,10 @@ docs/progress_notes.md   進度、困難與解決方案（報告用）
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python torch numpy scipy scikit-learn nltk pandas matplotlib
 ```
+
+## TACO 官方程式碼環境（.venv-taco）
+
+Python 3.11、`torch==2.4.0`（PyPI，CUDA 12.1）、DGL 2.4.0 cu121（conda 頻道 `dglteam/label/th24_cu121` 的套件，解壓後放進 venv），以及 `numpy<2`、scipy、pygsp、quadprog、sortedcontainers、scikit-learn、nltk。安裝細節見進度筆記第 7.1–7.2 節。
 
 ## 資料
 

@@ -18,7 +18,8 @@
 | 建立 Python 3.12 + PyTorch（CUDA）環境 | 完成 |
 | Kindle 前處理腳本（DGL-free 移植） | 完成，已實際執行（見第 5 節） |
 | GCN / GAT / GIN 骨幹模型（DGL-free 移植） | 完成，已通過形狀測試 |
-| TACO 粗化（RePro）、合併圖、NFP、訓練流程 | **未完成** |
+| TACO 主框架（改用官方程式碼 + 最小修補） | 完成（2026-11-13） |
+| 重現原始 TACO（Kindle, GCN, 10 runs） | 完成，見第 6 節 |
 | 改良版 T-SPEAR / LoReTTA | **未完成** |
 | 實驗與結果 | **未完成** |
 
@@ -67,8 +68,8 @@
 
 ## 4. 後續工作
 
-1. 完成 TACO 主框架：RePro 粗化、combine_graph、NFP reservoir buffer、訓練與評估（指標：AP、AF；BACC、F1）。
-2. 先重現原始 TACO 在 Kindle 上的結果，和論文數字對照，確認移植正確。
+1. ~~完成 TACO 主框架~~（已完成，改用官方程式碼）
+2. ~~重現原始 TACO 在 Kindle 上的結果~~（已完成，見第 6 節）
 3. 定義 CGL 版本的威脅模型與不可察覺約束，再實作兩種改良版攻擊。
 4. 跑三組實驗（clean / T-SPEAR / LoReTTA），每組多個 seed，整理成表格和圖。
 5. 評估是否補上 ACM / DBLP 資料集。
@@ -92,3 +93,79 @@
 每個任務的新節點依 3 : 2 : 5 切成 train / valid / test，共產生 10 組 seed 的 mask。
 
 注意：nltk 的 punkt 分詞模型沒有安裝，腳本自動改用 regex 分詞，詞彙表可能和原論文略有差異；之後重現 TACO 結果時需要一併確認。
+
+
+## 6. 原始 TACO 重現結果（2026-11-13）
+
+### 6.1 作法
+- 第 3.7 節提到的中斷之後，**改用 TACO 官方程式碼**（`taco_official/`），只做讓它能執行的最小修補，不再自行重寫粗化模組。這樣也最忠於原論文。
+- repo 的 commit 歷史分成三段，可以清楚對照：
+  1. `d887d0a`：官方原始碼，未修改
+  2. `c822617`：相容性修補，以及預設關閉的 bug 修正開關
+  3. scipy 相容性修補
+- 設定：Kindle、GCN、`--method DYGRA`、reduction rate 0.5、buffer 200、50 epochs、lr 0.01、hidden 48、10 runs（mask seed 0–9，`--seed 0`）。這些都是官方預設值，也和論文一致。
+- 每個 run 約 2 分鐘（RTX 3050），10 runs 約 21 分鐘。
+
+### 6.2 結果（mean ± std，10 runs，單位 %）
+
+| 設定 | F1-AP ↑ | F1-AF ↓ | BACC-AP ↑ | BACC-AF ↓ |
+|---|---|---|---|---|
+| 論文 Table 1 / App. D.1 | 82.97 ± 2.05 | 4.91 ± 1.90 | 76.43 ± 2.53 | 6.31 ± 2.50 |
+| **官方程式碼原樣**（本研究的 clean baseline） | **81.65 ± 0.23** | **3.14 ± 0.15** | **77.00 ± 0.53** | **2.35 ± 0.64** |
+| + 修正 best-model 選擇（`--fix_best 1`） | 81.77 ± 0.35 | 2.88 ± 0.37 | 77.14 ± 0.64 | 2.01 ± 0.62 |
+| + 再修正 int32 截斷（`--fix_best 1 --fix_cast 1`） | 82.25 ± 0.42 | 1.99 ± 0.46 | 77.98 ± 0.54 | 1.16 ± 0.45 |
+
+表中的 AF 依照官方程式碼的定義計算：每個任務歷次最佳值減去最後值，再對全部 T 個任務取平均。另一種常見的標準定義只取 i ≥ j 的歷次最佳、對前 T−1 個任務平均，算出來的官方原樣 F1-AF 是 3.92 ± 0.19，詳見 `scripts/summarize_taco.py`。
+
+各任務 F1 矩陣（官方原樣，10 runs 平均；第 i 列 = 訓練完任務 i 後，在各任務測試集上的 F1）：
+
+| 訓練完 | T0 | T1 | T2 | T3 | T4 |
+|---|---|---|---|---|---|
+| 任務 0 | 90.10 | | | | |
+| 任務 1 | 89.18 | 83.51 | | | |
+| 任務 2 | 87.15 | 82.19 | 81.80 | | |
+| 任務 3 | 85.88 | 79.95 | 80.33 | 84.32 | |
+| 任務 4 | 85.59 | 78.08 | 78.45 | 82.04 | 84.07 |
+
+### 6.3 判讀
+- **AP 成功重現**：F1-AP 81.65 和論文 82.97 相差 1.3 個百分點，落在論文 1 個標準差以內；BACC-AP 77.00 甚至略高於論文的 76.43。
+- **AF 比論文低**：F1-AF 3.14 對論文 4.91，BACC-AF 2.35 對論文 6.31。可能原因如下，目前尚未驗證：
+  1. 論文寫的是 **macro F1**，但官方程式碼 `utils.evaluate` 算的是 **weighted F1**（`average='weighted'`），論文的 F1 數字可能來自別的版本的程式碼。
+  2. 論文沒有公布 AF 的確切公式，用不同定義算出的數值不同（見 6.2 的說明）。
+  3. 套件版本差異：DGL 2.4 / PyTorch 2.4，論文是 DGL 0.9.1 / PyTorch 1.12.1。
+- **標準差明顯比論文小**（0.2–0.6 對 2 左右）：本研究固定了 `--seed 0` 和 mask seed；論文的 mask 產生與訓練都沒有設定 seed。
+- **兩個 bug 修正都會讓 TACO 表現更好**：修正 int32 截斷後，F1-AF 從 3.14 降到 1.99。但為了忠於原論文，**後續攻擊實驗的 clean baseline 採用「官方程式碼原樣」這一列**，修正版只作為補充對照。
+
+## 7. 本階段新增的困難與解決方案
+
+### 7.1 DGL 安裝
+- 困難：DGL 官方的 wheel 站 `data.dgl.ai` 一直 TLS 握手失敗（`SSL_ERROR_SYSCALL`）；PyPI 上的 Linux 版 DGL 只有 CPU 版。
+- 解決：從 anaconda.org 的 `dglteam/label/th24_cu121` 頻道下載 `dgl-2.4.0.th24.cu121-py311` conda 套件，解壓後直接放進 venv 的 site-packages，再搭配 PyPI 的 `torch==2.4.0`（本身就是 CUDA 12.1 版）。
+
+### 7.2 PyTorch 安裝
+- 困難：從 `download.pytorch.org` 下載 NVIDIA 相依套件時反覆 TLS 斷線；另外安裝 `torchdata` 時被自動升級成不相容的 torch 2.15。
+- 解決：改從 PyPI 安裝 `torch==2.4.0`，並移除 `torchdata`（TACO 不需要它）。
+
+### 7.3 官方程式碼的其他問題（都已記錄在 commit 中）
+| 檔案 | 問題 | 處理 |
+|---|---|---|
+| `1-build_graph.py` | 沒有 import `torch` / `dgl` | 補上 import |
+| `1-build_graph.py` | 迴圈跑 `range(6)`，第 6 年沒有書，空 tensor 當 index 會崩潰 | 不修。崩潰發生在任務 0–4 都存好之後，不影響結果 |
+| `3-generate_random_masks.py` | 產生了 mask 卻沒有存檔，`train.py` 讀不到 | 補上存檔，並固定 seed |
+| `train.py` | `else if` 語法錯誤 | 改成 `elif` |
+| `train.py` | `best_bac` 從不更新，實際存的是最後一個 epoch | 加開關 `--fix_best`，預設關閉 |
+| `utils.py` `csr2tensor` | 把粗化權重 sqrt(d/Σd) 轉成 int32，被合併的超節點特徵與標籤全部變成 0 | 加開關 `--fix_cast`，預設關閉 |
+| `coarsening_utils.py` | `np.int` 在新版 numpy 已移除 | 改成 `int` |
+| `graph_utils.py` | `sp.newaxis` 在新版 scipy 已移除 | 改成 `np.newaxis` |
+| `utils.evaluate` | 算的是 weighted F1，論文寫 macro F1 | 不修，記錄為和論文的差異 |
+
+### 7.4 重現流程
+```bash
+cd taco_official/kindle-data-preprocessing
+DGLBACKEND=pytorch ../../.venv-taco/bin/python 1-build_graph.py
+DGLBACKEND=pytorch ../../.venv-taco/bin/python 2-get_largest_connected_component.py
+DGLBACKEND=pytorch ../../.venv-taco/bin/python 3-generate_random_masks.py
+cd ../src
+DGLBACKEND=pytorch ../../.venv-taco/bin/python -W ignore train.py --Dataset kindle --method DYGRA --gnn GCN --reduction_rate 0.5 --buffer_size 200 --num_runs 10 --seed 0 --tag _official
+cd .. && ../.venv-taco/bin/python ../scripts/summarize_taco.py results/kindle/DYGRA_GCN_kindle_reduction_0.5_official_raw.pkl
+```
