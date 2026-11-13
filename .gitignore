@@ -7,6 +7,8 @@ raw-data/
 !results/taco_reproduction/*.log
 /results/*
 !/results/taco_reproduction/
+!/results/random_control/
+!results/random_control/logs/*.log
 .vscode/
 taco_official/raw-data
 taco_official/data/

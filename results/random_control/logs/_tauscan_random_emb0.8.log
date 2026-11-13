@@ -1,0 +1,19 @@
+2026-11-13 16:05:48,884:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:06:00,590:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:06:31,336:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:07:16,003:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+train_slot: 0
+defense: {'task': 0, 'mode': 'skip', 'removed': 0, 'num_edges': 33478, 'run': 0}
+0.6567603333022437 0.5382085208497531
+train_slot: 1
+defense: {'task': 1, 'mode': 'emb', 'removed': 2562, 'num_edges': 39718, 'removed_undirected': 1203, 'added_undirected': 1380, 'tp': 485, 'precision': 0.4031587697423109, 'recall': 0.35144927536231885, 'run': 0}
+0.7524032027184093 0.6732180531924841
+train_slot: 2
+defense: {'task': 2, 'mode': 'emb', 'removed': 11444, 'num_edges': 104604, 'removed_undirected': 5373, 'added_undirected': 3820, 'tp': 1768, 'precision': 0.3290526707612135, 'recall': 0.46282722513089003, 'run': 0}
+0.8022956045364646 0.7436758424299602
+train_slot: 3
+defense: {'task': 3, 'mode': 'emb', 'removed': 29748, 'num_edges': 192344, 'removed_undirected': 14222, 'added_undirected': 7222, 'tp': 4000, 'precision': 0.28125439459991564, 'recall': 0.5538631957906397, 'run': 0}
+0.823428789948198 0.7719652878494132
+train_slot: 4
+defense: {'task': 4, 'mode': 'emb', 'removed': 25204, 'num_edges': 122742, 'removed_undirected': 12315, 'added_undirected': 5012, 'tp': 2520, 'precision': 0.2046285018270402, 'recall': 0.5027932960893855, 'run': 0}
+0.8115272206376603 0.7549044298794241

@@ -1,0 +1,13 @@
+emb filter threshold scan: 1 run (mask seed 0, --seed 0), 50 epochs, eval on clean graphs
+random data = kindle_random_r0.1_t1234_s0; removal % over tasks 1-4 (task 0 skipped by --def_t0 none)
+ tau data    F1-AP BACC-AP removed%   prec recall
+ 0.6 clean   82.30   78.02      1.1    nan    nan
+ 0.6 random  81.83   77.02      3.1  0.453  0.183
+ 0.7 clean   81.93   77.04      2.8    nan    nan
+ 0.7 random  81.81   76.75      6.7  0.359  0.307
+ 0.8 clean   81.76   76.40      8.3    nan    nan
+ 0.8 random  81.15   75.49     15.0  0.265  0.503
+ 0.9 clean   81.56   75.88     25.5    nan    nan
+ 0.9 random  81.17   74.97     35.2  0.177  0.773
+
+chosen tau = 0.7: largest tau removing <= ~10% of the edges the defender actually sees (random: 6.7%; 0.8 -> 15.0%)

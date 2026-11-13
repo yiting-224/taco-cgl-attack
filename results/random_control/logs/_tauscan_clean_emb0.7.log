@@ -1,0 +1,15 @@
+train_slot: 0
+defense: {'task': 0, 'mode': 'skip', 'removed': 0, 'num_edges': 33478, 'run': 0}
+0.6567603333022437 0.5382085208497531
+train_slot: 1
+defense: {'task': 1, 'mode': 'emb', 'removed': 426, 'num_edges': 36958, 'run': 0}
+0.757688975844382 0.6812504871015662
+train_slot: 2
+defense: {'task': 2, 'mode': 'emb', 'removed': 1916, 'num_edges': 96964, 'run': 0}
+0.8121266931157674 0.7569917827857069
+train_slot: 3
+defense: {'task': 3, 'mode': 'emb', 'removed': 4858, 'num_edges': 177900, 'run': 0}
+0.8273978901143568 0.782301437163329
+train_slot: 4
+defense: {'task': 4, 'mode': 'emb', 'removed': 4732, 'num_edges': 112718, 'run': 0}
+0.8192823855668002 0.7703545187609322
