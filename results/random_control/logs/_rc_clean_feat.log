@@ -1,0 +1,150 @@
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 0}
+0.6246490456316223 0.493387216192993
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 14038, 'num_edges': 36958, 'run': 0}
+0.75332360853605 0.6717638604538402
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 36202, 'num_edges': 96964, 'run': 0}
+0.8046616185546728 0.7410186774376624
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64860, 'num_edges': 177900, 'run': 0}
+0.8193408558960765 0.7626151465405504
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 40430, 'num_edges': 112718, 'run': 0}
+0.8123100682515625 0.74937385014617
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 1}
+0.6269959572299536 0.4900686427819396
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 14038, 'num_edges': 36958, 'run': 1}
+0.7523071475944264 0.6658114393661018
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 36202, 'num_edges': 96964, 'run': 1}
+0.8096054672495503 0.741326821826071
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64860, 'num_edges': 177900, 'run': 1}
+0.8121805808379328 0.7422813560001531
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 40430, 'num_edges': 112718, 'run': 1}
+0.803495427638687 0.7418339784937591
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 2}
+0.6325672186815935 0.5010205304733388
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 14038, 'num_edges': 36958, 'run': 2}
+0.7570400714831353 0.671411010983052
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 36202, 'num_edges': 96964, 'run': 2}
+0.8001230331055373 0.7323106466065784
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64860, 'num_edges': 177900, 'run': 2}
+0.8113992684774097 0.7500761788248773
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 40430, 'num_edges': 112718, 'run': 2}
+0.8112644466348403 0.7514010383874147
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 3}
+0.6493429477954049 0.5255649128630955
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 14038, 'num_edges': 36958, 'run': 3}
+0.760351423775464 0.6851995322272599
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 36202, 'num_edges': 96964, 'run': 3}
+0.8051520991549154 0.7395743589453723
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64860, 'num_edges': 177900, 'run': 3}
+0.8150723501452062 0.7507305455577915
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 40430, 'num_edges': 112718, 'run': 3}
+0.8117724388397494 0.7498881982547237
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 4}
+0.6405295215351757 0.5075714348536654
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 14038, 'num_edges': 36958, 'run': 4}
+0.7509502360769031 0.6592153082410295
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 36202, 'num_edges': 96964, 'run': 4}
+0.804544210731629 0.7433371953695403
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64860, 'num_edges': 177900, 'run': 4}
+0.8182884289787534 0.7648368883476369
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 40430, 'num_edges': 112718, 'run': 4}
+0.8179911154461507 0.7654372634365688
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 5}
+0.6409278735465732 0.5142305987595925
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 14038, 'num_edges': 36958, 'run': 5}
+0.7619633374320725 0.6819685717340515
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 36202, 'num_edges': 96964, 'run': 5}
+0.8077710847808917 0.7451195409329325
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64860, 'num_edges': 177900, 'run': 5}
+0.8139761102616259 0.75377305975595
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 40430, 'num_edges': 112718, 'run': 5}
+0.8092456319235104 0.750659877102898
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 6}
+0.6398214407271565 0.50373857274889
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 14038, 'num_edges': 36958, 'run': 6}
+0.7552178673064561 0.6771148305180562
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 36202, 'num_edges': 96964, 'run': 6}
+0.8051941466843864 0.7362889804934392
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64860, 'num_edges': 177900, 'run': 6}
+0.8123946940171736 0.7542627962869516
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 40430, 'num_edges': 112718, 'run': 6}
+0.806745124103379 0.7478655542205255
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 7}
+0.6348563013824347 0.5167575414647592
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 14038, 'num_edges': 36958, 'run': 7}
+0.7634169133972384 0.6848113810538895
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 36202, 'num_edges': 96964, 'run': 7}
+0.8088394026475456 0.7451549420079165
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64860, 'num_edges': 177900, 'run': 7}
+0.8142918008847361 0.7530566080851097
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 40430, 'num_edges': 112718, 'run': 7}
+0.8110525291792264 0.74521633122381
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 8}
+0.6593902190432683 0.5240399936545953
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 14038, 'num_edges': 36958, 'run': 8}
+0.7601436686692085 0.6859133932371027
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 36202, 'num_edges': 96964, 'run': 8}
+0.7999036893784022 0.7381789198406872
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64860, 'num_edges': 177900, 'run': 8}
+0.8111214506661194 0.749219366050708
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 40430, 'num_edges': 112718, 'run': 8}
+0.8016254490471075 0.7411427122722445
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 9}
+0.6447044997149534 0.5128725970944242
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 14038, 'num_edges': 36958, 'run': 9}
+0.7529494381097785 0.6748381982556798
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 36202, 'num_edges': 96964, 'run': 9}
+0.8083388013201804 0.7455877323051421
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64860, 'num_edges': 177900, 'run': 9}
+0.8148858939593575 0.7635222982287369
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 40430, 'num_edges': 112718, 'run': 9}
+0.8085169864654759 0.749540608531222

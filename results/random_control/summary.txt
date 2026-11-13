@@ -7,32 +7,102 @@ rc_random_none_evalptb                             f1     79.15 ±  0.34    3.12
 rc_random_none_evalptb                             bac    74.26 ±  0.39    2.30 ±  0.59    2.85 ±  0.77   76.03 ±  0.56
 rc_random_emb                                      f1     81.40 ±  0.34    3.03 ±  0.29    3.78 ±  0.36   84.40 ±  0.30
 rc_random_emb                                      bac    76.71 ±  0.64    2.25 ±  0.51    2.81 ±  0.64   78.53 ±  0.66
+rc_random_smooth                                   f1     81.24 ±  0.43    3.11 ±  0.29    3.89 ±  0.36   84.31 ±  0.27
+rc_random_smooth                                   bac    77.05 ±  0.58    2.26 ±  0.56    2.82 ±  0.71   78.70 ±  0.56
+rc_random_embsmooth                                f1     81.01 ±  0.26    3.27 ±  0.22    4.08 ±  0.27   84.25 ±  0.22
+rc_random_embsmooth                                bac    76.51 ±  0.42    2.51 ±  0.47    3.14 ±  0.59   78.44 ±  0.52
+rc_random_feat                                     f1     81.08 ±  0.33    2.35 ±  0.35    2.94 ±  0.44   83.35 ±  0.36
+rc_random_feat                                     bac    75.19 ±  0.53    1.73 ±  0.43    2.14 ±  0.58   76.14 ±  0.70
+rc_clean_emb                                       f1     81.50 ±  0.33    3.26 ±  0.32    4.08 ±  0.40   84.72 ±  0.28
+rc_clean_emb                                       bac    76.61 ±  0.62    2.52 ±  0.53    3.13 ±  0.70   78.70 ±  0.59
+rc_clean_smooth                                    f1     81.37 ±  0.42    3.31 ±  0.30    4.14 ±  0.38   84.65 ±  0.26
+rc_clean_smooth                                    bac    76.88 ±  0.69    2.44 ±  0.70    3.02 ±  0.90   78.78 ±  0.51
+rc_clean_embsmooth                                 f1     81.34 ±  0.44    3.35 ±  0.34    4.19 ±  0.42   84.64 ±  0.21
+rc_clean_embsmooth                                 bac    76.59 ±  0.76    2.54 ±  0.59    3.17 ±  0.73   78.65 ±  0.54
+rc_clean_feat                                      f1     80.94 ±  0.44    2.60 ±  0.48    3.25 ±  0.60   83.48 ±  0.36
+rc_clean_feat                                      bac    74.92 ±  0.64    2.02 ±  0.62    2.48 ±  0.82   76.17 ±  0.68
 
 Paired vs baseline official (Δ in points, 95% CI; p: paired t / Wilcoxon, Holm-adjusted)
-  f1   AP        rc_random_none                                Δ  -0.18 ±  0.33   p_t 0.2565   p_w 0.3750
-  f1   AP        rc_random_none_evalptb                        Δ  -2.50 ±  0.27   p_t 0.0000   p_w 0.0059
-  f1   AP        rc_random_emb                                 Δ  -0.25 ±  0.24   p_t 0.0870   p_w 0.0977
-  f1   AF(code)  rc_random_none                                Δ  -0.20 ±  0.23   p_t 0.2577   p_w 0.4805
-  f1   AF(code)  rc_random_none_evalptb                        Δ  -0.02 ±  0.21   p_t 0.8639   p_w 0.7695
-  f1   AF(code)  rc_random_emb                                 Δ  -0.11 ±  0.19   p_t 0.4313   p_w 0.6445
-  f1   AF(std)   rc_random_none                                Δ  -0.24 ±  0.29   p_t 0.2577   p_w 0.4805
-  f1   AF(std)   rc_random_none_evalptb                        Δ  -0.02 ±  0.26   p_t 0.8639   p_w 0.7695
-  f1   AF(std)   rc_random_emb                                 Δ  -0.14 ±  0.24   p_t 0.4313   p_w 0.6445
-  f1   LA        rc_random_none                                Δ  -0.39 ±  0.12   p_t 0.0001   p_w 0.0059
-  f1   LA        rc_random_none_evalptb                        Δ  -2.52 ±  0.14   p_t 0.0000   p_w 0.0059
-  f1   LA        rc_random_emb                                 Δ  -0.37 ±  0.10   p_t 0.0000   p_w 0.0059
-  bac  AP        rc_random_none                                Δ  +0.09 ±  0.44   p_t 0.6747   p_w 0.7695
-  bac  AP        rc_random_none_evalptb                        Δ  -2.74 ±  0.40   p_t 0.0000   p_w 0.0059
-  bac  AP        rc_random_emb                                 Δ  -0.29 ±  0.33   p_t 0.1565   p_w 0.2617
+  f1   AP        rc_random_none                                Δ  -0.18 ±  0.33   p_t 0.3940   p_w 0.3750
+  f1   AP        rc_random_none_evalptb                        Δ  -2.50 ±  0.27   p_t 0.0000   p_w 0.0195
+  f1   AP        rc_random_emb                                 Δ  -0.25 ±  0.24   p_t 0.1306   p_w 0.1953
+  f1   AP        rc_random_smooth                              Δ  -0.40 ±  0.24   p_t 0.0259   p_w 0.0586
+  f1   AP        rc_random_embsmooth                           Δ  -0.63 ±  0.22   p_t 0.0010   p_w 0.0195
+  f1   AP        rc_random_feat                                Δ  -0.57 ±  0.22   p_t 0.0023   p_w 0.0195
+  f1   AP        rc_clean_emb                                  Δ  -0.15 ±  0.24   p_t 0.3940   p_w 0.2617
+  f1   AP        rc_clean_smooth                               Δ  -0.28 ±  0.18   p_t 0.0370   p_w 0.0586
+  f1   AP        rc_clean_embsmooth                            Δ  -0.31 ±  0.26   p_t 0.1078   p_w 0.1953
+  f1   AP        rc_clean_feat                                 Δ  -0.71 ±  0.28   p_t 0.0023   p_w 0.0195
+  f1   AF(code)  rc_random_none                                Δ  -0.20 ±  0.23   p_t 0.5468   p_w 0.8008
+  f1   AF(code)  rc_random_none_evalptb                        Δ  -0.02 ±  0.21   p_t 1.0000   p_w 1.0000
+  f1   AF(code)  rc_random_emb                                 Δ  -0.11 ±  0.19   p_t 0.8627   p_w 1.0000
+  f1   AF(code)  rc_random_smooth                              Δ  -0.03 ±  0.19   p_t 1.0000   p_w 1.0000
+  f1   AF(code)  rc_random_embsmooth                           Δ  +0.13 ±  0.15   p_t 0.5468   p_w 0.5879
+  f1   AF(code)  rc_random_feat                                Δ  -0.79 ±  0.24   p_t 0.0004   p_w 0.0195
+  f1   AF(code)  rc_clean_emb                                  Δ  +0.13 ±  0.23   p_t 0.8627   p_w 1.0000
+  f1   AF(code)  rc_clean_smooth                               Δ  +0.17 ±  0.16   p_t 0.3281   p_w 0.5156
+  f1   AF(code)  rc_clean_embsmooth                            Δ  +0.21 ±  0.24   p_t 0.5468   p_w 0.5879
+  f1   AF(code)  rc_clean_feat                                 Δ  -0.54 ±  0.35   p_t 0.0610   p_w 0.0879
+  f1   AF(std)   rc_random_none                                Δ  -0.24 ±  0.29   p_t 0.5468   p_w 0.8008
+  f1   AF(std)   rc_random_none_evalptb                        Δ  -0.02 ±  0.26   p_t 1.0000   p_w 1.0000
+  f1   AF(std)   rc_random_emb                                 Δ  -0.14 ±  0.24   p_t 0.8627   p_w 1.0000
+  f1   AF(std)   rc_random_smooth                              Δ  -0.03 ±  0.24   p_t 1.0000   p_w 1.0000
+  f1   AF(std)   rc_random_embsmooth                           Δ  +0.16 ±  0.18   p_t 0.5468   p_w 0.5879
+  f1   AF(std)   rc_random_feat                                Δ  -0.98 ±  0.30   p_t 0.0004   p_w 0.0195
+  f1   AF(std)   rc_clean_emb                                  Δ  +0.16 ±  0.28   p_t 0.8627   p_w 1.0000
+  f1   AF(std)   rc_clean_smooth                               Δ  +0.21 ±  0.20   p_t 0.3281   p_w 0.5156
+  f1   AF(std)   rc_clean_embsmooth                            Δ  +0.27 ±  0.30   p_t 0.5468   p_w 0.5879
+  f1   AF(std)   rc_clean_feat                                 Δ  -0.67 ±  0.43   p_t 0.0610   p_w 0.0879
+  f1   LA        rc_random_none                                Δ  -0.39 ±  0.12   p_t 0.0002   p_w 0.0195
+  f1   LA        rc_random_none_evalptb                        Δ  -2.52 ±  0.14   p_t 0.0000   p_w 0.0195
+  f1   LA        rc_random_emb                                 Δ  -0.37 ±  0.10   p_t 0.0001   p_w 0.0195
+  f1   LA        rc_random_smooth                              Δ  -0.45 ±  0.09   p_t 0.0000   p_w 0.0195
+  f1   LA        rc_random_embsmooth                           Δ  -0.51 ±  0.12   p_t 0.0000   p_w 0.0195
+  f1   LA        rc_random_feat                                Δ  -1.41 ±  0.24   p_t 0.0000   p_w 0.0195
+  f1   LA        rc_clean_emb                                  Δ  -0.04 ±  0.08   p_t 0.3117   p_w 0.5566
+  f1   LA        rc_clean_smooth                               Δ  -0.11 ±  0.06   p_t 0.0075   p_w 0.0293
+  f1   LA        rc_clean_embsmooth                            Δ  -0.12 ±  0.07   p_t 0.0075   p_w 0.0293
+  f1   LA        rc_clean_feat                                 Δ  -1.28 ±  0.23   p_t 0.0000   p_w 0.0195
+  bac  AP        rc_random_none                                Δ  +0.09 ±  0.44   p_t 1.0000   p_w 1.0000
+  bac  AP        rc_random_none_evalptb                        Δ  -2.74 ±  0.40   p_t 0.0000   p_w 0.0195
+  bac  AP        rc_random_emb                                 Δ  -0.29 ±  0.33   p_t 0.3913   p_w 0.5234
+  bac  AP        rc_random_smooth                              Δ  +0.05 ±  0.29   p_t 1.0000   p_w 1.0000
+  bac  AP        rc_random_embsmooth                           Δ  -0.48 ±  0.31   p_t 0.0479   p_w 0.0273
+  bac  AP        rc_random_feat                                Δ  -1.81 ±  0.29   p_t 0.0000   p_w 0.0195
+  bac  AP        rc_clean_emb                                  Δ  -0.38 ±  0.31   p_t 0.1313   p_w 0.2227
+  bac  AP        rc_clean_smooth                               Δ  -0.12 ±  0.26   p_t 0.9818   p_w 1.0000
+  bac  AP        rc_clean_embsmooth                            Δ  -0.41 ±  0.47   p_t 0.3913   p_w 0.4199
+  bac  AP        rc_clean_feat                                 Δ  -2.07 ±  0.34   p_t 0.0000   p_w 0.0195
   bac  AF(code)  rc_random_none                                Δ  -0.10 ±  0.40   p_t 1.0000   p_w 1.0000
   bac  AF(code)  rc_random_none_evalptb                        Δ  -0.06 ±  0.46   p_t 1.0000   p_w 1.0000
   bac  AF(code)  rc_random_emb                                 Δ  -0.11 ±  0.39   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  rc_random_smooth                              Δ  -0.09 ±  0.32   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  rc_random_embsmooth                           Δ  +0.16 ±  0.26   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  rc_random_feat                                Δ  -0.62 ±  0.55   p_t 0.3105   p_w 0.1953
+  bac  AF(code)  rc_clean_emb                                  Δ  +0.17 ±  0.29   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  rc_clean_smooth                               Δ  +0.09 ±  0.27   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  rc_clean_embsmooth                            Δ  +0.19 ±  0.41   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  rc_clean_feat                                 Δ  -0.33 ±  0.57   p_t 1.0000   p_w 1.0000
   bac  AF(std)   rc_random_none                                Δ  -0.15 ±  0.52   p_t 1.0000   p_w 1.0000
   bac  AF(std)   rc_random_none_evalptb                        Δ  -0.09 ±  0.59   p_t 1.0000   p_w 1.0000
   bac  AF(std)   rc_random_emb                                 Δ  -0.13 ±  0.48   p_t 1.0000   p_w 1.0000
+  bac  AF(std)   rc_random_smooth                              Δ  -0.12 ±  0.40   p_t 1.0000   p_w 1.0000
+  bac  AF(std)   rc_random_embsmooth                           Δ  +0.21 ±  0.33   p_t 1.0000   p_w 1.0000
+  bac  AF(std)   rc_random_feat                                Δ  -0.79 ±  0.72   p_t 0.3422   p_w 0.2734
+  bac  AF(std)   rc_clean_emb                                  Δ  +0.20 ±  0.36   p_t 1.0000   p_w 1.0000
+  bac  AF(std)   rc_clean_smooth                               Δ  +0.08 ±  0.33   p_t 1.0000   p_w 1.0000
+  bac  AF(std)   rc_clean_embsmooth                            Δ  +0.23 ±  0.51   p_t 1.0000   p_w 1.0000
+  bac  AF(std)   rc_clean_feat                                 Δ  -0.46 ±  0.71   p_t 1.0000   p_w 1.0000
   bac  LA        rc_random_none                                Δ  -0.12 ±  0.16   p_t 0.1310   p_w 0.1934
-  bac  LA        rc_random_none_evalptb                        Δ  -2.88 ±  0.12   p_t 0.0000   p_w 0.0059
-  bac  LA        rc_random_emb                                 Δ  -0.38 ±  0.15   p_t 0.0005   p_w 0.0059
+  bac  LA        rc_random_none_evalptb                        Δ  -2.88 ±  0.12   p_t 0.0000   p_w 0.0195
+  bac  LA        rc_random_emb                                 Δ  -0.38 ±  0.15   p_t 0.0016   p_w 0.0195
+  bac  LA        rc_random_smooth                              Δ  -0.21 ±  0.12   p_t 0.0063   p_w 0.0195
+  bac  LA        rc_random_embsmooth                           Δ  -0.47 ±  0.14   p_t 0.0003   p_w 0.0195
+  bac  LA        rc_random_feat                                Δ  -2.78 ±  0.39   p_t 0.0000   p_w 0.0195
+  bac  LA        rc_clean_emb                                  Δ  -0.22 ±  0.09   p_t 0.0022   p_w 0.0195
+  bac  LA        rc_clean_smooth                               Δ  -0.13 ±  0.06   p_t 0.0022   p_w 0.0195
+  bac  LA        rc_clean_embsmooth                            Δ  -0.26 ±  0.11   p_t 0.0022   p_w 0.0195
+  bac  LA        rc_clean_feat                                 Δ  -2.75 ±  0.39   p_t 0.0000   p_w 0.0195
 
 F1 matrices (mean over runs, %)
 official
@@ -59,3 +129,45 @@ rc_random_emb
   after task 2:  86.80  81.30  81.23      -      -
   after task 3:  85.25  79.27  80.16  83.83      -
   after task 4:  85.50  77.34  78.32  81.92  83.92
+rc_random_smooth
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.31  82.56      -      -      -
+  after task 2:  87.27  81.45  81.24      -      -
+  after task 3:  85.92  79.31  79.93  83.93      -
+  after task 4:  85.68  77.00  78.06  81.72  83.75
+rc_random_embsmooth
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.27  82.50      -      -      -
+  after task 2:  87.12  81.22  81.06      -      -
+  after task 3:  85.42  79.05  79.93  83.86      -
+  after task 4:  85.40  76.82  77.75  81.37  83.73
+rc_random_feat
+  after task 0:  88.45      -      -      -      -
+  after task 1:  88.26  81.46      -      -      -
+  after task 2:  86.20  79.49  80.60      -      -
+  after task 3:  85.44  78.18  79.48  82.99      -
+  after task 4:  85.58  77.26  78.08  81.19  83.26
+rc_clean_emb
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.21  83.42      -      -      -
+  after task 2:  87.02  82.12  81.76      -      -
+  after task 3:  85.78  79.74  80.49  84.37      -
+  after task 4:  85.46  77.54  78.60  81.90  83.97
+rc_clean_smooth
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.43  83.12      -      -      -
+  after task 2:  87.36  82.08  81.59      -      -
+  after task 3:  86.02  79.93  80.10  84.32      -
+  after task 4:  85.36  77.37  78.34  81.65  84.12
+rc_clean_embsmooth
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.31  83.11      -      -      -
+  after task 2:  87.23  82.03  81.45      -      -
+  after task 3:  85.80  80.04  80.23  84.46      -
+  after task 4:  85.39  77.09  78.42  81.71  84.08
+rc_clean_feat
+  after task 0:  88.45      -      -      -      -
+  after task 1:  88.15  81.65      -      -      -
+  after task 2:  86.58  79.63  80.89      -      -
+  after task 3:  85.57  78.04  79.40  82.98      -
+  after task 4:  85.21  76.91  77.94  81.18  83.45

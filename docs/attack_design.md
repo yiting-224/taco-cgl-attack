@@ -197,5 +197,5 @@ taco_official/data/kindle_<attack>_<設定>/
 | `summarize_taco.py` 加成對檢定、Holm 校正、LA、`--matrix` | Claude | 完成 |
 | `defense.py`（feat / emb / smooth / emb+smooth） | Claude | 完成，已用隨機對照資料做冒煙測試 |
 | `scripts/make_random_perturbation.py`（同預算隨機對照） | Claude | 完成 |
-| 完整實驗：隨機對照 × 4 種防禦 + clean × 3 種防禦（防禦代價），10 runs | Claude | 待執行（約 3 小時；被修改的資料粗化較慢，每個 run 約 2.5–3 分鐘） |
-| `--defense emb` 的 τ 掃描 | Claude | 待執行 |
+| 完整實驗：隨機對照 × 4 種防禦 + clean × 4 種防禦（防禦代價），10 runs | Claude | 完成，見 progress_notes 第 10 節、`results/random_control/` |
+| `--defense emb` 的 τ 掃描 | Claude | 完成，τ = 0.7 |

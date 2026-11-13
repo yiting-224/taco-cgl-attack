@@ -16,6 +16,7 @@
 - 原始 TACO 已在 Kindle 上重現（GCN，10 runs，`--seed 0`）。clean baseline 用「官方程式碼原樣」：
   - F1-AP 81.65 ± 0.23、F1-AF 3.14 ± 0.15、BACC-AP 77.00 ± 0.53、BACC-AF 2.35 ± 0.64
   - 原始結果在 `results/taco_reproduction/`
+- 隨機對照實驗已完成（10 runs，`results/random_control/`）：10% 隨機加邊沒有造成遺忘，詳見 progress_notes 第 10 節。
 - 攻擊部分尚未實作。`docs/attack_design.md` 已有評估（第 4 節）、防禦對照（第 5 節）、攻擊資料介面（第 6 節）；攻擊設計（第 1–3 節）由研究者撰寫。
 - 完整的進度、困難與解決方案在 `docs/progress_notes.md`。使用者會拿它向指導教授報告，有新進度或新困難時要同步更新。
 

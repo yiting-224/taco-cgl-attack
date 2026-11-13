@@ -1,3 +1,11 @@
 2026-11-13 16:37:00 random_none exit 0 1501s
 2026-11-13 17:01:14 random_none_evalptb exit 0 1454s
 2026-11-13 17:23:35 random_emb exit 0 1341s
+2026-11-13 17:44:53 clean_emb exit 0 1278s
+2026-11-13 18:09:12 random_smooth exit 0 1459s
+2026-11-13 18:31:26 clean_smooth exit 0 1334s
+2026-11-13 18:55:37 random_embsmooth exit 0 1451s
+2026-11-13 19:17:24 clean_embsmooth exit 0 1307s
+2026-11-13 19:33:02 random_feat exit 0 938s
+2026-11-13 19:47:36 clean_feat exit 0 874s
+2026-11-13 19:47:36 all done
