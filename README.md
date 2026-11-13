@@ -2,7 +2,9 @@
 
 研究目標：以 TACO（NeurIPS 2024）為持續圖學習（CGL）基底，評估 CTDG 投毒攻擊（T-SPEAR, AAAI 2024；LoReTTA, AAAI 2026）移植到 CGL 後，能否造成災難性遺忘。
 
-> **目前狀態：** 原始 TACO 已在 Kindle（GCN，10 runs）上重現：F1-AP 81.65 ± 0.23（論文 82.97 ± 2.05），BACC-AP 77.00 ± 0.53（論文 76.43 ± 2.53）。攻擊部分尚未實作。詳見 [docs/progress_notes.md](docs/progress_notes.md)。
+> **目前狀態：** 原始 TACO 已在 Kindle（GCN，10 runs）上重現：F1-AP 81.65 ± 0.23（論文 82.97 ± 2.05），BACC-AP 77.00 ± 0.53（論文 76.43 ± 2.53）。
+>
+> 改良版 **T-SPEAR** 已移植到 TACO 的快照圖節點分類設定並完成 10-run 實驗（[結果](results/attacks/tspear/)）：在相同的 10% 加邊預算下，**訓練時投毒沒有造成災難性遺忘**（乾淨評估 F1-AP −0.26、AF +0.26，皆不顯著），與同預算隨機對照一致；而且其跨類別邊高度可被不可察覺性檢查偵測。LoReTTA 移植尚待進行。詳見 [docs/progress_notes.md](docs/progress_notes.md) 第 10–11 節。
 
 ## 參考論文與官方程式碼
 

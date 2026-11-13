@@ -17,7 +17,8 @@
   - F1-AP 81.65 ± 0.23、F1-AF 3.14 ± 0.15、BACC-AP 77.00 ± 0.53、BACC-AF 2.35 ± 0.64
   - 原始結果在 `results/taco_reproduction/`
 - 隨機對照實驗已完成（10 runs，`results/random_control/`）：10% 隨機加邊沒有造成遺忘，詳見 progress_notes 第 10 節。
-- 攻擊部分尚未實作。`docs/attack_design.md` 已有評估（第 4 節）、防禦對照（第 5 節）、攻擊資料介面（第 6 節）；攻擊設計（第 1–3 節）由研究者撰寫。
+- 改良版 T-SPEAR 已實作（`attacks/tspear_cgl.py`）並完成 10-run 主實驗，結果在 `results/attacks/tspear/`：10% 加邊預算下訓練時投毒沒有造成遺忘（乾淨評估 AP/AF 皆不顯著），詳見 progress_notes 第 11 節。LoReTTA 尚未實作。
+- `docs/attack_design.md`：評估（第 4 節）、防禦對照（第 5 節）、攻擊資料介面（第 6 節）已備；T-SPEAR 的攻擊設計（第 1–3 節）已完成，LoReTTA 待補。
 - 完整的進度、困難與解決方案在 `docs/progress_notes.md`。使用者會拿它向指導教授報告，有新進度或新困難時要同步更新。
 
 ## 程式碼結構

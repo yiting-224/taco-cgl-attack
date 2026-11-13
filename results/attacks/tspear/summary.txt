@@ -1,0 +1,103 @@
+run                                                metric              AP        AF(code)         AF(std)              LA
+official                                           f1     81.65 ±  0.23    3.14 ±  0.15    3.92 ±  0.19   84.76 ±  0.22
+official                                           bac    77.00 ±  0.53    2.35 ±  0.64    2.94 ±  0.80   78.91 ±  0.50
+tspear_main                                        f1     81.39 ±  0.29    3.40 ±  0.32    4.25 ±  0.40   84.76 ±  0.23
+tspear_main                                        bac    77.03 ±  0.43    2.52 ±  0.63    3.14 ±  0.80   79.09 ±  0.55
+tspear_evalptb                                     f1     78.77 ±  0.33    3.92 ±  0.23    4.90 ±  0.29   82.65 ±  0.29
+tspear_evalptb                                     bac    74.39 ±  0.45    2.81 ±  0.53    3.50 ±  0.67   76.75 ±  0.57
+tspear_emb                                         f1     81.45 ±  0.28    3.27 ±  0.31    4.09 ±  0.39   84.70 ±  0.26
+tspear_emb                                         bac    76.36 ±  0.52    2.76 ±  0.76    3.44 ±  0.96   78.73 ±  0.62
+tspear_smooth                                      f1     81.38 ±  0.42    3.34 ±  0.35    4.17 ±  0.44   84.69 ±  0.26
+tspear_smooth                                      bac    76.99 ±  0.54    2.46 ±  0.65    3.08 ±  0.81   78.99 ±  0.56
+tspear_embsmooth                                   f1     81.19 ±  0.43    3.44 ±  0.35    4.31 ±  0.44   84.62 ±  0.25
+tspear_embsmooth                                   bac    76.44 ±  0.59    2.73 ±  0.72    3.41 ±  0.90   78.71 ±  0.55
+tspear_feat                                        f1     80.81 ±  0.56    2.69 ±  0.62    3.36 ±  0.78   83.44 ±  0.37
+tspear_feat                                        bac    74.76 ±  0.80    2.14 ±  0.62    2.66 ±  0.79   76.17 ±  0.72
+
+Paired vs baseline official (Δ in points, 95% CI; p: paired t / Wilcoxon, Holm-adjusted)
+  f1   AP        tspear_main                                   Δ  -0.26 ±  0.21   p_t 0.0639   p_w 0.0820
+  f1   AP        tspear_evalptb                                Δ  -2.88 ±  0.22   p_t 0.0000   p_w 0.0117
+  f1   AP        tspear_emb                                    Δ  -0.20 ±  0.23   p_t 0.0860   p_w 0.1289
+  f1   AP        tspear_smooth                                 Δ  -0.27 ±  0.23   p_t 0.0639   p_w 0.1289
+  f1   AP        tspear_embsmooth                              Δ  -0.45 ±  0.24   p_t 0.0093   p_w 0.0391
+  f1   AP        tspear_feat                                   Δ  -0.84 ±  0.38   p_t 0.0038   p_w 0.0117
+  f1   AF(code)  tspear_main                                   Δ  +0.26 ±  0.21   p_t 0.0941   p_w 0.1484
+  f1   AF(code)  tspear_evalptb                                Δ  +0.78 ±  0.19   p_t 0.0000   p_w 0.0117
+  f1   AF(code)  tspear_emb                                    Δ  +0.13 ±  0.23   p_t 0.2321   p_w 0.2754
+  f1   AF(code)  tspear_smooth                                 Δ  +0.20 ±  0.19   p_t 0.1267   p_w 0.1934
+  f1   AF(code)  tspear_embsmooth                              Δ  +0.31 ±  0.24   p_t 0.0941   p_w 0.1367
+  f1   AF(code)  tspear_feat                                   Δ  -0.45 ±  0.43   p_t 0.1267   p_w 0.1934
+  f1   AF(std)   tspear_main                                   Δ  +0.33 ±  0.27   p_t 0.0941   p_w 0.1484
+  f1   AF(std)   tspear_evalptb                                Δ  +0.97 ±  0.23   p_t 0.0000   p_w 0.0117
+  f1   AF(std)   tspear_emb                                    Δ  +0.16 ±  0.29   p_t 0.2321   p_w 0.2754
+  f1   AF(std)   tspear_smooth                                 Δ  +0.25 ±  0.24   p_t 0.1267   p_w 0.1934
+  f1   AF(std)   tspear_embsmooth                              Δ  +0.38 ±  0.30   p_t 0.0941   p_w 0.1367
+  f1   AF(std)   tspear_feat                                   Δ  -0.56 ±  0.54   p_t 0.1267   p_w 0.1934
+  f1   LA        tspear_main                                   Δ  -0.00 ±  0.06   p_t 0.9973   p_w 0.9219
+  f1   LA        tspear_evalptb                                Δ  -2.11 ±  0.15   p_t 0.0000   p_w 0.0117
+  f1   LA        tspear_emb                                    Δ  -0.06 ±  0.11   p_t 0.4232   p_w 0.6445
+  f1   LA        tspear_smooth                                 Δ  -0.07 ±  0.09   p_t 0.3495   p_w 0.2520
+  f1   LA        tspear_embsmooth                              Δ  -0.14 ±  0.07   p_t 0.0071   p_w 0.0117
+  f1   LA        tspear_feat                                   Δ  -1.32 ±  0.21   p_t 0.0000   p_w 0.0117
+  bac  AP        tspear_main                                   Δ  +0.03 ±  0.22   p_t 1.0000   p_w 1.0000
+  bac  AP        tspear_evalptb                                Δ  -2.61 ±  0.22   p_t 0.0000   p_w 0.0117
+  bac  AP        tspear_emb                                    Δ  -0.64 ±  0.22   p_t 0.0004   p_w 0.0117
+  bac  AP        tspear_smooth                                 Δ  -0.00 ±  0.32   p_t 1.0000   p_w 1.0000
+  bac  AP        tspear_embsmooth                              Δ  -0.56 ±  0.21   p_t 0.0005   p_w 0.0117
+  bac  AP        tspear_feat                                   Δ  -2.24 ±  0.57   p_t 0.0000   p_w 0.0117
+  bac  AF(code)  tspear_main                                   Δ  +0.17 ±  0.22   p_t 0.3223   p_w 0.6973
+  bac  AF(code)  tspear_evalptb                                Δ  +0.46 ±  0.23   p_t 0.0101   p_w 0.0117
+  bac  AF(code)  tspear_emb                                    Δ  +0.40 ±  0.23   p_t 0.0170   p_w 0.0293
+  bac  AF(code)  tspear_smooth                                 Δ  +0.11 ±  0.27   p_t 0.7658   p_w 0.9844
+  bac  AF(code)  tspear_embsmooth                              Δ  +0.38 ±  0.29   p_t 0.0672   p_w 0.0781
+  bac  AF(code)  tspear_feat                                   Δ  -0.21 ±  0.71   p_t 0.7658   p_w 0.9844
+  bac  AF(std)   tspear_main                                   Δ  +0.20 ±  0.27   p_t 0.3754   p_w 0.8262
+  bac  AF(std)   tspear_evalptb                                Δ  +0.56 ±  0.30   p_t 0.0124   p_w 0.0117
+  bac  AF(std)   tspear_emb                                    Δ  +0.50 ±  0.29   p_t 0.0202   p_w 0.0293
+  bac  AF(std)   tspear_smooth                                 Δ  +0.14 ±  0.34   p_t 0.7495   p_w 0.9844
+  bac  AF(std)   tspear_embsmooth                              Δ  +0.47 ±  0.36   p_t 0.0654   p_w 0.0781
+  bac  AF(std)   tspear_feat                                   Δ  -0.27 ±  0.90   p_t 0.7495   p_w 0.9844
+  bac  LA        tspear_main                                   Δ  +0.18 ±  0.08   p_t 0.0031   p_w 0.0117
+  bac  LA        tspear_evalptb                                Δ  -2.16 ±  0.12   p_t 0.0000   p_w 0.0117
+  bac  LA        tspear_emb                                    Δ  -0.19 ±  0.18   p_t 0.0794   p_w 0.0742
+  bac  LA        tspear_smooth                                 Δ  +0.08 ±  0.15   p_t 0.2594   p_w 0.1309
+  bac  LA        tspear_embsmooth                              Δ  -0.20 ±  0.13   p_t 0.0256   p_w 0.0117
+  bac  LA        tspear_feat                                   Δ  -2.74 ±  0.37   p_t 0.0000   p_w 0.0117
+
+===== F1 matrices =====
+tspear_main
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.09  83.64      -      -      -
+  after task 2:  86.84  81.92  81.64      -      -
+  after task 3:  85.78  80.12  80.29  84.40      -
+  after task 4:  85.30  77.59  78.16  81.85  84.03
+tspear_evalptb
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.09  81.04      -      -      -
+  after task 2:  86.84  78.76  78.92      -      -
+  after task 3:  85.78  75.81  77.38  82.23      -
+  after task 4:  85.23  73.69  74.70  79.24  80.97
+tspear_emb
+  after task 0:  90.10      -      -      -      -
+  after task 1:  88.99  83.57      -      -      -
+  after task 2:  86.87  81.72  81.68      -      -
+  after task 3:  85.32  79.75  80.13  84.22      -
+  after task 4:  85.65  77.37  78.33  81.96  83.91
+tspear_smooth
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.16  83.25      -      -      -
+  after task 2:  87.16  81.89  81.60      -      -
+  after task 3:  85.80  80.08  80.12  84.28      -
+  after task 4:  85.18  77.50  78.11  81.89  84.23
+tspear_embsmooth
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.02  83.21      -      -      -
+  after task 2:  87.12  81.65  81.48      -      -
+  after task 3:  85.55  79.74  79.87  84.20      -
+  after task 4:  85.03  77.05  77.97  81.82  84.10
+tspear_feat
+  after task 0:  88.45      -      -      -      -
+  after task 1:  88.10  81.65      -      -      -
+  after task 2:  86.52  79.90  80.76      -      -
+  after task 3:  85.23  78.00  79.29  83.18      -
+  after task 4:  85.03  76.96  77.90  80.99  83.16
