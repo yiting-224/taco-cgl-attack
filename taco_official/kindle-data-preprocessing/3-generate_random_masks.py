@@ -20,6 +20,7 @@ with open(datapath+'statistics', 'rb') as file:
     num_tasks, num_class = pickle.load(file)
 
 for run in range(10):
+    random.seed(run)  # [patch] reproducible masks
     train_node_idxs_set, valid_node_idxs_set, test_node_idxs_set = set(),set(),set()
     masks_supgraphs_list = []
     for time_slot in range(num_tasks):
@@ -52,3 +53,6 @@ for run in range(10):
         train_node_idxs_set.update(train_node_idxs.tolist())
         valid_node_idxs_set.update(valid_node_idxs.tolist())
         test_node_idxs_set.update(test_node_idxs.tolist())
+    # [patch] official script never saved the masks that train.py loads
+    with open(datapath+f'mask_seed_{run}', 'wb') as file:
+        pickle.dump(masks_supgraphs_list, file)

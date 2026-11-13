@@ -460,7 +460,7 @@ def repro(G, replay_nodes, feature, A=None, K=10, r=0.5):
 
     # cost function for the edge
     def subgraph_cost(G, A, edge):
-        edge, w = edge[:2].astype(np.int), edge[2]
+        edge, w = edge[:2].astype(int), edge[2]  # [patch] np.int removed in numpy>=1.24
         source, target = edge[0], edge[1]
         if source == target: return 0
         d = cosine_sim(feature[source].cpu().numpy(), feature[target].cpu().numpy())

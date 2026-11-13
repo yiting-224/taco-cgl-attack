@@ -41,6 +41,8 @@ def run(args):
     ave_test_f1_raw = [[[0. for i in range(num_runs)] for i in range(num_task+1)] for i in range(num_task+1)]
 
     for run in range(num_runs):
+        if args.seed >= 0:  # [patch]
+            random.seed(args.seed + run); np.random.seed(args.seed + run); torch.manual_seed(args.seed + run)
     # for run in range(1):
         # num_class = 0
         g_list = []
@@ -62,14 +64,14 @@ def run(args):
 
         if args.method == "DYGRA":
             gcl_method = DYGRA_reservior
-        else if args.method == "DYGRA_meanfeature":
+        elif args.method == "DYGRA_meanfeature":
             gcl_method = DYGRA_meanfeature
-        else if args.method == "DYGRA_ringbuffer":
+        elif args.method == "DYGRA_ringbuffer":
             gcl_method = DYGRA_ringbuffer
 
         test_acc_list, test_bac_list, test_f1_list = [],[],[]
         num_test_list = []
-        best_model_path = 'best_model_stat_dict'
+        best_model_path = f'best_model_stat_dict{args.tag}'
         if args.gnn == "GAT":
             net = GAT(input_dim, hidden_dim, num_class, num_heads)
         elif args.gnn == "GCN":
@@ -111,6 +113,8 @@ def run(args):
                 gcl.observe(combined_g_list, train_slot, loss_func)
                 valid_bac, valid_f1, valid_acc = evaluate(gcl, copy.deepcopy(combined_g), features, labels, valid_mask)
                 if valid_bac > best_bac:
+                    if args.fix_best:  # [patch] official code never updates best_bac
+                        best_bac = valid_bac
                     torch.save(net.state_dict(), best_model_path)
 
             gcl.net.load_state_dict(torch.load(best_model_path))
@@ -123,7 +127,7 @@ def run(args):
             combined_g_copy.add_edges(combined_g_copy.nodes(), combined_g_copy.nodes())
             node_hidden_features = gcl.net(combined_g_copy, combined_g_copy.ndata['x']).detach()
             gcl.net.return_hidden = False
-            coarsened_g, C, c2n, n2c = graph_coarsening(combined_g, node_hidden_features, c2n, n2c, 0.6, args.reduction_rate, replay_nodes)
+            coarsened_g, C, c2n, n2c = graph_coarsening(combined_g, node_hidden_features, c2n, n2c, 0.6, args.reduction_rate, replay_nodes, fix_cast=args.fix_cast)
 
             avg_test_acc, avg_test_bac, avg_test_f1 = 0., 0., 0.
             for test_slot in range(num_task):
@@ -157,8 +161,9 @@ def run(args):
         ave_test_bac_raw[-1][-1][run] = sum([ave_test_bac_raw[-1][i][run] for i in range(num_task)])/num_task
         ave_test_f1_raw[-1][-1][run] = sum([ave_test_f1_raw[-1][i][run] for i in range(num_task)])/num_task
 
+    os.makedirs('results', exist_ok=True)  # [patch]
     results_each_run = (ave_test_acc_raw[-2][-1], ave_test_bac_raw[-2][-1], ave_test_f1_raw[-2][-1])
-    pickle.dump(results_each_run, open(f'results/{args.method}_{args.gnn}_{args.Dataset}_reduction_{args.reduction_rate}', 'wb'))
+    pickle.dump(results_each_run, open(f'results/{args.method}_{args.gnn}_{args.Dataset}_reduction_{args.reduction_rate}{args.tag}', 'wb'))
 
 
     result_path = f'../results/{args.Dataset}/'
@@ -166,10 +171,13 @@ def run(args):
         os.makedirs(result_path)
 
     results_each_run = (ave_test_acc_raw[-2][-1], ave_test_bac_raw[-2][-1], ave_test_f1_raw[-2][-1])
-    pickle.dump(results_each_run, open(f'results/{args.method}_{args.gnn}_{args.Dataset}_reduction_{args.reduction_rate}', 'wb'))
+    pickle.dump(results_each_run, open(f'results/{args.method}_{args.gnn}_{args.Dataset}_reduction_{args.reduction_rate}{args.tag}', 'wb'))
 
-    f = open(result_path+f'{args.method}_{args.gnn}_{args.Dataset}_reduction_{args.reduction_rate}.csv', 'w')
+    f = open(result_path+f'{args.method}_{args.gnn}_{args.Dataset}_reduction_{args.reduction_rate}{args.tag}.csv', 'w')
     record_results(f, ave_test_acc_raw, ave_test_bac_raw, ave_test_f1_raw)
+    # [patch] also dump the full a[i][j][run] matrices for our own metric computation
+    pickle.dump({'acc': ave_test_acc_raw, 'bac': ave_test_bac_raw, 'f1': ave_test_f1_raw, 'args': vars(args)},
+                open(result_path + f'{args.method}_{args.gnn}_{args.Dataset}_reduction_{args.reduction_rate}{args.tag}_raw.pkl', 'wb'))
 
 
 if __name__ == '__main__':
@@ -213,6 +221,11 @@ if __name__ == '__main__':
     parser.add_argument('--negative-slope', type=float, default=0.2,
                         help="the negative slope of leaky relu")
     parser.add_argument('--buffer_size', type=int, default=200)
+    # [patch] optional fixes, all OFF by default = official behaviour
+    parser.add_argument('--fix_best', type=int, default=0, help='update best_bac for real best-val model selection')
+    parser.add_argument('--fix_cast', type=int, default=0, help='do not truncate coarsening weights to int32')
+    parser.add_argument('--seed', type=int, default=-1, help='>=0: seed python/numpy/torch per run')
+    parser.add_argument('--tag', type=str, default='')
 
 
     args = parser.parse_args()

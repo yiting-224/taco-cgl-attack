@@ -6,3 +6,9 @@ raw-data/
 *.log
 results/
 .vscode/
+taco_official/raw-data
+taco_official/data/
+taco_official/src/results/
+taco_official/src/best_model_stat_dict*
+taco_official/results/
+.venv-taco/

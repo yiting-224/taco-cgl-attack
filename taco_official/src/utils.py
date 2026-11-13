@@ -39,10 +39,12 @@ def pyg2dgl(pyg_g):
     dgl_g.add_edges(sources, targets)
     return dgl_g
 
-def csr2tensor(Acsr):
+def csr2tensor(Acsr, fix_cast=0):
     Acoo = Acsr.tocoo()
+    # official code casts the float weights sqrt(d_i/sum d) to int32 (merged nodes -> 0); fix_cast keeps floats
+    data = Acoo.data if fix_cast else Acoo.data.astype(np.int32)
     return torch.sparse.FloatTensor(torch.LongTensor([Acoo.row.tolist(), Acoo.col.tolist()]),
-                              torch.FloatTensor(Acoo.data.astype(np.int32))).cuda()
+                              torch.FloatTensor(data)).cuda()
 
 def combine_graph(g, Gc=None, C=None, c2n=None, n2c=None, device=torch.device('cuda:0')):
     if len(g.ndata['y'].size()) == 1:
@@ -98,14 +100,14 @@ def combine_graph(g, Gc=None, C=None, c2n=None, n2c=None, device=torch.device('c
     #  ('combined_g:', Gc)
     return Gc, c2n, n2c
 
-def graph_coarsening(g, node_hidden_features, c2n, n2c, train_ratio, reduction, replay_nodes, device=torch.device('cuda:0')):
+def graph_coarsening(g, node_hidden_features, c2n, n2c, train_ratio, reduction, replay_nodes, device=torch.device('cuda:0'), fix_cast=0):
     features = g.ndata['x'].float()
     labels = g.ndata['y']
     g_pyg = dgl2pyg(g)
     start_time = time.time()
     C, Gc, Call, Gall = coarsen(G_orig=g_pyg, G=g_pyg, r=reduction, replay_nodes=replay_nodes, feature=node_hidden_features)
     end_time = time.time()
-    C_tensor = csr2tensor(C)
+    C_tensor = csr2tensor(C, fix_cast)
     coarsened_features = C_tensor@features
     g_dgl = pyg2dgl(Gc).to(device)
     # print ('after coarsening:')

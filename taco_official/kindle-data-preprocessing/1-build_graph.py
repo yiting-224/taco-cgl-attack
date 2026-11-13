@@ -1,4 +1,6 @@
 import os
+import torch
+import dgl
 import json
 import gzip
 from urllib.request import urlopen
