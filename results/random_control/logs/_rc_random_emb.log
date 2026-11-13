@@ -1,0 +1,190 @@
+2026-11-13 17:01:31,514:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:01:45,485:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:02:17,917:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:03:05,167:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:03:45,260:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:04:00,566:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:04:32,351:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:05:18,694:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:05:57,160:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:06:09,418:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:06:40,744:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:07:28,215:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:08:06,059:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:08:17,805:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:08:50,827:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:09:36,880:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:10:16,935:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:10:29,456:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:11:00,176:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:11:47,958:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:12:29,333:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:12:43,827:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:13:15,667:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:14:02,709:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:14:41,543:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:14:55,715:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:15:26,719:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+train_slot: 0
+defense: {'task': 0, 'mode': 'skip', 'removed': 0, 'num_edges': 33478, 'run': 0}
+0.6567603333022437 0.5382085208497531
+train_slot: 1
+defense: {'task': 1, 'mode': 'emb', 'removed': 988, 'num_edges': 39718, 'removed_undirected': 474, 'added_undirected': 1380, 'tp': 240, 'precision': 0.5063291139240507, 'recall': 0.17391304347826086, 'run': 0}
+0.7541299708518382 0.676656253199425
+train_slot: 2
+defense: {'task': 2, 'mode': 'emb', 'removed': 4862, 'num_edges': 104604, 'removed_undirected': 2326, 'added_undirected': 3820, 'tp': 1025, 'precision': 0.44067067927773, 'recall': 0.2683246073298429, 'run': 0}
+0.8034762467266223 0.7474837402235102
+train_slot: 3
+defense: {'task': 3, 'mode': 'emb', 'removed': 13380, 'num_edges': 192344, 'removed_undirected': 6466, 'added_undirected': 7222, 'tp': 2523, 'precision': 0.3901948654500464, 'recall': 0.349349210744946, 'run': 0}
+0.8199601562986408 0.7706754709042629
+train_slot: 4
+defense: {'task': 4, 'mode': 'emb', 'removed': 11442, 'num_edges': 122742, 'removed_undirected': 5611, 'added_undirected': 5012, 'tp': 1557, 'precision': 0.2774906433790768, 'recall': 0.31065442936951315, 'run': 0}
+0.8180868208370439 0.7675048524051393
+train_slot: 0
+defense: {'task': 0, 'mode': 'skip', 'removed': 0, 'num_edges': 33478, 'run': 1}
+0.6431258846114113 0.5142405213620507
+train_slot: 1
+defense: {'task': 1, 'mode': 'emb', 'removed': 890, 'num_edges': 39718, 'removed_undirected': 420, 'added_undirected': 1380, 'tp': 216, 'precision': 0.5142857142857142, 'recall': 0.1565217391304348, 'run': 1}
+0.7505923652982986 0.6840774152252681
+train_slot: 2
+defense: {'task': 2, 'mode': 'emb', 'removed': 4452, 'num_edges': 104604, 'removed_undirected': 2130, 'added_undirected': 3820, 'tp': 916, 'precision': 0.4300469483568075, 'recall': 0.23979057591623038, 'run': 1}
+0.8065852139669402 0.7478694355617113
+train_slot: 3
+defense: {'task': 3, 'mode': 'emb', 'removed': 12766, 'num_edges': 192344, 'removed_undirected': 6192, 'added_undirected': 7222, 'tp': 2408, 'precision': 0.3888888888888889, 'recall': 0.3334256438659651, 'run': 1}
+0.8242117219206471 0.7668054371200959
+train_slot: 4
+defense: {'task': 4, 'mode': 'emb', 'removed': 10786, 'num_edges': 122742, 'removed_undirected': 5291, 'added_undirected': 5012, 'tp': 1569, 'precision': 0.2965412965412965, 'recall': 0.313048683160415, 'run': 1}
+0.8129990685052525 0.7567314146194906
+train_slot: 0
+defense: {'task': 0, 'mode': 'skip', 'removed': 0, 'num_edges': 33478, 'run': 2}
+0.6541301971150333 0.5316644118341343
+train_slot: 1
+defense: {'task': 1, 'mode': 'emb', 'removed': 968, 'num_edges': 39718, 'removed_undirected': 459, 'added_undirected': 1380, 'tp': 229, 'precision': 0.4989106753812636, 'recall': 0.16594202898550725, 'run': 2}
+0.7502187962924527 0.6859880408759295
+train_slot: 2
+defense: {'task': 2, 'mode': 'emb', 'removed': 4400, 'num_edges': 104604, 'removed_undirected': 2114, 'added_undirected': 3820, 'tp': 886, 'precision': 0.41911069063386946, 'recall': 0.2319371727748691, 'run': 2}
+0.8077821007902086 0.7552222644013773
+train_slot: 3
+defense: {'task': 3, 'mode': 'emb', 'removed': 12752, 'num_edges': 192344, 'removed_undirected': 6161, 'added_undirected': 7222, 'tp': 2416, 'precision': 0.39214413244603147, 'recall': 0.33453337025754637, 'run': 2}
+0.8213899085118139 0.7704834226650812
+train_slot: 4
+defense: {'task': 4, 'mode': 'emb', 'removed': 9458, 'num_edges': 122742, 'removed_undirected': 4651, 'added_undirected': 5012, 'tp': 1382, 'precision': 0.297140399913997, 'recall': 0.27573822825219474, 'run': 2}
+0.8166185335121477 0.7689600256406015
+train_slot: 0
+defense: {'task': 0, 'mode': 'skip', 'removed': 0, 'num_edges': 33478, 'run': 3}
+0.6625909568475714 0.5428310110077746
+train_slot: 1
+defense: {'task': 1, 'mode': 'emb', 'removed': 926, 'num_edges': 39718, 'removed_undirected': 447, 'added_undirected': 1380, 'tp': 226, 'precision': 0.5055928411633109, 'recall': 0.16376811594202897, 'run': 3}
+0.7581185297613425 0.7020192294237493
+train_slot: 2
+defense: {'task': 2, 'mode': 'emb', 'removed': 5116, 'num_edges': 104604, 'removed_undirected': 2439, 'added_undirected': 3820, 'tp': 1035, 'precision': 0.42435424354243545, 'recall': 0.2709424083769634, 'run': 3}
+0.8034983175465149 0.7504982657524442
+train_slot: 3
+defense: {'task': 3, 'mode': 'emb', 'removed': 13642, 'num_edges': 192344, 'removed_undirected': 6579, 'added_undirected': 7222, 'tp': 2550, 'precision': 0.3875968992248062, 'recall': 0.35308778731653284, 'run': 3}
+0.8101420749706615 0.7578223780959397
+train_slot: 4
+defense: {'task': 4, 'mode': 'emb', 'removed': 11358, 'num_edges': 122742, 'removed_undirected': 5570, 'added_undirected': 5012, 'tp': 1547, 'precision': 0.277737881508079, 'recall': 0.308659217877095, 'run': 3}
+0.8067876168972365 0.758621578568718
+train_slot: 0
+defense: {'task': 0, 'mode': 'skip', 'removed': 0, 'num_edges': 33478, 'run': 4}
+0.6702586596580808 0.5536578218457887
+train_slot: 1
+defense: {'task': 1, 'mode': 'emb', 'removed': 1022, 'num_edges': 39718, 'removed_undirected': 486, 'added_undirected': 1380, 'tp': 232, 'precision': 0.4773662551440329, 'recall': 0.1681159420289855, 'run': 4}
+0.754802175253113 0.6861213558769897
+train_slot: 2
+defense: {'task': 2, 'mode': 'emb', 'removed': 4750, 'num_edges': 104604, 'removed_undirected': 2262, 'added_undirected': 3820, 'tp': 958, 'precision': 0.4235190097259063, 'recall': 0.25078534031413613, 'run': 4}
+0.8101876844227839 0.7595881552798562
+train_slot: 3
+defense: {'task': 3, 'mode': 'emb', 'removed': 14142, 'num_edges': 192344, 'removed_undirected': 6836, 'added_undirected': 7222, 'tp': 2589, 'precision': 0.37873025160912815, 'recall': 0.35848795347549156, 'run': 4}
+0.819920939431703 0.7781334140552114
+train_slot: 4
+defense: {'task': 4, 'mode': 'emb', 'removed': 11928, 'num_edges': 122742, 'removed_undirected': 5854, 'added_undirected': 5012, 'tp': 1584, 'precision': 0.27058421592073795, 'recall': 0.3160415003990423, 'run': 4}
+0.8158246478713854 0.7802292121884657
+train_slot: 0
+defense: {'task': 0, 'mode': 'skip', 'removed': 0, 'num_edges': 33478, 'run': 5}
+0.6569372431786602 0.5323173793435612
+train_slot: 1
+defense: {'task': 1, 'mode': 'emb', 'removed': 690, 'num_edges': 39718, 'removed_undirected': 336, 'added_undirected': 1380, 'tp': 182, 'precision': 0.5416666666666666, 'recall': 0.1318840579710145, 'run': 5}
+0.7646028750863908 0.69580552590223
+train_slot: 2
+defense: {'task': 2, 'mode': 'emb', 'removed': 4540, 'num_edges': 104604, 'removed_undirected': 2173, 'added_undirected': 3820, 'tp': 936, 'precision': 0.43074091118269675, 'recall': 0.2450261780104712, 'run': 5}
+0.8103214330631414 0.7560061904052837
+train_slot: 3
+defense: {'task': 3, 'mode': 'emb', 'removed': 12854, 'num_edges': 192344, 'removed_undirected': 6204, 'added_undirected': 7222, 'tp': 2482, 'precision': 0.40006447453255967, 'recall': 0.3436721129880919, 'run': 5}
+0.8202683870763334 0.7679361470771984
+train_slot: 4
+defense: {'task': 4, 'mode': 'emb', 'removed': 10432, 'num_edges': 122742, 'removed_undirected': 5123, 'added_undirected': 5012, 'tp': 1479, 'precision': 0.2886980284989264, 'recall': 0.29509177972865125, 'run': 5}
+0.8137884942232833 0.7680345909412494
+train_slot: 0
+defense: {'task': 0, 'mode': 'skip', 'removed': 0, 'num_edges': 33478, 'run': 6}
+0.6684550045285028 0.5563306865942885
+train_slot: 1
+defense: {'task': 1, 'mode': 'emb', 'removed': 1254, 'num_edges': 39718, 'removed_undirected': 594, 'added_undirected': 1380, 'tp': 278, 'precision': 0.468013468013468, 'recall': 0.20144927536231885, 'run': 6}
+0.7520549507128016 0.6909322441101149
+train_slot: 2
+defense: {'task': 2, 'mode': 'emb', 'removed': 4872, 'num_edges': 104604, 'removed_undirected': 2324, 'added_undirected': 3820, 'tp': 962, 'precision': 0.4139414802065404, 'recall': 0.2518324607329843, 'run': 6}
+0.8037780991990842 0.7466231101645711
+train_slot: 3
+defense: {'task': 3, 'mode': 'emb', 'removed': 16340, 'num_edges': 192344, 'removed_undirected': 7873, 'added_undirected': 7222, 'tp': 2835, 'precision': 0.36009145179728186, 'recall': 0.3925505400166159, 'run': 6}
+0.8197674394920632 0.7679618289088982
+train_slot: 4
+defense: {'task': 4, 'mode': 'emb', 'removed': 13200, 'num_edges': 122742, 'removed_undirected': 6483, 'added_undirected': 5012, 'tp': 1716, 'precision': 0.26469227209625174, 'recall': 0.3423782920989625, 'run': 6}2026-11-13 17:16:15,305:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:16:54,432:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:17:07,322:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:17:39,474:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:18:27,542:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:19:06,895:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:19:20,527:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:19:53,525:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:20:43,339:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:21:23,756:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:21:36,758:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:22:09,061:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:23:01,821:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+
+0.8114835559810687 0.766858485723476
+train_slot: 0
+defense: {'task': 0, 'mode': 'skip', 'removed': 0, 'num_edges': 33478, 'run': 7}
+0.6610540175805205 0.5587417421213444
+train_slot: 1
+defense: {'task': 1, 'mode': 'emb', 'removed': 932, 'num_edges': 39718, 'removed_undirected': 451, 'added_undirected': 1380, 'tp': 216, 'precision': 0.4789356984478936, 'recall': 0.1565217391304348, 'run': 7}
+0.7598835135691457 0.6938847141076052
+train_slot: 2
+defense: {'task': 2, 'mode': 'emb', 'removed': 3936, 'num_edges': 104604, 'removed_undirected': 1882, 'added_undirected': 3820, 'tp': 822, 'precision': 0.436769394261424, 'recall': 0.21518324607329842, 'run': 7}
+0.8131031938352435 0.7616844001968948
+train_slot: 3
+defense: {'task': 3, 'mode': 'emb', 'removed': 12200, 'num_edges': 192344, 'removed_undirected': 5876, 'added_undirected': 7222, 'tp': 2220, 'precision': 0.3778080326752893, 'recall': 0.30739407366380506, 'run': 7}
+0.8214685755219034 0.7721125669985492
+train_slot: 4
+defense: {'task': 4, 'mode': 'emb', 'removed': 10184, 'num_edges': 122742, 'removed_undirected': 5007, 'added_undirected': 5012, 'tp': 1398, 'precision': 0.2792091072498502, 'recall': 0.2789305666400638, 'run': 7}
+0.8187697747197481 0.7730924502325196
+train_slot: 0
+defense: {'task': 0, 'mode': 'skip', 'removed': 0, 'num_edges': 33478, 'run': 8}
+0.6774259015659634 0.5503399324819085
+train_slot: 1
+defense: {'task': 1, 'mode': 'emb', 'removed': 998, 'num_edges': 39718, 'removed_undirected': 474, 'added_undirected': 1380, 'tp': 245, 'precision': 0.5168776371308017, 'recall': 0.17753623188405798, 'run': 8}
+0.7581547289455894 0.6859080720702747
+train_slot: 2
+defense: {'task': 2, 'mode': 'emb', 'removed': 4542, 'num_edges': 104604, 'removed_undirected': 2172, 'added_undirected': 3820, 'tp': 927, 'precision': 0.42679558011049723, 'recall': 0.24267015706806283, 'run': 8}
+0.8018274114466524 0.7502834138258992
+train_slot: 3
+defense: {'task': 3, 'mode': 'emb', 'removed': 12958, 'num_edges': 192344, 'removed_undirected': 6249, 'added_undirected': 7222, 'tp': 2388, 'precision': 0.38214114258281323, 'recall': 0.3306563278870119, 'run': 8}
+0.8169614392920308 0.7655193931666695
+train_slot: 4
+defense: {'task': 4, 'mode': 'emb', 'removed': 10640, 'num_edges': 122742, 'removed_undirected': 5217, 'added_undirected': 5012, 'tp': 1453, 'precision': 0.2785125551082998, 'recall': 0.28990422984836395, 'run': 8}
+0.8136787706141576 0.7636584805676383
+train_slot: 0
+defense: {'task': 0, 'mode': 'skip', 'removed': 0, 'num_edges': 33478, 'run': 9}
+0.6588068548950422 0.5400339428030112
+train_slot: 1
+defense: {'task': 1, 'mode': 'emb', 'removed': 1302, 'num_edges': 39718, 'removed_undirected': 610, 'added_undirected': 1380, 'tp': 279, 'precision': 0.45737704918032784, 'recall': 0.20217391304347826, 'run': 9}
+0.7537231661243128 0.6876824908171506
+train_slot: 2
+defense: {'task': 2, 'mode': 'emb', 'removed': 5294, 'num_edges': 104604, 'removed_undirected': 2539, 'added_undirected': 3820, 'tp': 1075, 'precision': 0.42339503741630563, 'recall': 0.281413612565445, 'run': 9}
+0.8106121465181771 0.7623928098058523
+train_slot: 3
+defense: {'task': 3, 'mode': 'emb', 'removed': 14310, 'num_edges': 192344, 'removed_undirected': 6901, 'added_undirected': 7222, 'tp': 2639, 'precision': 0.3824083466164324, 'recall': 0.36541124342287457, 'run': 9}
+0.8174400144433245 0.7698186400804568
+train_slot: 4
+defense: {'task': 4, 'mode': 'emb', 'removed': 11676, 'num_edges': 122742, 'removed_undirected': 5720, 'added_undirected': 5012, 'tp': 1576, 'precision': 0.2755244755244755, 'recall': 0.31444533120510776, 'run': 9}
+0.8118630040321255 0.7668779584320637

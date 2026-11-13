@@ -1,0 +1,140 @@
+2026-11-13 16:37:19,157:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:37:31,913:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:38:06,136:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:38:56,550:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:39:39,362:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:39:52,604:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:40:24,400:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:41:17,889:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:42:03,770:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:42:18,651:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:42:50,838:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:43:44,666:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:44:29,970:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:44:44,313:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:45:21,394:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:46:18,729:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:47:02,755:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:47:17,818:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:47:51,660:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:48:42,211:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:49:30,411:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:49:42,296:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:50:16,551:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:51:11,861:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:51:54,300:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:52:06,892:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:52:39,550:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:53:34,067:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:54:15,563:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:54:28,728:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:54:59,773:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:55:50,831:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:56:33,200:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:56:47,051:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:57:20,365:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:58:12,360:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:58:53,445:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:59:05,554:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 16:59:41,681:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-13 17:00:35,526:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+train_slot: 0
+0.6368671866205418 0.5142997556530738
+train_slot: 1
+0.7380900646744625 0.6554668064949821
+train_slot: 2
+0.7885053220652556 0.7293562822846946
+train_slot: 3
+0.8033041147692459 0.7544193823246594
+train_slot: 4
+0.7955121051896348 0.744349076082917
+train_slot: 0
+0.6242118978635486 0.49218050992132084
+train_slot: 1
+0.7351775847143813 0.6645268884181825
+train_slot: 2
+0.7890769755881815 0.7252451791530062
+train_slot: 3
+0.8024771099808825 0.7442930571888579
+train_slot: 4
+0.7939925478268435 0.7464666840085519
+train_slot: 0
+0.6343816476315761 0.5083488489466367
+train_slot: 1
+0.7357367412160296 0.6676405490128093
+train_slot: 2
+0.7870874238200455 0.731068526862708
+train_slot: 3
+0.7978186221286782 0.7456377237568932
+train_slot: 4
+0.7923048558906268 0.7439040581360122
+train_slot: 0
+0.6481479288809544 0.5241181670315792
+train_slot: 1
+0.7392709884238734 0.6745564453597449
+train_slot: 2
+0.7883724896497322 0.7310487716100638
+train_slot: 3
+0.7971488673905981 0.7443493765078286
+train_slot: 4
+0.7895713600165974 0.7381285323125772
+train_slot: 0
+0.647440029002987 0.5278359070479227
+train_slot: 1
+0.740824323756563 0.6655445626816533
+train_slot: 2
+0.7902673655217715 0.7368571349341301
+train_slot: 3
+0.8052480061030913 0.7586250747477796
+train_slot: 4
+0.7935874513348168 0.7491895435089249
+train_slot: 0
+0.6335024187167934 0.5063281310561557
+train_slot: 1
+0.7452375806615119 0.6710925751302532
+train_slot: 2
+0.7902046776281687 0.7300923069460439
+train_slot: 3
+0.8005213143881362 0.7440629472550249
+train_slot: 4
+0.7869175313283094 0.7345025053184295
+train_slot: 0
+0.651237597102727 0.5354049431759691
+train_slot: 1
+0.7372723184790333 0.6727299017985883
+train_slot: 2
+0.7865386549990387 0.7235720977618187
+train_slot: 3
+0.8016919379835857 0.7479623714140833
+train_slot: 4
+0.7916030801127044 0.7439752527840512
+train_slot: 0
+0.6439335442222736 0.5365635360386823
+train_slot: 1
+0.7413991406629357 0.6724250001770539
+train_slot: 2
+0.7921662565411823 0.7354629426150014
+train_slot: 3
+0.799274156456274 0.7455433979596306
+train_slot: 4
+0.7967647660506519 0.7426566432785585
+train_slot: 0
+0.6566974660456975 0.5262116352997075
+train_slot: 1
+0.7398783034282742 0.667954029213416
+train_slot: 2
+0.7804910129124102 0.7237268276623644
+train_slot: 3
+0.7961720257798379 0.7431763486666365
+train_slot: 4
+0.7875214355725699 0.7415750776957215
+train_slot: 0
+0.6438678814416742 0.5197710931170669
+train_slot: 1
+0.7355844071617493 0.6658728965566696
+train_slot: 2
+0.7923686616795682 0.7367050499293989
+train_slot: 3
+0.7979077123718976 0.7516160158870566
+train_slot: 4
+0.7867850245277088 0.7408379465267154

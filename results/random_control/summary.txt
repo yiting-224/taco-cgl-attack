@@ -1,0 +1,61 @@
+run                                                metric              AP        AF(code)         AF(std)              LA
+official                                           f1     81.65 ±  0.23    3.14 ±  0.15    3.92 ±  0.19   84.76 ±  0.22
+official                                           bac    77.00 ±  0.53    2.35 ±  0.64    2.94 ±  0.80   78.91 ±  0.50
+rc_random_none                                     f1     81.47 ±  0.44    2.94 ±  0.36    3.68 ±  0.45   84.37 ±  0.28
+rc_random_none                                     bac    77.08 ±  0.46    2.25 ±  0.60    2.79 ±  0.78   78.80 ±  0.58
+rc_random_none_evalptb                             f1     79.15 ±  0.34    3.12 ±  0.33    3.90 ±  0.41   82.24 ±  0.29
+rc_random_none_evalptb                             bac    74.26 ±  0.39    2.30 ±  0.59    2.85 ±  0.77   76.03 ±  0.56
+rc_random_emb                                      f1     81.40 ±  0.34    3.03 ±  0.29    3.78 ±  0.36   84.40 ±  0.30
+rc_random_emb                                      bac    76.71 ±  0.64    2.25 ±  0.51    2.81 ±  0.64   78.53 ±  0.66
+
+Paired vs baseline official (Δ in points, 95% CI; p: paired t / Wilcoxon, Holm-adjusted)
+  f1   AP        rc_random_none                                Δ  -0.18 ±  0.33   p_t 0.2565   p_w 0.3750
+  f1   AP        rc_random_none_evalptb                        Δ  -2.50 ±  0.27   p_t 0.0000   p_w 0.0059
+  f1   AP        rc_random_emb                                 Δ  -0.25 ±  0.24   p_t 0.0870   p_w 0.0977
+  f1   AF(code)  rc_random_none                                Δ  -0.20 ±  0.23   p_t 0.2577   p_w 0.4805
+  f1   AF(code)  rc_random_none_evalptb                        Δ  -0.02 ±  0.21   p_t 0.8639   p_w 0.7695
+  f1   AF(code)  rc_random_emb                                 Δ  -0.11 ±  0.19   p_t 0.4313   p_w 0.6445
+  f1   AF(std)   rc_random_none                                Δ  -0.24 ±  0.29   p_t 0.2577   p_w 0.4805
+  f1   AF(std)   rc_random_none_evalptb                        Δ  -0.02 ±  0.26   p_t 0.8639   p_w 0.7695
+  f1   AF(std)   rc_random_emb                                 Δ  -0.14 ±  0.24   p_t 0.4313   p_w 0.6445
+  f1   LA        rc_random_none                                Δ  -0.39 ±  0.12   p_t 0.0001   p_w 0.0059
+  f1   LA        rc_random_none_evalptb                        Δ  -2.52 ±  0.14   p_t 0.0000   p_w 0.0059
+  f1   LA        rc_random_emb                                 Δ  -0.37 ±  0.10   p_t 0.0000   p_w 0.0059
+  bac  AP        rc_random_none                                Δ  +0.09 ±  0.44   p_t 0.6747   p_w 0.7695
+  bac  AP        rc_random_none_evalptb                        Δ  -2.74 ±  0.40   p_t 0.0000   p_w 0.0059
+  bac  AP        rc_random_emb                                 Δ  -0.29 ±  0.33   p_t 0.1565   p_w 0.2617
+  bac  AF(code)  rc_random_none                                Δ  -0.10 ±  0.40   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  rc_random_none_evalptb                        Δ  -0.06 ±  0.46   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  rc_random_emb                                 Δ  -0.11 ±  0.39   p_t 1.0000   p_w 1.0000
+  bac  AF(std)   rc_random_none                                Δ  -0.15 ±  0.52   p_t 1.0000   p_w 1.0000
+  bac  AF(std)   rc_random_none_evalptb                        Δ  -0.09 ±  0.59   p_t 1.0000   p_w 1.0000
+  bac  AF(std)   rc_random_emb                                 Δ  -0.13 ±  0.48   p_t 1.0000   p_w 1.0000
+  bac  LA        rc_random_none                                Δ  -0.12 ±  0.16   p_t 0.1310   p_w 0.1934
+  bac  LA        rc_random_none_evalptb                        Δ  -2.88 ±  0.12   p_t 0.0000   p_w 0.0059
+  bac  LA        rc_random_emb                                 Δ  -0.38 ±  0.15   p_t 0.0005   p_w 0.0059
+
+F1 matrices (mean over runs, %)
+official
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.18  83.51      -      -      -
+  after task 2:  87.15  82.19  81.80      -      -
+  after task 3:  85.88  79.95  80.33  84.32      -
+  after task 4:  85.59  78.08  78.45  82.04  84.07
+rc_random_none
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.25  82.83      -      -      -
+  after task 2:  86.77  81.38  81.32      -      -
+  after task 3:  85.67  79.73  80.25  83.80      -
+  after task 4:  85.66  77.75  78.26  81.87  83.80
+rc_random_none_evalptb
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.25  80.71      -      -      -
+  after task 2:  86.77  79.25  78.25      -      -
+  after task 3:  85.67  77.52  77.15  81.03      -
+  after task 4:  85.62  75.32  75.33  78.36  81.10
+rc_random_emb
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.11  82.90      -      -      -
+  after task 2:  86.80  81.30  81.23      -      -
+  after task 3:  85.25  79.27  80.16  83.83      -
+  after task 4:  85.50  77.34  78.32  81.92  83.92

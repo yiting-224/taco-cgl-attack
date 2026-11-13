@@ -63,7 +63,9 @@ def paired(x, base):
 
 
 def name(p):
-    return p.split('/')[-1].replace('_raw.pkl', '')
+    n = p.split('/')[-1].replace('_raw.pkl', '')
+    prefix = 'DYGRA_GCN_kindle_reduction_0.5_'
+    return n[len(prefix):] if n.startswith(prefix) and len(n) > len(prefix) else n
 
 
 def main():
