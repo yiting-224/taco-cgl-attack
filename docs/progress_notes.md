@@ -382,3 +382,24 @@ BACC 的趨勢相同，見 `summary.txt`。`feat` 在 BACC 上的代價更大：
 - `attacks/tdga_cgl.py` 加 `--forget`(梯度對準 ¬new_nodes_mask 的舊節點損失)。
 - `scripts/experiments/forgetting_experiment.sh`(5 組 × 10 runs)。
 - 困難:LoReTTA 腳本無 `--gpu` 參數,早期 gen 指令誤帶 `--gpu 1` 失敗,已改為不帶該參數重新產生。
+
+## 16. ACM 第二資料集 — 遺忘隔離驗證(2026-11-15)
+
+把遺忘隔離實驗(前面任務乾淨、只毒最後一個任務)移植到 TACO 原論文的第二個資料集 ACM。
+
+**資料前處理**:官方 `hanxiaoxue114/TACO` 的 `ACM-data-preprocessing/` 腳本。原始 `acm.v9.zip`(655MB,官方 .org 連結失效,改用 `lfs.aminer.cn`)→ `acm.txt`(2.12GB)→ `0-process_dataset`(解析 238 萬論文)→ `1-build_graph`(10 任務、4 venue 類、1024-dim 標題詞袋)→ LCC → masks。
+- **困難**:官方 `2-get_largest_connected_component.py` 是純 Python O(N·E) DFS,大圖上要數小時。改寫 `2fast-get_largest_connected_component.py`(scipy connected_components,輸出完全相同的 LCC + new_nodes_mask),秒級完成。這是前處理加速,不影響 TACO 模型本身。
+- LCC 後每任務 1258–34874 節點、3344–126082 邊(比 Kindle 小)。
+
+**可行性**:單 run 196s、GPU 2.2/4GB 無 OOM。每組 10-run 約 34–40 分鐘。
+
+**結果**(遺忘隔離,毒 task 9,eval 乾淨,10 runs,成對檢定 + Holm):
+
+| 設定 | ΔAP | ΔAF | p(ΔAF) t/w |
+|---|---|---|---|
+| T-SPEAR | +0.07 | −0.06 | 0.81 / 0.63 |
+| LoReTTA | −0.17 | +0.19 | 0.39 / 0.49 |
+| TGA | −0.07 | +0.06 | 0.79 / 0.85 |
+| MemFreezing | +0.11 | −0.11 | 0.59 / 0.63 |
+
+clean AF=9.41(±5,波動大,10 任務)。**四個攻擊 ΔAF 全部不顯著**。Kindle 上唯一顯著的 TGA 訊號(AF +0.17\*)在 ACM 完全不複製(+0.06, p=0.79)→ 該訊號是 Kindle 特有、脆弱的。**結論:TACO 抗邊層面投毒遺忘的能力在第二個資料集上同樣成立,且更乾淨。** 細節 `results/attacks/acm_forgetting/`。
