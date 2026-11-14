@@ -1,0 +1,173 @@
+2026-11-14 11:03:49,307:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:04:21,074:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:04:54,447:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:05:14,833:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:05:47,210:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:06:39,504:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:07:10,447:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:07:45,475:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:08:06,989:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:08:38,932:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:09:13,345:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:09:35,217:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:10:05,775:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:10:59,429:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:11:31,479:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:12:28,954:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 0}
+0.6246490456316223 0.493387216192993
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 13658, 'num_edges': 35476, 'removed_undirected': 5485, 'added_undirected': 462, 'tp': 319, 'precision': 0.058158614402917044, 'recall': 0.6904761904761905, 'run': 0}
+0.738788378623937 0.6511540957264764
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 35500, 'num_edges': 93734, 'removed_undirected': 15021, 'added_undirected': 1419, 'tp': 963, 'precision': 0.06411024565608149, 'recall': 0.678646934460888, 'run': 0}
+0.7989194684190614 0.7322186738067977
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64094, 'num_edges': 173180, 'removed_undirected': 28298, 'added_undirected': 2904, 'tp': 2005, 'precision': 0.07085306382076471, 'recall': 0.6904269972451791, 'run': 0}
+0.8084551197062618 0.7447628613008523
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 39800, 'num_edges': 109320, 'removed_undirected': 18758, 'added_undirected': 1877, 'tp': 1244, 'precision': 0.06631837082844654, 'recall': 0.6627597229621737, 'run': 0}
+0.8043467143967109 0.7335212166212342
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 1}
+0.6269959572299536 0.4900686427819396
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 13658, 'num_edges': 35476, 'removed_undirected': 5485, 'added_undirected': 462, 'tp': 319, 'precision': 0.058158614402917044, 'recall': 0.6904761904761905, 'run': 1}
+0.7476609587474254 0.6618174394906995
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 35500, 'num_edges': 93734, 'removed_undirected': 15021, 'added_undirected': 1419, 'tp': 963, 'precision': 0.06411024565608149, 'recall': 0.678646934460888, 'run': 1}
+0.8044357363323184 0.734803674094705
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64094, 'num_edges': 173180, 'removed_undirected': 28298, 'added_undirected': 2904, 'tp': 2005, 'precision': 0.07085306382076471, 'recall': 0.6904269972451791, 'run': 1}
+0.80553799321951 0.7359908647787828
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 39800, 'num_edges': 109320, 'removed_undirected': 18758, 'added_undirected': 1877, 'tp': 1244, 'precision': 0.06631837082844654, 'recall': 0.6627597229621737, 'run': 1}
+0.8032046412255197 0.7369537526944293
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 2}
+0.6325672186815935 0.5010205304733388
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 13658, 'num_edges': 35476, 'removed_undirected': 5485, 'added_undirected': 462, 'tp': 319, 'precision': 0.058158614402917044, 'recall': 0.6904761904761905, 'run': 2}
+0.7503450505234232 0.6613654666181835
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 35500, 'num_edges': 93734, 'removed_undirected': 15021, 'added_undirected': 1419, 'tp': 963, 'precision': 0.06411024565608149, 'recall': 0.678646934460888, 'run': 2}
+0.7965515900437254 0.7293932166587513
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64094, 'num_edges': 173180, 'removed_undirected': 28298, 'added_undirected': 2904, 'tp': 2005, 'precision': 0.07085306382076471, 'recall': 0.6904269972451791, 'run': 2}
+0.8069583572400777 0.7428080231808194
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 39800, 'num_edges': 109320, 'removed_undirected': 18758, 'added_undirected': 1877, 'tp': 1244, 'precision': 0.06631837082844654, 'recall': 0.6627597229621737, 'run': 2}
+0.8042861617885242 0.7410551875225811
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 3}
+0.6493429477954049 0.5255649128630955
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 13658, 'num_edges': 35476, 'removed_undirected': 5485, 'added_undirected': 462, 'tp': 319, 'precision': 0.058158614402917044, 'recall': 0.6904761904761905, 'run': 3}
+0.755009699389856 0.6780243868778725
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 35500, 'num_edges': 93734, 'removed_undirected': 15021, 'added_undirected': 1419, 'tp': 963, 'precision': 0.06411024565608149, 'recall': 0.678646934460888, 'run': 3}
+0.801489706625309 0.7334611875114997
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64094, 'num_edges': 173180, 'removed_undirected': 28298, 'added_undirected': 2904, 'tp': 2005, 'precision': 0.07085306382076471, 'recall': 0.6904269972451791, 'run': 3}
+0.8057008665825776 0.7375973719595487
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 39800, 'num_edges': 109320, 'removed_undirected': 18758, 'added_undirected': 1877, 'tp': 1244, 'precision': 0.06631837082844654, 'recall': 0.6627597229621737, 'run': 3}
+0.8042877826996284 0.736893156052695
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 4}
+0.6405295215351757 0.5075714348536654
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 13658, 'num_edges': 35476, 'removed_undirected': 5485, 'added_undirected': 462, 'tp': 319, 'precision': 0.058158614402917044, 'recall': 0.6904761904761905, 'run': 4}
+0.7412818389454747 0.6487082185930546
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 35500, 'num_edges': 93734, 'removed_undirected': 15021, 'added_undirected': 1419, 'tp': 963, 'precision': 0.06411024565608149, 'recall': 0.678646934460888, 'run': 4}
+0.803980072809665 0.7413851238422259
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64094, 'num_edges': 173180, 'removed_undirected': 28298, 'added_undirected': 2904, 'tp': 2005, 'precision': 0.07085306382076471, 'recall': 0.6904269972451791, 'run': 4}
+0.8126641458964863 0.7522589028952315
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 39800, 'num_edges': 109320, 'removed_undirected': 18758, 'added_undirected': 1877, 'tp': 1244, 'precision': 0.06631837082844654, 'recall': 0.6627597229621737, 'run': 4}
+0.8088344513346698 0.7500396219344657
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 5}
+0.6409278735465732 0.5142305987595925
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 13658, 'num_edges': 35476, 'removed_undirected': 5485, 'added_undirected': 462, 'tp': 319, 'precision': 0.058158614402917044, 'recall': 0.6904761904761905, 'run': 5}
+0.7598325621270066 0.6800199004036408
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 35500, 'num_edges': 93734, 'removed_undirected': 15021, 'added_undirected': 1419, 'tp': 963, 'precision': 0.06411024565608149, 'recall': 0.678646934460888, 'run': 5}
+0.8033240141656685 0.7409410572068553
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64094, 'num_edges': 173180, 'removed_undirected': 28298, 'added_undirected': 2904, 'tp': 2005, 'precision': 0.07085306382076471, 'recall': 0.6904269972451791, 'run': 5}
+0.8075832493262788 0.7472125495478157
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 39800, 'num_edges': 109320, 'removed_undirected': 18758, 'added_undirected': 1877, 'tp': 1244, 'precision': 0.06631837082844654, 'recall': 0.6627597229621737, 'run': 5}
+0.8035350226174163 0.740988403720793
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 6}
+0.6398214407271565 0.50373857274889
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 13658, 'num_edges': 35476, 'removed_undirected': 5485, 'added_undirected': 462, 'tp': 319, 'precision': 0.058158614402917044, 'recall': 0.6904761904761905, 'run': 6}
+0.7455756275103225 0.6663650358808126
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 35500, 'num_edges': 93734, 'removed_undirected': 15021, 'added_undirected': 1419, 'tp': 963, 'precision': 0.06411024565608149, 'recall': 0.678646934460888, 'run': 6}
+0.7999286187834428 0.7333811498232239
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64094, 'num_edges': 173180, 'removed_undirected': 28298, 'added_undirected': 2904, 'tp': 2005, 'precision': 0.07085306382076471, 'recall': 0.6904269972451791, 'run': 6}
+0.8063829323405578 0.7428704768642929
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 39800, 'num_edges': 109320, 'removed_undirected': 18758, 'added_undirected': 1877, 'tp': 1244, 'precision': 0.06631837082844654, 'recall': 0.6627597229621737, 'run': 6}2026-11-14 11:13:01,342:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:13:58,815:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:14:30,328:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:15:25,707:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:15:57,460:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:16:51,805:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 11:17:22,642:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+
+0.8064895657561151 0.7400395887433651
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 7}
+0.6348563013824347 0.5167575414647592
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 13658, 'num_edges': 35476, 'removed_undirected': 5485, 'added_undirected': 462, 'tp': 319, 'precision': 0.058158614402917044, 'recall': 0.6904761904761905, 'run': 7}
+0.7563429134157884 0.6720998988805458
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 35500, 'num_edges': 93734, 'removed_undirected': 15021, 'added_undirected': 1419, 'tp': 963, 'precision': 0.06411024565608149, 'recall': 0.678646934460888, 'run': 7}
+0.8046624798863578 0.7382169765256383
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64094, 'num_edges': 173180, 'removed_undirected': 28298, 'added_undirected': 2904, 'tp': 2005, 'precision': 0.07085306382076471, 'recall': 0.6904269972451791, 'run': 7}
+0.8131039101035831 0.7513319474819713
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 39800, 'num_edges': 109320, 'removed_undirected': 18758, 'added_undirected': 1877, 'tp': 1244, 'precision': 0.06631837082844654, 'recall': 0.6627597229621737, 'run': 7}
+0.8068738057985898 0.7430037573075704
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 8}
+0.6593902190432683 0.5240399936545953
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 13658, 'num_edges': 35476, 'removed_undirected': 5485, 'added_undirected': 462, 'tp': 319, 'precision': 0.058158614402917044, 'recall': 0.6904761904761905, 'run': 8}
+0.7502210373457466 0.6738719847426787
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 35500, 'num_edges': 93734, 'removed_undirected': 15021, 'added_undirected': 1419, 'tp': 963, 'precision': 0.06411024565608149, 'recall': 0.678646934460888, 'run': 8}
+0.8003812793650207 0.7398740105934336
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64094, 'num_edges': 173180, 'removed_undirected': 28298, 'added_undirected': 2904, 'tp': 2005, 'precision': 0.07085306382076471, 'recall': 0.6904269972451791, 'run': 8}
+0.8042080963106364 0.7401791820340555
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 39800, 'num_edges': 109320, 'removed_undirected': 18758, 'added_undirected': 1877, 'tp': 1244, 'precision': 0.06631837082844654, 'recall': 0.6627597229621737, 'run': 8}
+0.7991307103153894 0.7408825086637466
+train_slot: 0
+defense: {'task': 0, 'mode': 'feat', 'removed': 13572, 'num_edges': 33478, 'run': 9}
+0.6447044997149534 0.5128725970944242
+train_slot: 1
+defense: {'task': 1, 'mode': 'feat', 'removed': 13658, 'num_edges': 35476, 'removed_undirected': 5485, 'added_undirected': 462, 'tp': 319, 'precision': 0.058158614402917044, 'recall': 0.6904761904761905, 'run': 9}
+0.7473300938801608 0.6648163369525913
+train_slot: 2
+defense: {'task': 2, 'mode': 'feat', 'removed': 35500, 'num_edges': 93734, 'removed_undirected': 15021, 'added_undirected': 1419, 'tp': 963, 'precision': 0.06411024565608149, 'recall': 0.678646934460888, 'run': 9}
+0.802871252521326 0.7368144287867744
+train_slot: 3
+defense: {'task': 3, 'mode': 'feat', 'removed': 64094, 'num_edges': 173180, 'removed_undirected': 28298, 'added_undirected': 2904, 'tp': 2005, 'precision': 0.07085306382076471, 'recall': 0.6904269972451791, 'run': 9}
+0.811345378475199 0.758128612157128
+train_slot: 4
+defense: {'task': 4, 'mode': 'feat', 'removed': 39800, 'num_edges': 109320, 'removed_undirected': 18758, 'added_undirected': 1877, 'tp': 1244, 'precision': 0.06631837082844654, 'recall': 0.6627597229621737, 'run': 9}
+0.7966213668516278 0.7281266827915154

@@ -60,6 +60,28 @@ LoReTTA（AAAI 2026，`../ref/LoReTTA/`）原本也針對 **CTDG 連結預測**�
 3. **surrogate-free，不用標籤。** 和 LoReTTA 一致：移除與替換都只用結構（PageRank、度數），不訓練代理、不看標籤。對節點分類造成的傷害是**附帶效果**：被刪的高 PageRank 邊多半是連接樞紐的同類邊（對分類有用），補回的隨機重接線在多類別圖上大多會變成跨類別邊，兩者合起來破壞訊息傳遞。這也是 LoReTTA 和 T-SPEAR 的關鍵差異——T-SPEAR 只加邊、會抬高度數（可被偵測），LoReTTA 刪＋補、度數守恒（更隱蔽），而且真的刪掉了有用結構。
 4. **預算與輸出**：每任務移除 k = round(rate · |E_t|) 條、再補回同樣 k 條（淨邊數不變），分母與 T-SPEAR、隨機對照相同，三者可逐任務對比。輸出符合第 6 節：`perturbation_log` 同時記 `removed`（被刪的 k 條）與 `added`（補回的 k 條）。
 
+
+### 3c. Temporal Dynamics-Aware（TGA / TD-PGD，Sharma et al. KDD 2023）的最小改動與理由
+
+這篇針對**離散時間動態圖（DTDG）**，正好是 TACO 的快照設定。兩個貢獻：(1) **TDAP 約束**——每個快照的擾動量 ≤ ε·dA_t，dA_t = ‖A_t − A_{t-1}‖ 是相鄰快照的結構變化量，讓擾動「混進」自然演化、不破壞演化趨勢；(2) **TGA / TD-PGD**——用受害模型的**梯度**挑選最能增加下游損失的邊翻轉（白箱），TGA 是貪婪版、TD-PGD 是投影梯度版。同時在連結預測與節點分類上測過。
+
+移植到 TACO（快照圖節點分類）需要三項改動：
+
+1. **TDAP 預算在 TACO 上退化為每任務預算。** 理由：實測 TACO 的快照是**邊不重疊的增量切片**（相鄰任務共享邊 = 0，見 progress_notes 第 13 節），所以 dA_t = ‖A_t − A_{t-1}‖ = |E_t| + |E_{t-1}|，TDAP 給的預算與 |E_t| 同階、沒有鑑別度。為了和 T-SPEAR / LoReTTA / 隨機**同預算直接比較**，主實驗用 k_t = round(rate·|E_t|)（預設 rate 0.1）；另提供 `--eps` 跑真正的 TDAP 預算 k_t = round(ε·dA_t) 作對照。
+2. **梯度導引選邊（TGA）：受害模型梯度 → GCN 代理的損失梯度。** 理由：直接對 TACO 全管線（粗化 + reservoir）求邊梯度很複雜；用與受害者同族的 GCN 代理（hidden 48，訓練同 T-SPEAR）。把每條候選邊（所有既有邊供「刪」、取樣的非邊池供「加」）接上一個連續權重 w，前向用 `GraphConv(..., edge_weight=w)`，對節點分類損失反傳得 dL/dw。翻轉打分：既有邊取 −dL/dw（dL/dw<0 代表刪掉會抬高損失）、非邊取 +dL/dw（>0 代表加上會抬高損失），取分數最高的前 k_t 條翻轉。**這是本攻擊和前兩者的關鍵差異：用損失梯度挑「最傷」的邊，而非啟發式分數（T-SPEAR 用信心、LoReTTA 用 PageRank）。**
+3. **可加可刪、白箱用標籤。** TGA 原本是白箱、用下游任務損失（真實標籤）。攻擊者投毒的是訓練資料、TACO 本就用訓練標籤，所以代理也用 `mask_seed_0` 的 train 標籤算損失，忠於白箱設定。輸出符合第 6 節，`perturbation_log` 同記 `added` 與 `removed`。
+
+### 3d. MemFreezing（Dai et al., ICML 2025）的最小改動與理由
+
+MemFreezing 針對**記憶型 TGNN**：注入假節點／邊，把受害節點的 **memory 推進「凍結」狀態**（更新趨近停滯），汙染會長時間持續並沿圖擴散，且攻擊者只有**有限的未來知識**（看不到未來互動）。
+
+TACO 沒有 per-node memory 模組，但 DYGRA 透過 (a) reservoir 緩衝、(b) 拓撲感知粗化併成的**持久 super-node** 把資訊帶到後續任務。真正把資訊帶過去的是**持久節點**（在後面快照還會出現的舊節點）。移植需要四項改動：
+
+1. **目標：持久、高影響力節點。** 選「非 new_nodes_mask 的舊節點」中**度數最高**者（最可能被放進 reservoir / 在粗化裡居中，而且一定會在後續任務重現）。「有限未來知識」= 只用任務 t 自己的圖來選目標與下手。
+2. **凍結機制（結構化）：** 對每個目標節點 v，**集中**注入許多條邊，連到（代理預測）**類別不同且分散**的節點，使訊息傳遞把 v 的鄰域平均成一個扁平、非鑑別的表示——v 的嵌入不再反映真實類別，即「凍結記憶」的結構類比。
+3. **擴散：** 優先把目標連到該任務的**新節點**，把被凍結的訊號注入圖中最新的部分，而這正是會被帶進下一個任務的部分。
+4. **預算與集中度：** 總預算 k_t = round(rate·|E_t|)（同前三組可比），分配到前幾個目標、每個目標上限 `--cap`（預設 30，刻意調大）。**集中**是「凍結」的關鍵——與 T-SPEAR 的稀疏散佈、LoReTTA 的度數保持正好相反。這版只加邊、用代理預測挑跨類別鄰居（灰箱），`perturbation_log` 記 `added`。
+
 ---
 
 ## 4. 評估方式
@@ -212,6 +234,7 @@ taco_official/data/kindle_<attack>_<設定>/
 |---|---|---|
 | 第 1–3 節 T-SPEAR + 3b 節 LoReTTA 攻擊設計 | 研究者 + 指導教授 | 完成 |
 | 攻擊實作（`attacks/tspear_cgl.py`、`attacks/loretta_cgl.py`，輸出第 6 節格式） | 研究者 | 完成，10-run 主實驗見 progress_notes 第 11–12 節 |
+| 攻擊實作（`attacks/tdga_cgl.py` TGA、`attacks/memfreeze_cgl.py` MemFreezing） | 研究者 | 完成，10-run 主實驗見 progress_notes 第 13 節 |
 | `train.py` 加 `--data_dir`、`--eval_data_dir`、`--defense` | Claude | 完成，已通過回歸與冒煙測試（見 progress_notes 第 9 節） |
 | `scripts/check_stealth.py` | Claude | 完成 |
 | `summarize_taco.py` 加成對檢定、Holm 校正、LA、`--matrix` | Claude | 完成 |

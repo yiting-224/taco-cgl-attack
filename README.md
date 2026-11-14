@@ -4,7 +4,7 @@
 
 > **目前狀態：** 原始 TACO 已在 Kindle（GCN，10 runs）上重現：F1-AP 81.65 ± 0.23（論文 82.97 ± 2.05），BACC-AP 77.00 ± 0.53（論文 76.43 ± 2.53）。
 >
-> 改良版 **T-SPEAR**（[結果](results/attacks/tspear/)）與 **LoReTTA**（[結果](results/attacks/loretta/)）都已移植到 TACO 的快照圖節點分類設定並各自完成 10-run 實驗。在相同的 10% 邊預算下，**兩者的訓練時投毒都沒有造成災難性遺忘**（乾淨評估 F1-AP 分別 −0.26 / −0.12、AF 分別 +0.26 / +0.05，皆不顯著），與同預算隨機對照一致。LoReTTA 透過刪高 PageRank 邊 + 度數保持重接線，隱蔽性遠勝 T-SPEAR（度分布 KS p = 1.0），但仍打不動 TACO。詳見 [docs/progress_notes.md](docs/progress_notes.md) 第 10–12 節。
+> 四個已發表攻擊都已移植到 TACO 的快照圖**節點分類**設定並各自完成 10-run 實驗：**T-SPEAR**（[結果](results/attacks/tspear/)）、**LoReTTA**（[結果](results/attacks/loretta/)）、**TGA 梯度攻擊**（[結果](results/attacks/tdga/)）、**MemFreezing**（[結果](results/attacks/memfreeze/)）。在相同 10% 邊預算下，**沒有任何一個造成災難性遺忘**（乾淨評估 AF 皆不顯著上升），與同預算隨機對照一致。其中只有白箱梯度的 TGA 顯著拉低乾淨評估 AP（−0.83），但完全來自學習準確率（LA）、AF 持平，仍非遺忘。連結預測（link prediction）版本待做（TACO 官方僅支援節點分類）。彙整見 [docs/三組實驗摘要.md](docs/三組實驗摘要.md)，細節見 [docs/progress_notes.md](docs/progress_notes.md) 第 10–13 節。
 
 ## 參考論文與官方程式碼
 

@@ -17,7 +17,7 @@
   - F1-AP 81.65 ± 0.23、F1-AF 3.14 ± 0.15、BACC-AP 77.00 ± 0.53、BACC-AF 2.35 ± 0.64
   - 原始結果在 `results/taco_reproduction/`
 - 隨機對照實驗已完成（10 runs，`results/random_control/`）：10% 隨機加邊沒有造成遺忘，詳見 progress_notes 第 10 節。
-- 改良版 T-SPEAR（`attacks/tspear_cgl.py`）與 LoReTTA（`attacks/loretta_cgl.py`）都已實作並完成 10-run 主實驗，結果分別在 `results/attacks/tspear/`、`results/attacks/loretta/`：10% 邊預算下兩者的訓練時投毒都沒有造成遺忘（乾淨評估 AP/AF 皆不顯著），詳見 progress_notes 第 11–12 節。LoReTTA 隱蔽性遠勝 T-SPEAR 但同樣無效。
+- 四個攻擊的節點分類版都已實作並完成 10-run 主實驗：T-SPEAR、LoReTTA、TGA（`attacks/tdga_cgl.py`，梯度）、MemFreezing（`attacks/memfreeze_cgl.py`），結果在 `results/attacks/{tspear,loretta,tdga,memfreeze}/`。10% 邊預算下**都沒有造成遺忘**（乾淨評估 AF 皆不顯著）；只有 TGA 顯著拉低 AP（−0.83）但是 LA 非遺忘。彙整見 `docs/三組實驗摘要.md`，細節見 progress_notes 第 11–13 節。link prediction 版待做（與使用者確認 NC 先、LP 之後）。
 - `docs/attack_design.md`：評估（第 4 節）、防禦對照（第 5 節）、攻擊資料介面（第 6 節）已備；T-SPEAR（第 3 節）與 LoReTTA（第 3b 節）的攻擊設計都已完成。
 - 完整的進度、困難與解決方案在 `docs/progress_notes.md`。使用者會拿它向指導教授報告，有新進度或新困難時要同步更新。
 

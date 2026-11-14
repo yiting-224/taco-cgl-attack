@@ -315,3 +315,30 @@ BACC 的趨勢相同，見 `summary.txt`。`feat` 在 BACC 上的代價更大：
 - **train.py 的 data_dir 需要結尾斜線**：`datapath+'statistics'` 是字串相接，冒煙測試第一次忘了加斜線而找不到檔案。`attack_grid.sh` 內部用的是絕對路徑加斜線，沒問題。
 - **刪邊在 DGL 圖上的處理**：官方圖是對稱、含重複有向邊，刪一條無向邊要刪掉它所有的有向副本。用 `torch.isin` 找出 (min,max) key 命中的所有有向 eid，再 `dgl.remove_edges`；ndata 會保留，不影響訓練。
 - **為何兩個攻擊都無效的共同解釋**：節點在同類鄰居間有冗餘邊，加上 TACO 的粗化把節點併成 super-node，單條邊（不論加或刪）的影響都被稀釋。下一步若要攻 TACO，應直接針對粗化階段（讓本該併在一起的節點被拆開 / 跨類別併合）或特徵、標籤層面，而非 T-SPEAR / LoReTTA 的邊層面。
+
+## 13. 改良版 TGA（梯度攻擊）與 MemFreezing 結果（2026-11-14，node classification）
+
+完整數據在 `results/attacks/tdga/`、`results/attacks/memfreeze/`（各有 README）。設定：Kindle、GCN、10 runs、`--seed 0`，和 clean baseline 成對比較、Holm 校正。兩個攻擊的設計見 `attack_design.md` 第 3c（TGA，Sharma KDD 2023）、3d（MemFreezing，Dai ICML 2025）節。使用者選擇「先只做 node classification，link prediction 之後再議」（TACO 官方只做節點分類，沒有連結預測的 head/評估）。
+
+### 13.1 主要結果（F1，單位 %）
+
+| 設定 | F1-AP | Δ AP | F1-AF | Δ AF | F1-LA | Δ LA |
+|---|---|---|---|---|---|---|
+| clean | 81.65 ± 0.23 | | 3.14 ± 0.15 | | 84.76 ± 0.22 | |
+| TGA（eval 乾淨） | 80.82 ± 0.30 | −0.83* | 3.11 ± 0.32 | −0.03 | 83.90 ± 0.42 | −0.87* |
+| TGA（eval 被投毒圖） | 75.97 ± 1.01 | −5.68* | 3.16 ± 0.35 | +0.03 | 79.11 ± 0.84 | −5.65* |
+| MemFreezing（eval 乾淨） | 81.54 ± 0.28 | −0.10 | 3.10 ± 0.28 | −0.04 | 84.62 ± 0.26 | −0.14* |
+| MemFreezing（eval 被投毒圖） | 80.32 ± 0.26 | −1.32* | 3.18 ± 0.34 | +0.04 | 83.48 ± 0.24 | −1.28* |
+
+防禦列見各 README；兩者的 `emb`/`smooth`/`emb+smooth` 都不恢復 AP，`feat` 都有大代價。
+
+### 13.2 判讀
+1. **TGA 是五組實驗裡唯一顯著拉低乾淨評估 AP 的（−0.83）**，證明用受害代理的**損失梯度**挑邊比啟發式分數（T-SPEAR 信心、LoReTTA PageRank）更有效。但下降完全來自 LA（−0.87），**AF 持平（−0.03，不顯著）——仍不是遺忘**。被投毒圖上掉 5.68（五組最大），同樣全是 LA。這清楚示範「AP 下降 ≠ 遺忘」，必須靠 AF/LA 拆解。
+2. **MemFreezing 在 TACO 上失效**：乾淨評估 AP/AF 都不顯著。原因是它依賴記憶型 TGNN 的 per-node memory 被凍結，而 TACO 沒有這種 memory——粗化把集中在樞紐上的擾動當雜訊吸收。
+3. **五組一致**：隨機、T-SPEAR、LoReTTA、TGA、MemFreezing，在乾淨評估下 AF 都沒有顯著上升；所有 AP 下降（含被投毒圖評估）都可歸因於 LA（學習／推論準確率），不是災難性遺忘。
+
+### 13.3 困難與解決方案
+- **TGA 刪邊刪出孤立點，TACO 粗化卡死**：梯度偏好刪邊，不設限會製造度數 0 的孤立點（每任務 287–953 個），pygsp 的譜粗化遇到單點分量會卡住，單次訓練 > 20 分鐘（正常約 130 秒）。加 `--min_deg 1`（刪邊不得讓任一端點降到度數 0）後恢復正常（單次約 150–340 秒），孤立點歸零、預算照用。這本身也是合理的不可察覺性約束。
+- **梯度對邊的計算**：TACO 全管線（粗化＋reservoir）難以直接求邊梯度；改用 GCN 代理，把候選邊接上連續權重 `w`、前向用 DGL `GraphConv(edge_weight=w)`、對損失反傳得 dL/dw。既有邊看 −dL/dw 決定刪、非邊看 +dL/dw 決定加。
+- **MemFreezing 的 memory 類比**：TACO 無 per-node memory，改以「持久舊節點 = 跨任務記憶載體」為攻擊目標，用 cap 控制集中度。集中度的副作用是 `node_max` 恰等於 cap（30），成為最明顯的可偵測特徵。
+- **link prediction 待辦**：TACO 官方無連結預測，若要做需另建時間連結預測評估（AP/AF 改以 LP 分數計）或接外部 DTDG 模型，已與使用者確認「NC 先、LP 之後再議」。

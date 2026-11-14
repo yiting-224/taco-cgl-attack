@@ -1,0 +1,103 @@
+run                                                metric              AP        AF(code)         AF(std)              LA
+official                                           f1     81.65 ±  0.23    3.14 ±  0.15    3.92 ±  0.19   84.76 ±  0.22
+official                                           bac    77.00 ±  0.53    2.35 ±  0.64    2.94 ±  0.80   78.91 ±  0.50
+memfreeze_main                                     f1     81.54 ±  0.28    3.10 ±  0.28    3.87 ±  0.35   84.62 ±  0.26
+memfreeze_main                                     bac    77.21 ±  0.58    2.11 ±  0.51    2.56 ±  0.76   78.87 ±  0.61
+memfreeze_evalptb                                  f1     80.32 ±  0.26    3.18 ±  0.34    3.97 ±  0.43   83.48 ±  0.24
+memfreeze_evalptb                                  bac    75.58 ±  0.57    2.18 ±  0.57    2.63 ±  0.84   77.28 ±  0.60
+memfreeze_emb                                      f1     81.69 ±  0.36    3.00 ±  0.29    3.75 ±  0.36   84.65 ±  0.29
+memfreeze_emb                                      bac    76.81 ±  0.70    2.34 ±  0.59    2.91 ±  0.77   78.75 ±  0.63
+memfreeze_smooth                                   f1     81.39 ±  0.41    3.18 ±  0.28    3.98 ±  0.35   84.54 ±  0.25
+memfreeze_smooth                                   bac    77.19 ±  0.53    2.18 ±  0.42    2.71 ±  0.53   78.84 ±  0.55
+memfreeze_embsmooth                                f1     81.52 ±  0.30    3.09 ±  0.28    3.86 ±  0.35   84.58 ±  0.28
+memfreeze_embsmooth                                bac    76.90 ±  0.60    2.30 ±  0.52    2.88 ±  0.65   78.76 ±  0.56
+memfreeze_feat                                     f1     80.87 ±  0.61    2.59 ±  0.55    3.24 ±  0.68   83.42 ±  0.36
+memfreeze_feat                                     bac    74.88 ±  0.92    2.07 ±  0.59    2.52 ±  0.90   76.13 ±  0.72
+
+Paired vs baseline official (Δ in points, 95% CI; p: paired t / Wilcoxon, Holm-adjusted)
+  f1   AP        memfreeze_main                                Δ  -0.10 ±  0.16   p_t 0.4007   p_w 0.5508
+  f1   AP        memfreeze_evalptb                             Δ  -1.32 ±  0.19   p_t 0.0000   p_w 0.0117
+  f1   AP        memfreeze_emb                                 Δ  +0.05 ±  0.23   p_t 0.6513   p_w 0.7695
+  f1   AP        memfreeze_smooth                              Δ  -0.26 ±  0.25   p_t 0.1743   p_w 0.2578
+  f1   AP        memfreeze_embsmooth                           Δ  -0.12 ±  0.17   p_t 0.4007   p_w 0.4805
+  f1   AP        memfreeze_feat                                Δ  -0.77 ±  0.33   p_t 0.0027   p_w 0.0117
+  f1   AF(code)  memfreeze_main                                Δ  -0.04 ±  0.16   p_t 1.0000   p_w 1.0000
+  f1   AF(code)  memfreeze_evalptb                             Δ  +0.04 ±  0.21   p_t 1.0000   p_w 1.0000
+  f1   AF(code)  memfreeze_emb                                 Δ  -0.14 ±  0.21   p_t 0.7975   p_w 1.0000
+  f1   AF(code)  memfreeze_smooth                              Δ  +0.04 ±  0.20   p_t 1.0000   p_w 1.0000
+  f1   AF(code)  memfreeze_embsmooth                           Δ  -0.05 ±  0.19   p_t 1.0000   p_w 1.0000
+  f1   AF(code)  memfreeze_feat                                Δ  -0.55 ±  0.37   p_t 0.0507   p_w 0.0352
+  f1   AF(std)   memfreeze_main                                Δ  -0.05 ±  0.19   p_t 1.0000   p_w 1.0000
+  f1   AF(std)   memfreeze_evalptb                             Δ  +0.05 ±  0.26   p_t 1.0000   p_w 1.0000
+  f1   AF(std)   memfreeze_emb                                 Δ  -0.18 ±  0.26   p_t 0.7975   p_w 1.0000
+  f1   AF(std)   memfreeze_smooth                              Δ  +0.05 ±  0.25   p_t 1.0000   p_w 1.0000
+  f1   AF(std)   memfreeze_embsmooth                           Δ  -0.07 ±  0.23   p_t 1.0000   p_w 1.0000
+  f1   AF(std)   memfreeze_feat                                Δ  -0.68 ±  0.46   p_t 0.0507   p_w 0.0352
+  f1   LA        memfreeze_main                                Δ  -0.14 ±  0.05   p_t 0.0008   p_w 0.0156
+  f1   LA        memfreeze_evalptb                             Δ  -1.28 ±  0.10   p_t 0.0000   p_w 0.0117
+  f1   LA        memfreeze_emb                                 Δ  -0.11 ±  0.09   p_t 0.0287   p_w 0.0273
+  f1   LA        memfreeze_smooth                              Δ  -0.22 ±  0.11   p_t 0.0026   p_w 0.0156
+  f1   LA        memfreeze_embsmooth                           Δ  -0.18 ±  0.07   p_t 0.0008   p_w 0.0156
+  f1   LA        memfreeze_feat                                Δ  -1.35 ±  0.21   p_t 0.0000   p_w 0.0117
+  bac  AP        memfreeze_main                                Δ  +0.22 ±  0.14   p_t 0.0249   p_w 0.0391
+  bac  AP        memfreeze_evalptb                             Δ  -1.42 ±  0.13   p_t 0.0000   p_w 0.0117
+  bac  AP        memfreeze_emb                                 Δ  -0.19 ±  0.29   p_t 0.5007   p_w 0.6973
+  bac  AP        memfreeze_smooth                              Δ  +0.19 ±  0.35   p_t 0.5007   p_w 0.6973
+  bac  AP        memfreeze_embsmooth                           Δ  -0.10 ±  0.25   p_t 0.5007   p_w 0.6973
+  bac  AP        memfreeze_feat                                Δ  -2.11 ±  0.42   p_t 0.0000   p_w 0.0117
+  bac  AF(code)  memfreeze_main                                Δ  -0.24 ±  0.13   p_t 0.0180   p_w 0.0117
+  bac  AF(code)  memfreeze_evalptb                             Δ  -0.18 ±  0.15   p_t 0.1310   p_w 0.1367
+  bac  AF(code)  memfreeze_emb                                 Δ  -0.01 ±  0.30   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  memfreeze_smooth                              Δ  -0.17 ±  0.31   p_t 0.9181   p_w 1.0000
+  bac  AF(code)  memfreeze_embsmooth                           Δ  -0.05 ±  0.30   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  memfreeze_feat                                Δ  -0.28 ±  0.50   p_t 0.9181   p_w 0.7734
+  bac  AF(std)   memfreeze_main                                Δ  -0.37 ±  0.17   p_t 0.0053   p_w 0.0117
+  bac  AF(std)   memfreeze_evalptb                             Δ  -0.31 ±  0.19   p_t 0.0234   p_w 0.0293
+  bac  AF(std)   memfreeze_emb                                 Δ  -0.03 ±  0.38   p_t 1.0000   p_w 1.0000
+  bac  AF(std)   memfreeze_smooth                              Δ  -0.23 ±  0.37   p_t 0.8209   p_w 1.0000
+  bac  AF(std)   memfreeze_embsmooth                           Δ  -0.06 ±  0.38   p_t 1.0000   p_w 1.0000
+  bac  AF(std)   memfreeze_feat                                Δ  -0.42 ±  0.69   p_t 0.8209   p_w 0.6406
+  bac  LA        memfreeze_main                                Δ  -0.04 ±  0.11   p_t 0.4542   p_w 0.5508
+  bac  LA        memfreeze_evalptb                             Δ  -1.63 ±  0.14   p_t 0.0000   p_w 0.0117
+  bac  LA        memfreeze_emb                                 Δ  -0.17 ±  0.14   p_t 0.1098   p_w 0.1113
+  bac  LA        memfreeze_smooth                              Δ  -0.08 ±  0.13   p_t 0.4089   p_w 0.5508
+  bac  LA        memfreeze_embsmooth                           Δ  -0.15 ±  0.13   p_t 0.1098   p_w 0.0781
+  bac  LA        memfreeze_feat                                Δ  -2.79 ±  0.36   p_t 0.0000   p_w 0.0117
+
+===== F1 matrices =====
+memfreeze_main
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.14  83.56      -      -      -
+  after task 2:  87.02  82.16  81.64      -      -
+  after task 3:  85.94  79.91  80.20  84.14      -
+  after task 4:  85.81  77.87  78.41  81.97  83.65
+memfreeze_evalptb
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.14  82.75      -      -      -
+  after task 2:  87.02  81.42  80.47      -      -
+  after task 3:  85.90  79.21  79.12  82.57      -
+  after task 4:  85.94  76.90  77.07  80.18  81.52
+memfreeze_emb
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.19  83.45      -      -      -
+  after task 2:  86.83  81.88  81.53      -      -
+  after task 3:  85.68  80.08  80.45  84.22      -
+  after task 4:  85.85  77.87  78.66  82.11  83.97
+memfreeze_smooth
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.38  83.16      -      -      -
+  after task 2:  87.31  82.22  81.47      -      -
+  after task 3:  86.17  80.11  80.17  84.18      -
+  after task 4:  86.12  77.30  78.10  81.64  83.79
+memfreeze_embsmooth
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.30  83.19      -      -      -
+  after task 2:  87.11  81.98  81.47      -      -
+  after task 3:  85.71  80.14  80.40  84.22      -
+  after task 4:  85.44  77.67  78.50  82.08  83.93
+memfreeze_feat
+  after task 0:  88.45      -      -      -      -
+  after task 1:  88.08  81.75      -      -      -
+  after task 2:  86.41  79.87  80.81      -      -
+  after task 3:  85.52  78.10  79.39  82.97      -
+  after task 4:  85.64  76.75  77.92  80.95  83.10

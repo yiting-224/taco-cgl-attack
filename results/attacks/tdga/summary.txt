@@ -1,0 +1,103 @@
+run                                                metric              AP        AF(code)         AF(std)              LA
+official                                           f1     81.65 ±  0.23    3.14 ±  0.15    3.92 ±  0.19   84.76 ±  0.22
+official                                           bac    77.00 ±  0.53    2.35 ±  0.64    2.94 ±  0.80   78.91 ±  0.50
+tdga_main                                          f1     80.82 ±  0.30    3.11 ±  0.32    3.88 ±  0.40   83.90 ±  0.42
+tdga_main                                          bac    76.06 ±  0.71    2.27 ±  0.43    2.84 ±  0.53   77.82 ±  0.82
+tdga_evalptb                                       f1     75.97 ±  1.01    3.16 ±  0.35    3.96 ±  0.43   79.11 ±  0.84
+tdga_evalptb                                       bac    70.81 ±  1.04    2.36 ±  0.57    2.95 ±  0.72   72.70 ±  1.01
+tdga_emb                                           f1     80.68 ±  0.48    3.13 ±  0.33    3.91 ±  0.41   83.79 ±  0.40
+tdga_emb                                           bac    75.31 ±  0.70    2.48 ±  0.39    3.10 ±  0.49   77.42 ±  0.86
+tdga_smooth                                        f1     80.56 ±  0.52    3.25 ±  0.36    4.06 ±  0.45   83.78 ±  0.32
+tdga_smooth                                        bac    75.99 ±  0.84    2.39 ±  0.71    2.96 ±  0.91   77.69 ±  0.70
+tdga_embsmooth                                     f1     80.61 ±  0.45    3.12 ±  0.39    3.89 ±  0.49   83.69 ±  0.37
+tdga_embsmooth                                     bac    75.57 ±  0.76    2.35 ±  0.72    2.89 ±  0.93   77.40 ±  0.78
+tdga_feat                                          f1     80.38 ±  0.34    2.57 ±  0.46    3.21 ±  0.58   82.88 ±  0.40
+tdga_feat                                          bac    73.92 ±  0.55    2.08 ±  0.60    2.57 ±  0.78   75.30 ±  0.76
+
+Paired vs baseline official (Δ in points, 95% CI; p: paired t / Wilcoxon, Holm-adjusted)
+  f1   AP        tdga_main                                     Δ  -0.83 ±  0.20   p_t 0.0000   p_w 0.0117
+  f1   AP        tdga_evalptb                                  Δ  -5.68 ±  0.77   p_t 0.0000   p_w 0.0117
+  f1   AP        tdga_emb                                      Δ  -0.97 ±  0.34   p_t 0.0001   p_w 0.0117
+  f1   AP        tdga_smooth                                   Δ  -1.09 ±  0.30   p_t 0.0000   p_w 0.0117
+  f1   AP        tdga_embsmooth                                Δ  -1.03 ±  0.23   p_t 0.0000   p_w 0.0117
+  f1   AP        tdga_feat                                     Δ  -1.27 ±  0.23   p_t 0.0000   p_w 0.0117
+  f1   AF(code)  tdga_main                                     Δ  -0.03 ±  0.25   p_t 1.0000   p_w 1.0000
+  f1   AF(code)  tdga_evalptb                                  Δ  +0.03 ±  0.26   p_t 1.0000   p_w 1.0000
+  f1   AF(code)  tdga_emb                                      Δ  -0.01 ±  0.23   p_t 1.0000   p_w 1.0000
+  f1   AF(code)  tdga_smooth                                   Δ  +0.11 ±  0.24   p_t 1.0000   p_w 1.0000
+  f1   AF(code)  tdga_embsmooth                                Δ  -0.02 ±  0.24   p_t 1.0000   p_w 1.0000
+  f1   AF(code)  tdga_feat                                     Δ  -0.57 ±  0.29   p_t 0.0098   p_w 0.0234
+  f1   AF(std)   tdga_main                                     Δ  -0.04 ±  0.31   p_t 1.0000   p_w 1.0000
+  f1   AF(std)   tdga_evalptb                                  Δ  +0.03 ±  0.32   p_t 1.0000   p_w 1.0000
+  f1   AF(std)   tdga_emb                                      Δ  -0.01 ±  0.29   p_t 1.0000   p_w 1.0000
+  f1   AF(std)   tdga_smooth                                   Δ  +0.13 ±  0.30   p_t 1.0000   p_w 1.0000
+  f1   AF(std)   tdga_embsmooth                                Δ  -0.03 ±  0.30   p_t 1.0000   p_w 1.0000
+  f1   AF(std)   tdga_feat                                     Δ  -0.72 ±  0.37   p_t 0.0098   p_w 0.0234
+  f1   LA        tdga_main                                     Δ  -0.87 ±  0.19   p_t 0.0000   p_w 0.0117
+  f1   LA        tdga_evalptb                                  Δ  -5.65 ±  0.65   p_t 0.0000   p_w 0.0117
+  f1   LA        tdga_emb                                      Δ  -0.97 ±  0.23   p_t 0.0000   p_w 0.0117
+  f1   LA        tdga_smooth                                   Δ  -0.98 ±  0.14   p_t 0.0000   p_w 0.0117
+  f1   LA        tdga_embsmooth                                Δ  -1.07 ±  0.19   p_t 0.0000   p_w 0.0117
+  f1   LA        tdga_feat                                     Δ  -1.88 ±  0.25   p_t 0.0000   p_w 0.0117
+  bac  AP        tdga_main                                     Δ  -0.94 ±  0.36   p_t 0.0005   p_w 0.0117
+  bac  AP        tdga_evalptb                                  Δ  -6.19 ±  0.70   p_t 0.0000   p_w 0.0117
+  bac  AP        tdga_emb                                      Δ  -1.69 ±  0.52   p_t 0.0001   p_w 0.0117
+  bac  AP        tdga_smooth                                   Δ  -1.01 ±  0.45   p_t 0.0006   p_w 0.0117
+  bac  AP        tdga_embsmooth                                Δ  -1.43 ±  0.34   p_t 0.0000   p_w 0.0117
+  bac  AP        tdga_feat                                     Δ  -3.08 ±  0.25   p_t 0.0000   p_w 0.0117
+  bac  AF(code)  tdga_main                                     Δ  -0.08 ±  0.36   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  tdga_evalptb                                  Δ  +0.01 ±  0.31   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  tdga_emb                                      Δ  +0.13 ±  0.43   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  tdga_smooth                                   Δ  +0.04 ±  0.43   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  tdga_embsmooth                                Δ  -0.01 ±  0.34   p_t 1.0000   p_w 1.0000
+  bac  AF(code)  tdga_feat                                     Δ  -0.28 ±  0.43   p_t 1.0000   p_w 0.7852
+  bac  AF(std)   tdga_main                                     Δ  -0.10 ±  0.45   p_t 1.0000   p_w 1.0000
+  bac  AF(std)   tdga_evalptb                                  Δ  +0.01 ±  0.40   p_t 1.0000   p_w 1.0000
+  bac  AF(std)   tdga_emb                                      Δ  +0.16 ±  0.54   p_t 1.0000   p_w 1.0000
+  bac  AF(std)   tdga_smooth                                   Δ  +0.02 ±  0.52   p_t 1.0000   p_w 1.0000
+  bac  AF(std)   tdga_embsmooth                                Δ  -0.04 ±  0.42   p_t 1.0000   p_w 1.0000
+  bac  AF(std)   tdga_feat                                     Δ  -0.37 ±  0.53   p_t 0.8923   p_w 0.6328
+  bac  LA        tdga_main                                     Δ  -1.09 ±  0.29   p_t 0.0000   p_w 0.0117
+  bac  LA        tdga_evalptb                                  Δ  -6.21 ±  0.68   p_t 0.0000   p_w 0.0117
+  bac  LA        tdga_emb                                      Δ  -1.49 ±  0.37   p_t 0.0000   p_w 0.0117
+  bac  LA        tdga_smooth                                   Δ  -1.22 ±  0.20   p_t 0.0000   p_w 0.0117
+  bac  LA        tdga_embsmooth                                Δ  -1.51 ±  0.28   p_t 0.0000   p_w 0.0117
+  bac  LA        tdga_feat                                     Δ  -3.61 ±  0.44   p_t 0.0000   p_w 0.0117
+
+===== F1 matrices =====
+tdga_main
+  after task 0:  90.10      -      -      -      -
+  after task 1:  88.82  82.28      -      -      -
+  after task 2:  86.53  80.98  80.66      -      -
+  after task 3:  85.14  78.01  79.24  83.29      -
+  after task 4:  85.33  76.29  77.92  81.38  83.15
+tdga_evalptb
+  after task 0:  90.10      -      -      -      -
+  after task 1:  88.82  77.38      -      -      -
+  after task 2:  86.53  76.05  74.99      -      -
+  after task 3:  85.18  73.14  73.69  76.59      -
+  after task 4:  85.48  70.98  72.28  74.61  76.48
+tdga_emb
+  after task 0:  90.10      -      -      -      -
+  after task 1:  88.68  82.24      -      -      -
+  after task 2:  86.18  80.61  80.43      -      -
+  after task 3:  84.99  78.01  79.33  83.26      -
+  after task 4:  85.24  76.16  77.82  81.25  82.93
+tdga_smooth
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.23  81.96      -      -      -
+  after task 2:  86.70  81.12  80.41      -      -
+  after task 3:  85.40  78.48  79.25  83.27      -
+  after task 4:  85.27  75.81  77.58  80.97  83.15
+tdga_embsmooth
+  after task 0:  90.10      -      -      -      -
+  after task 1:  89.08  81.84      -      -      -
+  after task 2:  86.52  80.73  80.27      -      -
+  after task 3:  84.99  77.78  79.21  83.15      -
+  after task 4:  85.38  75.75  77.69  81.15  83.08
+tdga_feat
+  after task 0:  88.45      -      -      -      -
+  after task 1:  87.99  80.84      -      -      -
+  after task 2:  86.16  79.17  80.36      -      -
+  after task 3:  84.99  77.42  78.77  82.20      -
+  after task 4:  85.18  76.16  77.23  80.74  82.56
