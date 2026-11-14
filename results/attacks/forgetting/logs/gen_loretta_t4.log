@@ -1,0 +1,4 @@
+usage: loretta_cgl.py [-h] [--src SRC] [--out OUT] [--rate RATE]
+                      [--tasks TASKS [TASKS ...]] [--seed SEED]
+                      [--strategy {pagerank,degree,random}]
+loretta_cgl.py: error: unrecognized arguments: --gpu 1

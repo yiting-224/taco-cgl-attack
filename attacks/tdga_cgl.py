@@ -89,6 +89,9 @@ def main():
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--pool_mult', type=float, default=5.0, help='non-edge candidate pool = pool_mult * budget')
     ap.add_argument('--min_deg', type=int, default=1, help='never let a removal drop an endpoint below this degree')
+    ap.add_argument('--forget', action='store_true',
+                    help='forgetting-oriented: aim the gradient at OLD (carried-over) nodes loss, so poisoning '
+                         'the attacked task maximally interferes with already-learned tasks (use with --tasks 4)')
     ap.add_argument('--epochs', type=int, default=100)
     ap.add_argument('--lr', type=float, default=0.01)
     ap.add_argument('--gpu', type=int, default=0)
@@ -98,7 +101,7 @@ def main():
     num_task, num_class = pickle.load(open(os.path.join(args.src, 'statistics'), 'rb'))
     tasks = args.tasks
     btag = f"eps{args.eps}" if args.eps > 0 else f"r{args.rate}"
-    tag = f"tdga_{btag}_t{''.join(map(str, tasks))}_s{args.seed}"
+    tag = f"tdga_{btag}_t{''.join(map(str, tasks))}_s{args.seed}" + ('_forget' if args.forget else '')
     out = args.out or f"{args.src.rstrip('/')}_{tag}"
     os.makedirs(out, exist_ok=True)
     for f in os.listdir(args.src):
@@ -142,9 +145,14 @@ def main():
             cand_uv = torch.cat([exist_uv, pool_uv], 1)
             w = torch.cat([torch.ones(n_exist, device=device), torch.zeros(pool_uv.shape[1], device=device)])
             w = w.clone().requires_grad_(True)
-            tm = train_mask0[t][0].to(device)
+            if args.forget:  # aim at old (carried-over) nodes -> maximise interference with learned tasks
+                lm = (~g.ndata['new_nodes_mask'].bool()).to(device)
+                if int(lm.sum()) == 0:
+                    lm = train_mask0[t][0].to(device)
+            else:
+                lm = train_mask0[t][0].to(device)
             out_logits = F.log_softmax(edge_weighted_logits(net, n, cand_uv, w, x, device), 1)
-            loss = F.nll_loss(out_logits[tm], y[tm])
+            loss = F.nll_loss(out_logits[lm], y[lm])
             grad = torch.autograd.grad(loss, w)[0]
             # score: removal (existing, want grad<0) -> -grad ; addition (non-edge, grad>0) -> +grad
             score = torch.empty_like(grad)

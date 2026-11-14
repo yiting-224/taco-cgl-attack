@@ -1,0 +1,7 @@
+=== B1: poison task 4 only (tasks 0-3 clean) ===
+tspear t4 ok
+tdga t4 ok
+memfreeze t4 ok
+=== B2: forgetting-oriented TGA (gradient aimed at old nodes), task 4 ===
+tdga t4 forget ok
+ALL GEN DONE
