@@ -1,0 +1,110 @@
+2026-11-14 18:48:08,966:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 18:50:28,170:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 18:52:42,248:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 18:54:54,832:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 18:57:15,193:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 18:59:34,070:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 19:01:52,391:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 19:04:08,038:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 19:06:20,113:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+2026-11-14 19:08:35,129:[WARNING](pygsp.graphs.graph.__init__): Adjacency: there are self-loops (non-zeros on the diagonal). The Laplacian will not see them.
+train_slot: 0
+0.6567603333022437 0.5382085208497531
+train_slot: 1
+0.7586022089369856 0.6842745341211526
+train_slot: 2
+0.8154946342350978 0.7646301585652102
+train_slot: 3
+0.826170835591593 0.7800533006216238
+train_slot: 4
+0.8176874441985774 0.7696417100137867
+train_slot: 0
+0.6431258846114113 0.5142405213620507
+train_slot: 1
+0.753978710010381 0.6863672171326874
+train_slot: 2
+0.816331020643761 0.75866670140629
+train_slot: 3
+0.8255260583891756 0.7687284235069334
+train_slot: 4
+0.8148805266297989 0.7641420430014778
+train_slot: 0
+0.6541301971150333 0.5316644118341343
+train_slot: 1
+0.75877981159446 0.6955156487595119
+train_slot: 2
+0.8151922064643975 0.7576358906622016
+train_slot: 3
+0.8237689422863269 0.7751928809522686
+train_slot: 4
+0.8157826809520763 0.7703456906068846
+train_slot: 0
+0.6625909568475714 0.5428310110077746
+train_slot: 1
+0.7667831825940232 0.7018461055409435
+train_slot: 2
+0.8110563177354675 0.7568502538557661
+train_slot: 3
+0.8204481917289373 0.7650465589381584
+train_slot: 4
+0.8147141761322054 0.7656689871056237
+train_slot: 0
+0.6702586596580808 0.5536578218457887
+train_slot: 1
+0.7620395922963485 0.6910336935687947
+train_slot: 2
+0.813236394029393 0.7582554862817956
+train_slot: 3
+0.8267513975550558 0.7847018645266479
+train_slot: 4
+0.821551980335202 0.7799553395901793
+train_slot: 0
+0.6569372431786602 0.5323173793435612
+train_slot: 1
+0.7704420196438898 0.7000933718675044
+train_slot: 2
+0.8151376491293634 0.7615473759469253
+train_slot: 3
+0.8271133800172352 0.7737045711334971
+train_slot: 4
+0.8185496797775658 0.7728851758793887
+train_slot: 0
+0.6684550045285028 0.5563306865942885
+train_slot: 1
+0.7542790642172664 0.6914303891787037
+train_slot: 2
+0.8090454704766545 0.7497828729150128
+train_slot: 3
+0.8219994111341109 0.7752370420135779
+train_slot: 4
+0.8165214017910739 0.7733331927633479
+train_slot: 0
+0.6610540175805205 0.5587417421213444
+train_slot: 1
+0.7590657315637206 0.6929464766630187
+train_slot: 2
+0.8184760476273507 0.7688989153748162
+train_slot: 3
+0.8221043441839632 0.7734159014026512
+train_slot: 4
+0.8187177067842291 0.7711040377267865
+train_slot: 0
+0.6774259015659634 0.5503399324819085
+train_slot: 1
+0.7656159328068666 0.6922082805428553
+train_slot: 2
+0.8041280533290271 0.7527555263808723
+train_slot: 3
+0.8176053253509297 0.7699439443985219
+train_slot: 4
+0.8162872545886798 0.7738161571479603
+train_slot: 0
+0.6588068548950422 0.5400339428030112
+train_slot: 1
+0.7608824783350812 0.695149122682999
+train_slot: 2
+0.8170457204677863 0.7616661192742162
+train_slot: 3
+0.8270876497632367 0.7815165197911098
+train_slot: 4
+0.8131291819548729 0.7633226250039598
