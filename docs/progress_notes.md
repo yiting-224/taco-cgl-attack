@@ -393,7 +393,7 @@ BACC 的趨勢相同，見 `summary.txt`。`feat` 在 BACC 上的代價更大：
 
 **可行性**:單 run 196s、GPU 2.2/4GB 無 OOM。每組 10-run 約 34–40 分鐘。
 
-**結果**(遺忘隔離,毒 task 9,eval 乾淨,10 runs,成對檢定 + Holm):
+**結果**(遺忘隔離,毒 task 9,eval 乾淨,10 runs,成對檢定;下表 p 為各攻擊單獨對 clean 的**未校正**值,4 個攻擊聯合 Holm 校正後全為 1.00):
 
 | 設定 | ΔAP | ΔAF | p(ΔAF) t/w |
 |---|---|---|---|
