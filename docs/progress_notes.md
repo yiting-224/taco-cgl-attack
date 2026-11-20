@@ -403,3 +403,28 @@ BACC 的趨勢相同，見 `summary.txt`。`feat` 在 BACC 上的代價更大：
 | MemFreezing | +0.11 | −0.11 | 0.59 / 0.63 |
 
 clean AF=9.41(±5,波動大,10 任務)。**四個攻擊 ΔAF 全部不顯著**。ACM 上四個攻擊都沒有統計顯著的遺忘;但 ACM 的 ΔAF 95% CI 半寬為 ±0.45–0.56,約是 Kindle(±0.08–0.13)的 5 倍,檢定力不足以偵測 Kindle 上 +0.17 那種量級的微小效應。因此 Kindle 的 TGA 訊號**在 ACM 未能重現,但也無法排除其存在**,要判定需要更多 runs。可確定的是:ACM 上**沒有偵測到任何大幅(災難性)遺忘**。 細節 `results/attacks/acm_forgetting/`。
+
+## 17. 遺忘隔離改用各論文原始預算（2026-11-21）
+
+先前最大的方法學限制是「所有攻擊統一用 10% 邊預算」。這一節把遺忘隔離實驗（前面任務乾淨、只毒最後一個任務、eval 乾淨）改成**各攻擊採用自己論文的原始預算與選邊準則**，在 Kindle（毒 task 4）與 ACM（毒 task 9）各 10 runs，4 個攻擊在各資料集內聯合 Holm 校正，clean baseline 沿用不重跑。
+
+**實作**：四個攻擊程式新增 `--budget_mode {rate,paper}`（預設 `rate`，維持舊行為）。由 Codex 依交接 prompt 完成（commit 821efb7），本人獨立從 `perturbation_log.pkl` 驗證每組輸出符合預算（TGA 每舊節點 ≤10 次、T-SPEAR 加 floor(0.3·|E|) 條且用連結頭挑最不可能的邊、LoReTTA 30% removal+replacement、MemFreeze 5% 節點×10 條）。
+
+各攻擊預算：T-SPEAR 30% 邊、LoReTTA 30% 擾動率、TGA 每目標 ≤10 次連結修改、MemFreezing 5% 節點。
+
+**Kindle 結果（F1，Δ 相對 clean，* 表 Holm 後兩檢定 p 均 <0.05）**：
+
+| 攻擊 | ΔAP | ΔAF（遺忘指標） | ΔLA |
+|---|---|---|---|
+| T-SPEAR | −0.29* | +0.14（ns, p=.15） | −0.15* |
+| LoReTTA | −0.09（ns） | +0.02（ns） | −0.07* |
+| TGA | −0.70* | +0.28（ns, p=.09） | −0.44* |
+| MemFreeze | −0.03（ns） | −0.06（ns） | −0.09* |
+
+**ACM 結果**：四個攻擊的 ΔAF 全部不是顯著上升（T-SPEAR −0.39、LoReTTA +0.31、TGA −0.87*、MemFreeze −0.77*，顯著的都是下降方向），ΔLA −0.01~−0.12，ΔAP 在雜訊內（ACM AP run 間 ±4）。
+
+### 17.1 判讀
+
+即使換成各論文原始（明顯大於 10%）的預算，**兩個資料集、四個攻擊都沒有讓 AF 顯著上升**。Kindle 上 TGA 的 AF 點估計最大（+0.28）但不顯著，且其 AP 下降幾乎全來自 LA（−0.44），仍是「在被毒任務上學得差」而非遺忘。ACM 上顯著的 AF 變化都是負的，沒有攻擊成功方向的訊號。結論不變且更穩固，並移除了「預算非各論文原始設定」的限制。
+
+資料：`results/attacks/paper_forgetting/`（summary.txt、README、figures）。重現：`bash scripts/experiments/paper_forgetting.sh`。

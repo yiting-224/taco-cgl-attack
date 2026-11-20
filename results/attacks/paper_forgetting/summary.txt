@@ -1,0 +1,42 @@
+Paper-budget forgetting isolation
+=================================
+Setup: tasks 0..N-2 trained on CLEAN graphs; only the LAST task is poisoned
+(Kindle task 4, ACM task 9). Evaluation is on the CLEAN graph. 10 runs sharing
+mask seeds. Baselines reused (not rerun): Kindle official_raw, ACM acmfg_clean_raw.
+Each attack uses its own paper's ORIGINAL budget (much larger than the 10% main run):
+  T-SPEAR  30% of task edges, added by lowest predicted link probability (least-likely-link)
+  LoReTTA  30% perturbation rate (PageRank removal + degree-preserving rewiring)
+  TGA      <= 10 link modifications per targeted old node (gradient edge flips)
+  MemFreeze 5% of nodes as victims, 10 edges each, concentrated on persistent hubs
+
+Metric of forgetting = AF (average forgetting; higher = more forgetting).
+Deltas are points of F1 vs the clean baseline, 95% CI, p = max(paired-t, Wilcoxon),
+Holm-corrected jointly across the 4 attacks within each dataset+metric.
+
+KINDLE (poison task 4 only, F1)
+  attack      dAP            dAF(code)        dLA
+  T-SPEAR     -0.29  SIG     +0.14  ns (.15)  -0.15  SIG
+  LoReTTA     -0.09  ns      +0.02  ns (.89)  -0.07  SIG
+  TGA         -0.70  SIG     +0.28  ns (.09)  -0.44  SIG
+  MemFreeze   -0.03  ns      -0.06  ns (.89)  -0.09  SIG
+
+ACM (poison task 9 only, F1)
+  attack      dAP            dAF(code)        dLA
+  T-SPEAR     +0.40  ns      -0.39  ns (.06)  -0.01  ns
+  LoReTTA     -0.32  ns      +0.31  ns (.18)  -0.05  SIG
+  TGA         +0.78  ns      -0.87  SIG       -0.12  SIG
+  MemFreeze   +0.73  SIG     -0.77  SIG       -0.05  SIG
+
+Reading
+- No attack produces a significant INCREASE in AF on either dataset. AF is the
+  direct forgetting indicator; a harmful attack would push it UP.
+- On Kindle, TGA has the largest positive AF point estimate (+0.28) but it is not
+  significant (p=0.09) and its AP drop (-0.70) is driven almost entirely by LA
+  (-0.44): learning impairment on the poisoned task, not forgetting of old tasks.
+- On ACM every significant AF delta is NEGATIVE (forgetting slightly decreased) and
+  the significant AP delta is positive; none indicates an attack success. ACM's CI
+  is far wider than Kindle's, so small effects are not resolvable either way.
+
+Conclusion: moving from the uniform 10% budget to each paper's ORIGINAL (larger)
+budget does NOT change the finding. Edge-level poisoning of the last task does not
+cause catastrophic forgetting in TACO on Kindle or ACM.

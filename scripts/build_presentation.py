@@ -142,6 +142,21 @@ txt(s,0.4,5.2,8.7,1.8,[("圖：Δ AF = 攻擊後 − clean（越高越遺忘）�
  ("→ 兩個資料集都沒有偵測到大幅（災難性）遺忘；Kindle 的微小訊號在 ACM「未能重現，但也無法排除」。",14,True,DK)])
 notes(s,"遺忘隔離是前面任務乾淨訓練、只毒最後一個任務，這樣舊任務的掉分就只可能是遺忘。Kindle 上只有梯度攻擊 TGA 逼出顯著的遺忘，AF 加 0.17，而 LA 幾乎沒變，所以是真的遺忘，但量很小，大約百分之五。ACM 上四個攻擊都不顯著。但要誠實說：ACM 的信賴區間大約是 Kindle 的五倍寬，所以即使 Kindle 那個 0.17 的效應在 ACM 存在，也會被雜訊淹沒。因此只能說沒有偵測到大幅遺忘，不能說那個微小訊號不存在。")
 
+# ---- 6b paper-budget forgetting isolation ----
+s=new_slide("結果④：換成各論文原始預算，結論不變")
+s.shapes.add_picture(FIG+"paper_forgetting_both.png",Inches(0.4),Inches(1.35),width=Inches(8.7))
+KP=D['kindle_forget_paper']; AP_=D['acm_forget_paper']
+rows=[["攻擊","原始預算","Kindle ΔAF","ACM ΔAF"]]
+budg={'T-SPEAR':'30% 邊','LoReTTA':'30% 擾動','TGA':'每目標≤10','MemFreeze':'5% 節點'}
+for n in ('T-SPEAR','LoReTTA','TGA','MemFreeze'):
+    rows.append([n, budg[n], fd(KP[n]['AF(code)'],True), fd(AP_[n]['AF(code)'],True)])
+txt(s,9.2,1.4,3.9,0.6,[("先前統一用 10% 預算是最大的限制；這裡改用各論文原始（更大）的預算。",12.5,False,DK)])
+table(s,9.2,2.3,3.9,2.7,rows,[1.25,1.15,0.9,0.9],fs=11,hfs=11,hl={4:LTBLUE})
+txt(s,0.4,5.25,8.7,1.7,[
+ ("兩個資料集、四個攻擊都沒有讓 AF 顯著上升（* 僅出現在 ACM，且方向是下降）。",13,True,DK),
+ ("Kindle 的 TGA AF 點估計最大（+0.28）但不顯著；其 AP 降幅仍幾乎全來自 LA → 學得差，非遺忘。",12,False,GREY)])
+notes(s,"先前所有實驗統一用百分之十的預算，這是我們最大的方法學限制。這一組把遺忘隔離實驗改成每個攻擊用它自己論文的原始預算，T-SPEAR 三成邊、LoReTTA 三成擾動率、TGA 每個目標最多十次、MemFreezing 五趴節點，這些都比十趴大很多。結果兩個資料集、四個攻擊，沒有任何一個讓 AF 顯著上升。Kindle 上 TGA 的遺忘點估計最大但不顯著，而且它的 AP 降幅一樣幾乎全來自 LA，還是學得差不是遺忘。所以換成更大的原始預算，結論完全不變，這也把那個預算的限制解決掉了。")
+
 # ---- 7 findings ----
 s=new_slide("發現與結論")
 txt(s,0.6,1.3,12.2,5.7,[
@@ -150,6 +165,7 @@ txt(s,0.6,1.3,12.2,5.7,[
  ("3　預算 10% → 100%：AP / LA 單調下降，AF 反降 → 加預算只讓模型學更差，不造成遺忘。",15,False,DK),
  ("4　只毒最後任務（Kindle）：TGA 逼出唯一顯著遺忘（AF +0.17*），但僅約 5%，遠非災難性。",15,False,DK),
  ("5　ACM 上沒有偵測到遺忘；但檢定力不足，Kindle 的微小訊號是否跨資料集存在尚無法判定。",15,False,DK),
+ ("6　改用各論文原始（更大）預算重跑遺忘隔離：兩資料集、四攻擊仍無顯著 AF 上升 → 結論不變。",15,False,DK),
  ("總結：在兩個資料集上，邊層面投毒都未能對 TACO 造成災難性遺忘。",17,True,GREEN),
  ("（TACO 為何這麼抗？可能因冗餘邊、粗化稀釋、reservoir 重放 —— 推測，尚未以消融實驗驗證。）",12.5,False,GREY),
 ])
@@ -164,6 +180,7 @@ txt(s,0.6,1.3,5.9,5.7,[
  ("只測 TACO（DYGRA＋GCN）一種設定",14,False,DK),
  ("ACM 僅 10 runs，檢定力低",14,False,DK),
  ("兩個資料集；DBLP 未測",14,False,DK),
+ ("主表 4 攻擊用統一 10% 預算（各論文原始預算已另在遺忘隔離組重跑）",13,False,GREY),
 ])
 txt(s,6.9,1.3,6.0,5.7,[
  ("可能的下一步",18,True,GREEN),

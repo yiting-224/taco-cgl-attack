@@ -16,24 +16,17 @@
 | 預算掃描 | TGA、LoReTTA 預算 10% → 100% | AP / LA 單調下降，AF 始終低於 clean（TGA 3.11→2.48、LoReTTA 3.18→1.66） | [results/attacks/budget_sweep/](results/attacks/budget_sweep/) |
 | 遺忘隔離（Kindle） | 任務 0–3 乾淨訓練，只毒 task 4 | 只有 TGA 有顯著遺忘：AF +0.17\*（約 5%），非災難性 | [results/attacks/forgetting/](results/attacks/forgetting/) |
 | 遺忘隔離（ACM） | 任務 0–8 乾淨訓練，只毒 task 9 | 4 個攻擊都不顯著；但 95% CI 約為 Kindle 的 5 倍，無法判定 Kindle 的微小訊號是否存在 | [results/attacks/acm_forgetting/](results/attacks/acm_forgetting/) |
+| 遺忘隔離（各論文原始預算） | 只毒最後一個任務，各攻擊用自己論文的原始預算（T-SPEAR 30% 邊、LoReTTA 30% 擾動率、TGA 每目標 ≤10、MemFreezing 5% 節點） | Kindle、ACM 兩資料集的 4 個攻擊都沒有讓 AF 顯著上升；換成更大的原始預算不改變結論 | [results/attacks/paper_forgetting/](results/attacks/paper_forgetting/) |
 
-攻擊程式在 `attacks/`。除了主表的 4 個攻擊，主實驗還有以下附帶分析：
+攻擊程式在 `attacks/`，每個都有 `--budget_mode {rate,paper}`：`rate`（預設）是主表用的統一比例預算；`paper` 是各論文原始預算與選邊準則（T-SPEAR 改用連結頭挑「最不可能發生」的邊）。除了主表的 4 個攻擊，主實驗還有以下附帶分析：
 
 - 防禦對照：各攻擊目錄內，已不列入報告。
 - 隱蔽性統計：度分布 KS 距離與 homophily 變化，各攻擊目錄的 stealth CSV。
 
 ## 已知限制（尚未處理）
 
-- **預算不是各論文的原始設定**：所有攻擊統一使用「被毒任務去重無向邊的 10%」。各論文的原始預算如下，尚未依此重跑：
-
-  | 攻擊 | 原始預算 |
-  |---|---|
-  | T-SPEAR | 30% 邊 |
-  | LoReTTA | 30% 擾動率 |
-  | TGA | 每個目標最多 10 次連結修改 |
-  | MemFreezing | 5% 節點 |
-- **T-SPEAR 移植版的選邊準則與原論文不一致**：原論文挑代理模型認為最不可能發生的互動，移植版挑「兩端高信心且預測類別不同」的節點對。
-- **ACM 檢定力不足**：每組只有 10 runs，ΔAF 的 95% CI 為 ±0.45–0.56。
+- **主表 4 個攻擊用統一 10% 預算**：主實驗（毒任務 1–4）統一使用「被毒任務去重無向邊的 10%」。各論文的原始預算已另外在「遺忘隔離（各論文原始預算）」那組實驗中依此重跑（見上表），結論不變。
+- **ACM 檢定力不足**：每組只有 10 runs，ΔAF 的 95% CI 為 ±0.45–0.56（Kindle 約 ±0.13）。
 - **「TACO 為何抗遺忘」的解釋是推測**：冗餘邊、粗化稀釋、reservoir 重放這些原因尚未做消融實驗驗證。
 - **未涵蓋的範圍**：只做節點分類（連結預測待議）；只測 DYGRA + GCN；DBLP 未測。
 

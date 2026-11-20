@@ -64,6 +64,16 @@ fa = {n: load(f'{R}acm_forgetting/raw/{A}{f}_raw.pkl') for n, f in
       (('T-SPEAR','tspear_t9'), ('LoReTTA','loretta_t9'), ('TGA','tdga_t9'), ('MemFreeze','memfreeze_t9'))}
 data['acm_clean'] = {k: mean100(clean_a, k) for k in ('AP','AF(code)','LA')}
 data['acm_forget'] = compare(clean_a, fa)
+
+# Paper-budget forgetting isolation (each attack at its own paper's original budget),
+# poison only the last task, eval clean, vs the same clean baselines reused above.
+PF = R + 'paper_forgetting/raw/'
+fkp = {n: load(f'{PF}{K}kpaper_{f}_raw.pkl') for n, f in
+       (('T-SPEAR','tspear'), ('LoReTTA','loretta'), ('TGA','tdga'), ('MemFreeze','memfreeze'))}
+fap = {n: load(f'{PF}DYGRA_GCN_ACM_reduction_0.5_apaper_{f}_raw.pkl') for n, f in
+       (('T-SPEAR','tspear'), ('LoReTTA','loretta'), ('TGA','tdga'), ('MemFreeze','memfreeze'))}
+data['kindle_forget_paper'] = compare(clean_k, fkp)
+data['acm_forget_paper'] = compare(clean_a, fap)
 json.dump(data, open(R + 'presentation/figure_data.json', 'w'), indent=1)
 
 # ---- Fig 1: Kindle main, dAP / dAF ----
@@ -110,11 +120,19 @@ bars(a2, data['acm_forget'], 'ACM (poison task 9 only)', [BLUE]*4)
 a1.set_ylabel('Δ AF vs clean (F1 pts, 95% CI)'); a1.set_ylim(-1.0, 1.0)
 plt.tight_layout(); plt.savefig(OUT+'forgetting_both.png', dpi=160); plt.close()
 
+# ---- Fig 4: paper-budget forgetting isolation, Kindle vs ACM, dAF with 95% CI ----
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4), sharey=True)
+bars(a1, data['kindle_forget_paper'], 'Kindle, paper budgets (poison task 4 only)', [GREY]*4)
+bars(a2, data['acm_forget_paper'], 'ACM, paper budgets (poison task 9 only)', [BLUE]*4)
+a1.set_ylabel('Δ AF vs clean (F1 pts, 95% CI)'); a1.set_ylim(-1.6, 1.6)
+plt.tight_layout(); plt.savefig(OUT+'paper_forgetting_both.png', dpi=160); plt.close()
+
 # ---- print for verification ----
 print('KINDLE clean', {k: round(v, 2) for k, v in data['kindle_clean'].items()})
 for n, v in data['kindle_main_vs_clean'].items():
     print(f"main {n:10s}", {k: (round(x['delta'], 2), 'SIG' if x['sig'] else 'ns') for k, x in v.items()})
-for title, d in (('kindle_forget', data['kindle_forget']), ('acm_forget', data['acm_forget'])):
+for title, d in (('kindle_forget', data['kindle_forget']), ('acm_forget', data['acm_forget']),
+                 ('kindle_forget_paper', data['kindle_forget_paper']), ('acm_forget_paper', data['acm_forget_paper'])):
     for n, v in d.items():
         print(f"{title} {n:11s}", {k: (round(x['delta'], 2), round(max(x['p_t'], x['p_w']), 3), 'SIG' if x['sig'] else 'ns') for k, x in v.items()})
 for a, d in sweep.items():

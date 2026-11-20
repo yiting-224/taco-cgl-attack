@@ -1,0 +1,11 @@
+2026-11-20 21:01:46 _kpaper_tspear exit 0 1297s
+2026-11-20 21:23:15 _kpaper_loretta exit 0 1289s
+2026-11-20 21:48:36 _kpaper_tdga exit 0 1521s
+2026-11-20 22:11:00 _kpaper_memfreeze exit 0 1344s
+2026-11-20 22:49:03 _apaper_tspear exit 0 2283s
+2026-11-20 23:39:19 _apaper_loretta exit 0 3016s
+2026-11-21 00:45:37 _apaper_tdga exit 0 3978s
+2026-11-21 01:45:02 _apaper_memfreeze exit 0 3565s
+2026-11-21 01:45:02 PAPER FORGETTING COMPLETE
+
+[exited with code 0]
