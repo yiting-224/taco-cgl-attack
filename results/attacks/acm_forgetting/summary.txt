@@ -12,9 +12,9 @@ memfreeze_t9   68.63   +0.11 n.s.  9.30     -0.11 n.s.  76.77  +0.00   0.59 / 0.
 
 FINDING: On ACM, no attack produces statistically significant forgetting under the
 forgetting-isolation setting. Every dAF is within +/-0.2 and non-significant (all uncorrected p>=0.39;
-all Holm-adjusted p=1.00). The gradient attack TGA, which was the ONLY attack to yield a significant
-forgetting signal on Kindle (AF +0.17*), does NOT replicate on ACM (AF +0.06, p=0.79).
-ACM's clean AF (9.41) is higher and far more variable (+/-5 across runs) than Kindle's (3.14),
-reflecting its 10 tasks and smaller per-task LCCs; the attacks do not move it.
-Conclusion: TACO's robustness to edge-level poisoning (no catastrophic forgetting) holds on
-a second dataset, and is even cleaner on ACM (no signal at all).
+all Holm-adjusted p=1.00). The gradient attack TGA, the only attack with a significant forgetting signal on Kindle (AF +0.17*),
+shows AF +0.06 (n.s.) on ACM. CAVEAT: ACM's 95% CI half-width on dAF is 0.45-0.56 vs 0.08-0.13 on Kindle (~5x wider),
+so a Kindle-sized effect (+0.17) could not have been detected on ACM; the signal is neither replicated nor ruled out.
+ACM's clean AF (9.41) is higher and far more variable (+/-5 across runs) than Kindle's (3.14).
+Conclusion: no large (catastrophic) forgetting detected on either dataset; cross-dataset consistency of the small
+Kindle signal is undetermined (needs more runs on ACM).

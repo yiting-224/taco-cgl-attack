@@ -16,18 +16,18 @@ GCN / DYGRA、reduction 0.5、buffer 200。成對 t + Wilcoxon vs clean;表中 p
 ## 關鍵發現(誠實)
 
 - **ACM 上沒有任何攻擊造成統計顯著的遺忘**。四個攻擊的 ΔAF 都在 ±0.2 以內,且 **t 檢定與 Wilcoxon 的 p 全部遠大於 0.05**(未校正 p 為 0.39–0.85;聯合 Holm 校正後全為 1.00)。
-- **Kindle 上唯一逼出顯著遺忘訊號的梯度攻擊 TGA(AF +0.17\*),在 ACM 上完全不複製**(AF +0.06,p=0.79)。這說明那個微小訊號是資料集特有、脆弱的,不是跨資料集穩定的攻擊效果。
-- ACM 的 clean AF(9.41)比 Kindle(3.14)高且**波動極大**(run 間 ±5),反映其 10 任務、每任務 LCC 較小;但攻擊**動不了**它。
+- **檢定力限制(重要)**:ACM 的 ΔAF 95% CI 半寬為 ±0.45–0.56,約是 Kindle(±0.08–0.13)的 5 倍,檢定力不足以偵測 Kindle 上 +0.17 那種量級的微小效應。因此 Kindle 的 TGA 訊號**在 ACM 未能重現,但也無法排除其存在**,要判定需要更多 runs。可確定的是:ACM 上**沒有偵測到任何大幅(災難性)遺忘**。
+- ACM 的 clean AF(9.41)比 Kindle(3.14)高且**波動極大**(run 間 ±5),反映其 10 任務、每任務 LCC 較小;本實驗**未偵測到**攻擊造成的變化。
 
 ## 結論
 
-TACO 對邊層面投毒的抗遺忘能力,**在第二個資料集(ACM)上同樣成立,而且比 Kindle 更乾淨——連 Kindle 上那個唯一的微小訊號都消失了**。這強化了原本的結論:邊層面投毒(含白箱梯度 TGA)無法對 TACO 造成災難性遺忘。
+ACM 上沒有偵測到邊層面投毒造成的遺忘(含大幅/災難性遺忘),與 Kindle 的主結論一致。Kindle 上 TGA 的微小訊號(AF +0.17\*)在 ACM 未能重現,但 ACM 檢定力不足,**無法判定該訊號是否跨資料集存在**;需更多 runs(例如 30)才能縮小 CI。
 
 ## 檔案
 
 - `raw/`:5 個 10-run raw pkl(clean + 4 攻擊)
 - `logs/`:訓練 log
-- `figures/acm_vs_kindle_forgetting.png`:Kindle vs ACM 的 ΔAF 對照(含 95% CI)
+- `figures/forgetting_both.png`:Kindle vs ACM 的 ΔAF 對照(含 95% CI)
 - `summary.txt`:數值與統計摘要
 
 ## 重現
