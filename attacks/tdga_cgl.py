@@ -1,27 +1,19 @@
-"""Temporal Dynamics-Aware gradient attack (TGA / TD-PGD family, Sharma et al. KDD 2023)
-adapted to TACO's snapshot-graph node-classification CGL setting.
+"""Gradient-guided snapshot attack with legacy rate/TDAP and TGA budgets.
 
-Design: docs/attack_design.md sections 1-2 and 3c. Produces a poisoned copy of the task graphs
-in the attack-data interface (section 6); does NOT touch the official TACO training logic.
+rate (default): preserve the existing global round(rate * |E|) budget, or
+--eps TDAP-inspired budget, with legacy candidate sampling and gradient ranking.
+paper: TGA-inspired per-target limit of 10 link modifications (add/remove each
+cost one), adapted from original target links to ALL OLD nodes, defined by
+new_nodes_mask=False. Every modified edge must touch an old node; a modification
+between two old nodes consumes one unit from BOTH target counters. No global
+edge-rate limit applies. Candidate pool sampling and loss-gradient ranking are
+retained; removals respect --min_deg (default 1). --forget still controls whether
+the gradient loss focuses on old nodes. Paper mode rejects --eps.
+This is a snapshot node-classification adaptation, not original temporal TGA.
+Output uses the existing global-node-ID added/removed log interface.
 
-Faithful-to-paper choices (see section 3c). The paper's contribution is two-fold:
-  TDAP budget   per-snapshot budget tied to the natural structural change: k_t = round(eps * dA_t),
-                dA_t = ||A_t - A_{t-1}||_1 (edges that differ between consecutive snapshots, in global
-                node ids). TACO's snapshots are edge-disjoint across tasks (shared edges = 0), so
-                dA_t = |E_t| + |E_{t-1}| and TDAP reduces to a per-task budget. For a fair comparison
-                with T-SPEAR / LoReTTA / random we default to k_t = round(rate * |E_t|) (same budget);
-                --eps switches to the true TDAP budget.
-  TGA selection gradient-guided edge flips. Train a GCN surrogate on the task, then compute the
-                gradient of the node-classification loss w.r.t. a continuous weight on every candidate
-                edge (all existing edges, for removal; a sampled pool of non-edges, for addition).
-                Flip the top-k_t edges by loss-increasing effect: add a non-edge when dL/dw > 0,
-                remove an existing edge when dL/dw < 0. This is the "greedy time-aware gradient"
-                reduced to one snapshot; it is what makes this attack different from the heuristic
-                scores of T-SPEAR (confidence) and LoReTTA (PageRank).
-
-Usage (repo root, .venv-taco, DGLBACKEND=pytorch):
-  python attacks/tdga_cgl.py --rate 0.1 --tasks 1 2 3 4 --seed 0
-  python attacks/tdga_cgl.py --eps 0.05 --tasks 1 2 3 4 --seed 0   # true TDAP budget
+Usage: DGLBACKEND=pytorch .venv-taco/bin/python attacks/tdga_cgl.py
+       --src taco_official/data/kindle --tasks 4 --seed 0 --budget_mode paper
 """
 import argparse
 import copy
@@ -84,6 +76,8 @@ def main():
     ap.add_argument('--src', default='taco_official/data/kindle')
     ap.add_argument('--out', default='')
     ap.add_argument('--rate', type=float, default=0.1, help='per-task budget = rate * |E_t| (default)')
+    ap.add_argument('--budget_mode', choices=['rate', 'paper'], default='rate',
+                    help='rate: reproduce legacy attack; paper: use paper-adapted budget')
     ap.add_argument('--eps', type=float, default=0.0, help='if >0, use TDAP budget eps * dA_t instead')
     ap.add_argument('--tasks', type=int, nargs='+', default=[1, 2, 3, 4])
     ap.add_argument('--seed', type=int, default=0)
@@ -96,11 +90,17 @@ def main():
     ap.add_argument('--lr', type=float, default=0.01)
     ap.add_argument('--gpu', type=int, default=0)
     args = ap.parse_args()
+    if args.budget_mode == 'paper' and args.eps != 0:
+        ap.error('--eps is only supported in rate mode')
+    if args.budget_mode == 'paper' and (args.min_deg < 1 or args.pool_mult < 0):
+        ap.error('paper mode requires --min_deg >=1 and --pool_mult >=0')
 
     device = torch.device('cuda:0' if args.gpu == 0 and torch.cuda.is_available() else 'cpu')
     num_task, num_class = pickle.load(open(os.path.join(args.src, 'statistics'), 'rb'))
     tasks = args.tasks
     btag = f"eps{args.eps}" if args.eps > 0 else f"r{args.rate}"
+    if args.budget_mode == 'paper':
+        btag = 'paper_old_per_target10'
     tag = f"tdga_{btag}_t{''.join(map(str, tasks))}_s{args.seed}" + ('_forget' if args.forget else '')
     out = args.out or f"{args.src.rstrip('/')}_{tag}"
     os.makedirs(out, exist_ok=True)
@@ -122,18 +122,34 @@ def main():
         cur_global = set((torch.minimum(nidx[src.long()], nidx[dst.long()]).long() * 100_000_000
                           + torch.maximum(nidx[src.long()], nidx[dst.long()]).long())[src != dst].tolist())
         if t in tasks:
-            if args.eps > 0:
+            target_mask = ~g.ndata['new_nodes_mask'].bool().cpu().numpy()
+            target_used = np.zeros(n, dtype=np.int64)
+            if args.budget_mode == 'paper':
+                k = 10 * int(target_mask.sum())  # upper bound; target-target flips cost twice
+            elif args.eps > 0:
                 dA = len(existing) + (len(prev_global) if prev_global is not None else 0)
                 k = int(round(args.eps * dA))
             else:
                 k = int(round(args.rate * len(existing)))
-            k = max(1, min(k, len(existing)))
+            if args.budget_mode == 'rate':
+                k = max(1, min(k, len(existing)))
+            if args.budget_mode == 'paper' and k == 0:
+                log[t] = {'added': torch.zeros(2, 0, dtype=torch.long),
+                          'removed': torch.zeros(2, 0, dtype=torch.long)}
+                print(f'task {t}: |E|={len(existing)} budget k=0 targets=0 per_target=10 '
+                      'added=0 removed=0 max_target_mods=0 mode=paper')
+                prev_global = cur_global
+                pickle.dump(g, open(os.path.join(out, f'sub_graph_{t}_by_edges'), 'wb'))
+                continue
 
             net, x, y = train_surrogate(g, num_class, train_mask0[t][0], args.epochs, args.lr, device, args.seed)
             # candidate edges: all existing (removal) + sampled non-edges (addition)
             exist_uv = torch.stack([uu // n, uu % n]).to(device)
             n_pool = int(args.pool_mult * k)
-            pa = torch.from_numpy(rng.integers(0, n, size=2 * n_pool)).to(device)
+            if args.budget_mode == 'paper':
+                pa = torch.from_numpy(rng.choice(np.flatnonzero(target_mask), size=2 * n_pool)).to(device)
+            else:
+                pa = torch.from_numpy(rng.integers(0, n, size=2 * n_pool)).to(device)
             pb = torch.from_numpy(rng.integers(0, n, size=2 * n_pool)).to(device)
             lo, hi = torch.minimum(pa, pb), torch.maximum(pa, pb)
             pkey = lo * n + hi
@@ -170,11 +186,19 @@ def main():
                 if len(add_keys) + len(rem_keys) >= k or score_np[idx] <= 0:
                     break
                 u, v = int(cu[0, idx]), int(cu[1, idx])
+                if args.budget_mode == 'paper':
+                    endpoints = [vtx for vtx in (u, v) if target_mask[vtx]]
+                    if not endpoints or any(target_used[vtx] >= 10 for vtx in endpoints):
+                        continue
                 if idx < n_exist:  # removal: keep both endpoints at degree >= min_deg afterwards
                     if und_deg[u] > args.min_deg and und_deg[v] > args.min_deg:
                         rem_keys.append(u * n + v); und_deg[u] -= 1; und_deg[v] -= 1
+                    else:
+                        continue
                 else:  # addition
                     add_keys.append(u * n + v); und_deg[u] += 1; und_deg[v] += 1
+                if args.budget_mode == 'paper':
+                    target_used[endpoints] += 1
 
             # apply removal (all directed copies of a removed undirected pair)
             a_all = torch.minimum(src, dst).long(); b_all = torch.maximum(src, dst).long()
@@ -195,7 +219,10 @@ def main():
                 return torch.stack([nidx[kk // n], nidx[kk % n]])
             log[t] = {'added': to_log(add_keys), 'removed': to_log(rem_keys)}
             print(f'task {t}: |E|={len(existing)} budget k={k} flips: add={len(add_keys)} remove={len(rem_keys)} '
-                  f'(budget={"TDAP eps"+str(args.eps) if args.eps>0 else "rate"+str(args.rate)})')
+                  f'(budget={"paper per-target10" if args.budget_mode == "paper" else "TDAP eps"+str(args.eps) if args.eps>0 else "rate"+str(args.rate)}) '
+                  f'added={len(add_keys)} removed={len(rem_keys)} '
+                  f'targets={int(target_mask.sum())} max_target_mods={int(target_used.max())} '
+                  f'target_units_used={int(target_used.sum())}')
         prev_global = cur_global
         pickle.dump(g, open(os.path.join(out, f'sub_graph_{t}_by_edges'), 'wb'))
     pickle.dump(log, open(os.path.join(out, 'perturbation_log.pkl'), 'wb'))

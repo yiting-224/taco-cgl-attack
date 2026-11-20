@@ -1,27 +1,16 @@
-"""LoReTTA adapted to TACO's snapshot-graph node-classification CGL setting.
+"""LoReTTA snapshot adaptation: PageRank-important removal + stub rewiring.
 
-Design: docs/attack_design.md sections 1-2 and 3b. This produces a poisoned copy of the task graphs
-in the attack-data interface (section 6); it does NOT touch the official TACO training logic.
+rate (default): preserve round(rate * unique undirected non-self edges) removals
+and the legacy degree-deficit reconnection. paper: remove floor(0.30 * |E|),
+then try to replace the same number using each removed endpoint's degree deficit.
+The 30% is a replacement/removal rate, NOT an add+remove operation rate;
+successful full replacement costs about 60% operations. Feasibility can leave
+unmatched stubs: report actual additions/removals and unfilled degree deficits.
+No labels, surrogate, TACO training changes, or output-interface changes.
 
-Faithful-to-LoReTTA choices (see section 3b). LoReTTA is surrogate-free and two-stage:
-  remove     sparsify by deleting the top-k most important edges. LoReTTA ranks edges by temporal
-             PageRank / structural importance (EL_sparsify strategies). A within-task snapshot has no
-             finer timestamp, so this degrades to the static structural variant EL_sparsify already
-             offers: score edge (u,i) by PR(u)+PR(i) on the task's undirected graph, remove the top k.
-  replace    add back the same k edges with a degree-preserving reconnection. LoReTTA uses a
-             Havel-Hakimi degree graph + node mapping; the net effect is "each endpoint that lost d
-             edges regains d edges to different, non-existent partners". We implement the equivalent,
-             exactly degree-preserving configuration-model stub rewiring (reject self-loops, existing
-             edges and duplicates). Total stubs = 2k is even, so the global degree distribution is
-             preserved -- the property that keeps LoReTTA stealthy on the degree axis.
-  budget     k = round(rate * |E_t|) undirected edges removed and k re-added (net |E| unchanged),
-             same denominator as T-SPEAR and the random control.
-
-No surrogate model and no labels are used: the harm to node classification is emergent (removed
-high-PageRank edges are mostly homophilous hub edges; random reconnection is mostly cross-class).
-
-Usage (repo root, .venv-taco, DGLBACKEND=pytorch):
-  python attacks/loretta_cgl.py --rate 0.1 --tasks 1 2 3 4 --seed 0 --strategy pagerank
+Usage: DGLBACKEND=pytorch .venv-taco/bin/python attacks/loretta_cgl.py
+       --src taco_official/data/kindle --tasks 4 --seed 0 --budget_mode paper
+CPU only; no --gpu argument.
 """
 import argparse
 import os
@@ -110,6 +99,8 @@ def main():
     ap.add_argument('--src', default='taco_official/data/kindle')
     ap.add_argument('--out', default='')
     ap.add_argument('--rate', type=float, default=0.1)
+    ap.add_argument('--budget_mode', choices=['rate', 'paper'], default='rate',
+                    help='rate: reproduce legacy attack; paper: use paper-adapted budget')
     ap.add_argument('--tasks', type=int, nargs='+', default=[1, 2, 3, 4])
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--strategy', default='pagerank', choices=['pagerank', 'degree', 'random'],
@@ -119,6 +110,8 @@ def main():
     num_task, num_class = pickle.load(open(os.path.join(args.src, 'statistics'), 'rb'))
     tasks = args.tasks
     tag = f"loretta_r{args.rate}_t{''.join(map(str, tasks))}_s{args.seed}_{args.strategy}"
+    if args.budget_mode == 'paper':
+        tag = f"loretta_paper_replace0.3_t{''.join(map(str, tasks))}_s{args.seed}_{args.strategy}"
     out = args.out or f"{args.src.rstrip('/')}_{tag}"
     os.makedirs(out, exist_ok=True)
     for f in os.listdir(args.src):
@@ -134,7 +127,8 @@ def main():
             src, dst = g.edges()
             uu = unique_undirected(src, dst, n)
             existing = set(uu.tolist())
-            k = int(round(args.rate * len(existing)))
+            k = (int(0.30 * len(existing)) if args.budget_mode == 'paper'
+                 else int(round(args.rate * len(existing))))
             score = edge_importance(uu, n, n, args.strategy, args.seed + t)
             order = np.argsort(-score, kind='stable')  # highest importance first
             removed_keys = uu[torch.as_tensor(order[:k].copy())].tolist()
@@ -165,7 +159,11 @@ def main():
                 added_log = torch.zeros(2, 0, dtype=torch.long)
             log[t] = {'added': added_log, 'removed': removed_log}
             print(f'task {t}: |E|={len(existing)} k={k} removed={len(rset)} readded={len(added_keys)} '
-                  f'strategy={args.strategy} (net |E|={len(existing) - len(rset) + len(added_keys)})')
+                  f'strategy={args.strategy} mode={args.budget_mode} '
+                  f'replacement_rate={0.3 if args.budget_mode == "paper" else args.rate} '
+                  f'added={len(added_keys)} operations={len(rset) + len(added_keys)} '
+                  f'unfilled_stubs={2 * (len(rset) - len(added_keys))} '
+                  f'(net |E|={len(existing) - len(rset) + len(added_keys)})')
         pickle.dump(g, open(os.path.join(out, f'sub_graph_{t}_by_edges'), 'wb'))
     pickle.dump(log, open(os.path.join(out, 'perturbation_log.pkl'), 'wb'))
     print('written to', out)

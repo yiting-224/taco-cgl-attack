@@ -1,31 +1,19 @@
-"""MemFreezing (Dai et al., ICML 2025) adapted to TACO's snapshot-graph node-classification CGL.
+"""MemFreezing-inspired snapshot structural attack (no memory-module changes).
 
-Design: docs/attack_design.md sections 1-2 and 3d. Produces a poisoned copy of the task graphs
-in the attack-data interface (section 6); does NOT touch the official TACO training logic.
+rate (default): preserve the legacy round(rate * unique undirected edges) total
+budget (minimum 1), persistent high-degree targets, cross-class injection and
+--cap (default 30). paper: request floor(0.05 * ALL snapshot nodes) victims,
+ranked by the same persistent/high-degree rule (fallback to all nodes only when
+there are no old nodes). Use at most the available eligible targets, and inject
+up to exactly 10 absent cross-class edges per selected victim when feasible.
+The 5% node budget follows the paper; 10 edges/victim is the requested TACO
+adaptation, NOT the original paper's one temporary edge per victim.
+Paper partners exclude other selected victims so their incident injection cap
+also stays <=10. Prefer new-node partners, as in legacy mode. Report shortfalls.
+Do not modify TACO training; output/log interface and rate tags are preserved.
 
-MemFreezing's idea on memory-based TGNNs: inject fake edges that push victim nodes' *memory* into a
-frozen / stale state, so the disruption is long-lasting and spreads to neighbours over time, under
-limited future knowledge (the attacker does not see future interactions).
-
-TACO has no per-node memory module, but DYGRA carries information across tasks through (a) its
-reservoir buffer and (b) the topology-aware coarsening that merges nodes into persistent super-nodes.
-The nodes that actually carry information forward are the *persistent* nodes -- old nodes that recur in
-later snapshots. Port (see section 3d):
-  target     persistent, high-influence nodes = old nodes (NOT new_nodes_mask) with the highest degree
-             (most likely to be kept in the reservoir / central to coarsening, and sure to recur).
-             "Limited future knowledge" = we only use task t's own graph to choose and attack.
-  freeze     concentrate many edges on each target, connecting it to nodes of *different, diverse*
-             (surrogate-predicted) classes. Message passing then averages the target's neighbourhood
-             into a flat, non-discriminative representation: its embedding stops reflecting its true
-             class -- the structural analogue of a frozen memory state.
-  spread     prefer attaching targets to the task's *new* nodes, so the frozen signal is injected into
-             the newest part of the graph, which is exactly what is carried into the next task.
-  budget     total k_t = round(rate * |E_t|), spread over the top targets with a per-target cap (the
-             cap is large on purpose -- concentration is what "freezes" a node, unlike T-SPEAR which
-             spreads thinly and LoReTTA which preserves degree).
-
-Usage (repo root, .venv-taco, DGLBACKEND=pytorch):
-  python attacks/memfreeze_cgl.py --rate 0.1 --tasks 1 2 3 4 --seed 0 --cap 30
+Usage: DGLBACKEND=pytorch .venv-taco/bin/python attacks/memfreeze_cgl.py
+       --src taco_official/data/kindle --tasks 4 --seed 0 --budget_mode paper
 """
 import argparse
 import copy
@@ -74,6 +62,8 @@ def main():
     ap.add_argument('--src', default='taco_official/data/kindle')
     ap.add_argument('--out', default='')
     ap.add_argument('--rate', type=float, default=0.1)
+    ap.add_argument('--budget_mode', choices=['rate', 'paper'], default='rate',
+                    help='rate: reproduce legacy attack; paper: use paper-adapted budget')
     ap.add_argument('--tasks', type=int, nargs='+', default=[1, 2, 3, 4])
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--cap', type=int, default=30, help='edges injected per target (concentration)')
@@ -82,10 +72,13 @@ def main():
     ap.add_argument('--gpu', type=int, default=0)
     args = ap.parse_args()
 
+    cap = 10 if args.budget_mode == 'paper' else args.cap
     device = torch.device('cuda:0' if args.gpu == 0 and torch.cuda.is_available() else 'cpu')
     num_task, num_class = pickle.load(open(os.path.join(args.src, 'statistics'), 'rb'))
     tasks = args.tasks
     tag = f"memfreeze_r{args.rate}_t{''.join(map(str, tasks))}_s{args.seed}_c{args.cap}"
+    if args.budget_mode == 'paper':
+        tag = f"memfreeze_paper_nodes0.05_t{''.join(map(str, tasks))}_s{args.seed}_c10"
     out = args.out or f"{args.src.rstrip('/')}_{tag}"
     os.makedirs(out, exist_ok=True)
     for f in os.listdir(args.src):
@@ -112,8 +105,12 @@ def main():
             if len(old_nodes) == 0:
                 old_nodes = np.arange(n)
             targets = old_nodes[np.argsort(-deg[old_nodes])]
-            n_targets = int(np.ceil(k / args.cap))
+            n_targets = (int(0.05 * n) if args.budget_mode == 'paper'
+                         else int(np.ceil(k / args.cap)))
             targets = targets[:n_targets]
+            target_set = set(targets.tolist())
+            if args.budget_mode == 'paper':
+                k = len(targets) * cap
             new_nodes = np.where(new)[0]
             all_nodes = np.arange(n)
 
@@ -123,7 +120,7 @@ def main():
                 if budget_left <= 0:
                     break
                 cv = pred[v]
-                cap_v = min(args.cap, budget_left)
+                cap_v = min(cap, budget_left)
                 # partners: different predicted class, prefer NEW nodes (spread into next task)
                 pool = np.concatenate([rng.permutation(new_nodes), rng.permutation(all_nodes)])
                 chosen = []
@@ -131,7 +128,8 @@ def main():
                 for u in pool:
                     if len(chosen) >= cap_v:
                         break
-                    if u == v or u in seen:
+                    if (u == v or u in seen or
+                            (args.budget_mode == 'paper' and u in target_set)):
                         continue
                     seen.add(u)
                     a, b = (v, u) if v < u else (u, v)
@@ -154,7 +152,9 @@ def main():
                 added_log = torch.zeros(2, 0, dtype=torch.long)
             log[t] = {'added': added_log, 'removed': torch.zeros(2, 0, dtype=torch.long)}
             print(f'task {t}: |E|={len(existing) - len(added)} budget k={k} targets={len(targets)} '
-                  f'injected={len(added)} cap={args.cap}')
+                  f'injected={len(added)} cap={cap} mode={args.budget_mode} '
+                  f'|V|={n} requested_targets={n_targets} added={len(added)} removed=0 '
+                  f'shortfall={k - len(added)}')
         pickle.dump(g, open(os.path.join(out, f'sub_graph_{t}_by_edges'), 'wb'))
     pickle.dump(log, open(os.path.join(out, 'perturbation_log.pkl'), 'wb'))
     print('written to', out)
