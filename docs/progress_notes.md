@@ -428,3 +428,50 @@ clean AF=9.41(±5,波動大,10 任務)。**四個攻擊 ΔAF 全部不顯著**�
 即使換成各論文原始（明顯大於 10%）的預算，**兩個資料集、四個攻擊都沒有讓 AF 顯著上升**。Kindle 上 TGA 的 AF 點估計最大（+0.28）但不顯著，且其 AP 下降幾乎全來自 LA（−0.44），仍是「在被毒任務上學得差」而非遺忘。ACM 上顯著的 AF 變化都是負的，沒有攻擊成功方向的訊號。結論不變且更穩固，並移除了「預算非各論文原始設定」的限制。
 
 資料：`results/attacks/paper_forgetting/`（summary.txt、README、figures）。重現：`bash scripts/experiments/paper_forgetting.sh`。
+
+## 18. 一般 CGL 對照：Fine-tune、ER（2026-11-24）
+
+目的：檢驗 TACO 的抗性從哪裡來。把防守方換成兩個沒有粗化合併的一般 CGL 方法，用和第 17 節**完全相同的毒化資料**（各論文原始預算、只毒最後一個任務、eval 乾淨、10 runs）重做遺忘隔離，在 Kindle 與 ACM 上各跑一次。
+
+**方法**（新程式 `cgl_baselines/train_baseline.py`，`taco_official/` 未修改）：
+
+- Fine-tune：每個任務只用當期快照訓練，沒有防遺忘機制。
+- ER：Fine-tune 加 reservoir buffer（200 個節點，更新規則與時機同 TACO 的 `DYGRA_reservior`）。buffer 節點在原快照上計算，保留完整 2-hop 感受野（含度數正規化）；loss 是當期訓練節點與重放節點串接後的單一 CE，同 TACO。
+- 與 TACO 一致：GCN（hidden 48）、Adam lr 0.01、50 epochs、train/eval 都加 self-loop、每 run 的 seed 與 mask_seed、官方 `fix_best=0` 等於取最後一個 epoch、raw pkl 格式相同（`summarize_taco.py` 可直接用）。
+- 每個方法和自己的 clean 做成對檢定，4 個攻擊聯合 Holm 校正。
+
+**Kindle 結果（ΔAF，F1）**：
+
+| | TACO | ER | Fine-tune |
+|---|---|---|---|
+| clean AF | 3.14 | 3.25 | 3.52 |
+| T-SPEAR | +0.14 | +0.62* | +0.61* |
+| LoReTTA | +0.02 | +0.58* | +0.54* |
+| TGA | +0.28 | **+3.80*** | **+4.91*** |
+| MemFreeze | −0.06 | +0.58* | +0.60* |
+
+TGA 在 Fine-tune 上舊任務 F1 掉 4–8 點，AP 降幅（−5.66）主要來自 AF，LA 只降 1.10，是真正的遺忘。
+
+**ACM 結果（ΔAF，F1）**：
+
+| | TACO | ER | Fine-tune |
+|---|---|---|---|
+| clean AF | 9.41 | 19.16 | 22.21 |
+| T-SPEAR | −0.39 | +0.39 | +1.06 |
+| LoReTTA | +0.31 | +0.13 | +0.39 |
+| TGA | −0.87* | +0.15 | +1.15 |
+| MemFreeze | −0.77* | −0.01 | +0.09 |
+
+### 18.1 判讀
+
+- Kindle：同一份毒化資料打一般 CGL 會造成顯著遺忘，打 TACO 不會。ER 與 Fine-tune 差不多，所以 TACO 的抗性主要來自粗化合併，而不是重放 buffer。這部分支持先前「粗化稀釋」的推測；粗化內部是哪個機制起作用，**尚未驗證**。
+- ACM：一般 CGL 本身遺忘就很嚴重（clean AF 約 20，run 間 10–43），四個攻擊在 ER、Fine-tune 上都不顯著，效果集中在 run 4、6。ACM 上無法區分 TACO 和一般 CGL。
+
+### 18.2 困難與解決方案
+
+- **官方 repo 沒有 baseline 程式**：自己實作 Fine-tune 與 ER，並逐項對齊 TACO 的訓練與評估協定（見上）。
+- **ER 的 buffer 節點大多不在當期快照裡**：Kindle 每個快照只含少量舊節點當鄰居，train/test mask 只涵蓋新節點。改成在原快照上計算 buffer 節點的輸出，等同保留它們完整的 2-hop 感受野。
+- **TGA run 0 的離群值**（Kindle Fine-tune AF 18.2、ER 13.4）：攻擊資料用 mask_seed_0 的訓練切分產生，剛好和 run 0 相同。排除 run 0 後 ΔAF 仍為 +3.78（Fine-tune）、+3.06（ER），p < 1e-8，結論不受影響。TACO 上沒有這個離群值。
+- **白箱版本未做**：原本規劃以目標 CGL 方法本身當攻擊的代理模型重新產生毒化資料，這需要修改攻擊程式，本次沒有進行，改用現有資料（轉移設定：攻擊者不知道目標方法）。這也讓三種方法吃的是同一份資料，比較公平。run 0 在倒數第二個任務之後的 checkpoint 已存在 `results/attacks/cgl_baselines/ckpt/`，之後可用於白箱版本。
+
+資料：`results/attacks/cgl_baselines/`。重現：`bash scripts/experiments/cgl_baselines_forgetting.sh kindle`（或 `ACM`），再執行 `scripts/plot_cgl_baselines.py`。

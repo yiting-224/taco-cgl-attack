@@ -4,7 +4,7 @@
 
 ## 目前狀態（2026-11-20）
 
-**結論：在 Kindle 與 ACM 兩個資料集上，都沒有偵測到邊層面投毒對 TACO 造成災難性遺忘。**
+**結論：在 Kindle 與 ACM 兩個資料集上，都沒有偵測到邊層面投毒對 TACO 造成災難性遺忘。同一份毒化資料改打沒有粗化合併的一般 CGL（Fine-tune、ER），在 Kindle 上就會造成顯著遺忘，表示 TACO 的抗性主要來自粗化合併。**
 
 指標：AP（最終平均 F1）、AF（學過後下降量，**遺忘的直接指標**）、LA（剛學完時的分數）。AP ≈ LA − AF；只有 AF 顯著上升才算遺忘。統計使用成對 t 檢定 + Wilcoxon，並做 Holm 校正。
 
@@ -17,6 +17,7 @@
 | 遺忘隔離（Kindle） | 任務 0–3 乾淨訓練，只毒 task 4 | 只有 TGA 有顯著遺忘：AF +0.17\*（約 5%），非災難性 | [results/attacks/forgetting/](results/attacks/forgetting/) |
 | 遺忘隔離（ACM） | 任務 0–8 乾淨訓練，只毒 task 9 | 4 個攻擊都不顯著；但 95% CI 約為 Kindle 的 5 倍，無法判定 Kindle 的微小訊號是否存在 | [results/attacks/acm_forgetting/](results/attacks/acm_forgetting/) |
 | 遺忘隔離（各論文原始預算） | 只毒最後一個任務，各攻擊用自己論文的原始預算（T-SPEAR 30% 邊、LoReTTA 30% 擾動率、TGA 每目標 ≤10、MemFreezing 5% 節點） | Kindle、ACM 兩資料集的 4 個攻擊都沒有讓 AF 顯著上升；換成更大的原始預算不改變結論 | [results/attacks/paper_forgetting/](results/attacks/paper_forgetting/) |
+| 一般 CGL 對照 | 同一份原始預算毒化資料，防守方換成 Fine-tune、ER（沒有粗化合併） | Kindle：4 個攻擊在 ER、Fine-tune 上都讓 AF 顯著上升（TGA +3.80\*、+4.91\*），TACO 上都不顯著；ACM：一般 CGL 本身遺忘就很大（clean AF 約 20），攻擊都不顯著 | [results/attacks/cgl_baselines/](results/attacks/cgl_baselines/) |
 
 攻擊程式在 `attacks/`，每個都有 `--budget_mode {rate,paper}`：`rate`（預設）是主表用的統一比例預算；`paper` 是各論文原始預算與選邊準則（T-SPEAR 改用連結頭挑「最不可能發生」的邊）。除了主表的 4 個攻擊，主實驗還有以下附帶分析：
 
@@ -27,15 +28,16 @@
 
 - **主表 4 個攻擊用統一 10% 預算**：主實驗（毒任務 1–4）統一使用「被毒任務去重無向邊的 10%」。各論文的原始預算已另外在「遺忘隔離（各論文原始預算）」那組實驗中依此重跑（見上表），結論不變。
 - **ACM 檢定力不足**：每組只有 10 runs，ΔAF 的 95% CI 為 ±0.45–0.56（Kindle 約 ±0.13）。
-- **「TACO 為何抗遺忘」的解釋是推測**：冗餘邊、粗化稀釋、reservoir 重放這些原因尚未做消融實驗驗證。
-- **未涵蓋的範圍**：只做節點分類（連結預測待議）；只測 DYGRA + GCN；DBLP 未測。
+- **「TACO 為何抗遺忘」只有部分驗證**：Kindle 上的一般 CGL 對照顯示抗性主要來自粗化合併（ER ≈ Fine-tune，重放 buffer 幫助很小）；粗化內部是哪個機制在起作用尚未驗證，ACM 上無法區分。
+- **一般 CGL 對照是轉移設定**：毒化資料由獨立代理 GCN 產生，攻擊者不知道目標 CGL 方法；以目標方法為代理的白箱版本未做。
+- **未涵蓋的範圍**：只做節點分類（連結預測待議）；CGL 方法只測 TACO（DYGRA）、Fine-tune、ER，GNN 只用 GCN；DBLP 未測。
 
 ## 文件與簡報
 
 | 文件 | 內容 |
 |---|---|
 | [docs/最終完整報告.md](docs/最終完整報告.md) | 完整報告 |
-| [docs/progress_notes.md](docs/progress_notes.md) | 各實驗的進度、困難與解決方案（第 10–16 節為實驗結果） |
+| [docs/progress_notes.md](docs/progress_notes.md) | 各實驗的進度、困難與解決方案（第 10–18 節為實驗結果） |
 | [docs/attack_design.md](docs/attack_design.md) | 威脅模型、各攻擊的移植設計、評估方式 |
 | [results/attacks/presentation/](results/attacks/presentation/) | 簡報與講稿 |
 
@@ -70,6 +72,7 @@
 ```
 taco_official/                     TACO 官方程式碼 + 最小修補；含 Kindle / ACM 前處理腳本
 attacks/                           四個攻擊的節點分類移植（tspear / loretta / tdga / memfreeze）
+cgl_baselines/                     一般 CGL 對照（Fine-tune、ER），沿用 TACO 的資料、模型與評估協定
 scripts/summarize_taco.py          由 raw 結果計算 AP / AF / LA 與成對檢定
 scripts/experiments/               各組實驗的執行腳本
 scripts/make_presentation_figures.py, build_presentation.py   簡報圖表與 PPT

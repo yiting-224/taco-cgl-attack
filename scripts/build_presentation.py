@@ -36,8 +36,11 @@ def notes(slide,text):
     for p in tf.paragraphs:
         for r in p.runs: r.font.size=Pt(12); set_ea(r)
 def new_slide(title):
-    s=prs.slides.add_slide(L_ONLY); s.shapes.title.text=title
-    for r in s.shapes.title.text_frame.paragraphs[0].runs: style(r,size=30,bold=True,color=DK)
+    s=prs.slides.add_slide(L_ONLY); t=s.shapes.title; t.text=title
+    # keep the title above the content area (template box 0.68-2.13in overlapped content starting at 1.3in)
+    t.left,t.top,t.width,t.height=Inches(0.6),Inches(0.72),Inches(9.9),Inches(0.55)
+    tf=t.text_frame; tf.vertical_anchor=MSO_ANCHOR.MIDDLE; tf.word_wrap=True
+    for r in tf.paragraphs[0].runs: style(r,size=30 if len(title)<=18 else 26,bold=True,color=DK)
     return s
 def txt(slide,l,t,w,h,lines):
     tb=slide.shapes.add_textbox(Inches(l),Inches(t),Inches(w),Inches(h)); tf=tb.text_frame; tf.word_wrap=True
@@ -61,7 +64,7 @@ def table(slide,l,t,w,h,data,col_w,fs=13,hfs=13,hl=None):
 # ---- 1 title ----
 s=prs.slides.add_slide(L_TITLE); s.shapes.title.text="TACO 持續圖學習的投毒穩健性"
 for r in s.shapes.title.text_frame.paragraphs[0].runs: style(r,size=36,bold=True,color=DK)
-s.placeholders[1].text="邊層面投毒攻擊能否造成災難性遺忘？\n實驗重點整理（Kindle 主實驗 ＋ ACM 驗證）"
+s.placeholders[1].text="邊層面投毒攻擊能否造成災難性遺忘？\n實驗重點整理（Kindle 主實驗 ＋ ACM 驗證 ＋ 一般 CGL 對照）"
 for p in s.placeholders[1].text_frame.paragraphs:
     for r in p.runs: style(r,size=18,color=BLUE)
 tb=s.shapes.add_textbox(Inches(0.9),Inches(6.4),Inches(11.5),Inches(0.6)); tb.text_frame.text="GCN / DYGRA（TACO, NeurIPS 2024）｜ 每組 10 runs ｜ 2026-11"
@@ -93,8 +96,9 @@ s=new_slide("做了哪些實驗")
 table(s,0.6,1.4,12.1,3.6,[["實驗","設定","要回答的問題"],
  ["① 主實驗（Kindle）","5 個攻擊，毒任務 1–4，預算 10% 邊，10 runs，在乾淨圖上評估","一般預算下，會不會造成遺忘？"],
  ["② 預算掃描（Kindle）","TGA、LoReTTA 預算 10% → 100%","是不是預算太小才沒效果？"],
- ["③ 遺忘隔離（Kindle、ACM）","前面任務乾淨訓練，只毒最後一個任務","把「學不好」和「學完被忘」分開"]],[3.0,5.6,3.5],fs=13)
-txt(s,0.6,5.3,12.1,1.6,[
+ ["③ 遺忘隔離（Kindle、ACM）","前面任務乾淨訓練，只毒最後一個任務；10% 與各論文原始預算","把「學不好」和「學完被忘」分開"],
+ ["④ 一般 CGL 對照（Kindle、ACM）","同一份原始預算資料，改打 Fine-tune、ER","TACO 的抗性從哪裡來？"]],[3.0,5.6,3.5],fs=13)
+txt(s,0.6,5.75,12.1,1.4,[
  ("資料集：Kindle（5 任務、6 類）為主；ACM（10 任務、4 類）為 TACO 原論文第二個資料集。",14,False,DK),
  ("統計：同 mask seed 成對 t 檢定＋Wilcoxon，Holm 校正，兩者皆 p < 0.05 才標 *。",14,False,DK)])
 notes(s,"三組實驗各自回答一個問題。主實驗看一般預算下有沒有遺忘；預算掃描排除預算太小的疑慮；遺忘隔離是因為毒全部任務時，遺忘訊號可能被學不好掩蓋，所以讓前面任務乾淨學好、只毒最後一個任務。統計上我們用成對檢定，因為每組共用相同的資料切分。")
@@ -157,6 +161,17 @@ txt(s,0.4,5.25,8.7,1.7,[
  ("Kindle 的 TGA AF 點估計最大（+0.28）但不顯著；其 AP 降幅仍幾乎全來自 LA → 學得差，非遺忘。",12,False,GREY)])
 notes(s,"先前所有實驗統一用百分之十的預算，這是我們最大的方法學限制。這一組把遺忘隔離實驗改成每個攻擊用它自己論文的原始預算，T-SPEAR 三成邊、LoReTTA 三成擾動率、TGA 每個目標最多十次、MemFreezing 五趴節點，這些都比十趴大很多。結果兩個資料集、四個攻擊，沒有任何一個讓 AF 顯著上升。Kindle 上 TGA 的遺忘點估計最大但不顯著，而且它的 AP 降幅一樣幾乎全來自 LA，還是學得差不是遺忘。所以換成更大的原始預算，結論完全不變，這也把那個預算的限制解決掉了。")
 
+# ---- 6c general CGL (Fine-tune / ER) vs TACO ----
+G=json.load(open("results/attacks/cgl_baselines/summary.json"))
+s=new_slide("結果⑤：換成一般 CGL，Kindle 上就會遺忘")
+s.shapes.add_picture("results/attacks/cgl_baselines/figures/taco_vs_cgl_forgetting.png",Inches(0.35),Inches(1.3),width=Inches(12.6))
+gk=G['kindle']; ga=G['ACM']
+txt(s,0.5,5.45,12.4,1.6,[
+ ("同一份毒化資料，防守方換成沒有粗化合併的 Fine-tune、ER（ER 有同樣的 200 節點重放 buffer）。",13,False,DK),
+ (f"Kindle：4 個攻擊在 ER、Fine-tune 上 Δ AF 全部顯著（TGA {fd(gk['ER']['TGA']['AF(code)'],True)}、{fd(gk['Fine-tune']['TGA']['AF(code)'],True)}），TACO 都不顯著 → 抗性主要來自粗化合併，不是重放。",13,True,DK),
+ (f"ACM：一般 CGL 本身就忘很多（clean AF {ga['ER']['clean']['AF(code)']:.1f}／{ga['Fine-tune']['clean']['AF(code)']:.1f}，TACO {ga['TACO']['clean']['AF(code)']:.1f}），攻擊都不顯著 → 無法區分。",13,False,GREY)])
+notes(s,"這一組是想知道 TACO 為什麼這麼抗。我們把防守方換成兩個一般的持續學習方法：Fine-tune 完全沒有防遺忘機制，ER 有和 TACO 一樣大小的重放 buffer，但兩者都沒有 TACO 的粗化合併。毒化資料和上一頁完全相同。結果在 Kindle 上差異非常明顯：四個攻擊在 ER 和 Fine-tune 上都讓遺忘顯著上升，梯度攻擊 TGA 讓 Fine-tune 的 AF 從 3.5 升到 8.4，舊任務掉了 4 到 8 個點，而且這次 AP 的下降主要來自遺忘，不是學得差；同樣的資料打 TACO 都不顯著。ER 和 Fine-tune 差不多，表示重放 buffer 幫助不大，TACO 的抗性主要來自粗化合併。不過 ACM 上一般方法本身就忘很多，clean 的 AF 約 20，而且每個 run 差很大，攻擊都不顯著，所以 ACM 沒辦法區分。另外要說明：這份毒化資料是用獨立的代理模型產生的，攻擊者並不知道目標方法；如果是白箱攻擊，效果只可能更強，這部分還沒做。")
+
 # ---- 7 findings ----
 s=new_slide("發現與結論")
 txt(s,0.6,1.3,12.2,5.7,[
@@ -166,10 +181,11 @@ txt(s,0.6,1.3,12.2,5.7,[
  ("4　只毒最後任務（Kindle）：TGA 逼出唯一顯著遺忘（AF +0.17*），但僅約 5%，遠非災難性。",15,False,DK),
  ("5　ACM 上沒有偵測到遺忘；但檢定力不足，Kindle 的微小訊號是否跨資料集存在尚無法判定。",15,False,DK),
  ("6　改用各論文原始（更大）預算重跑遺忘隔離：兩資料集、四攻擊仍無顯著 AF 上升 → 結論不變。",15,False,DK),
- ("總結：在兩個資料集上，邊層面投毒都未能對 TACO 造成災難性遺忘。",17,True,GREEN),
- ("（TACO 為何這麼抗？可能因冗餘邊、粗化稀釋、reservoir 重放 —— 推測，尚未以消融實驗驗證。）",12.5,False,GREY),
+ ("7　同一份資料改打一般 CGL（Fine-tune、ER）：Kindle 上四攻擊都造成顯著遺忘，ER ≈ Fine-tune；ACM 無法區分。",15,False,DK),
+ ("總結：邊層面投毒未能讓 TACO 災難性遺忘；Kindle 對照顯示這份抗性主要來自粗化合併。",17,True,GREEN),
+ ("（粗化內部是哪個機制在起作用，尚未驗證。）",12.5,False,GREY),
 ])
-notes(s,"五個發現。最重要的結論是：在兩個資料集上，邊層面投毒都沒有對 TACO 造成災難性遺忘。TACO 為什麼這麼抗，我們有一些推測，包括同類鄰居間有冗餘邊、拓撲感知粗化稀釋單條邊的影響、重放緩衝持續補強舊任務，但這些都還沒有用消融實驗驗證，目前只是推測。")
+notes(s,"最重要的結論是：在兩個資料集上，邊層面投毒都沒有對 TACO 造成災難性遺忘。而一般 CGL 的對照告訴我們這份抗性從哪裡來：在 Kindle 上，只要拿掉粗化合併，同樣的攻擊就會造成顯著遺忘，而且有沒有重放 buffer 差不多，所以抗性主要來自粗化合併。至於粗化內部是 super-node 稀釋了單條邊的影響，還是合併舊圖結構保護了舊任務，目前還沒有驗證。ACM 上一般方法本身遺忘太大，無法區分。")
 
 # ---- 8 limitations / next ----
 s=new_slide("限制與下一步（待討論）")
@@ -177,7 +193,8 @@ txt(s,0.6,1.3,5.9,5.7,[
  ("目前的限制",18,True,ORANGE),
  ("只測「邊層面」投毒；特徵／標籤層面未測",14,False,DK),
  ("只做節點分類；連結預測尚未做",14,False,DK),
- ("只測 TACO（DYGRA＋GCN）一種設定",14,False,DK),
+ ("CGL 方法只測 TACO、Fine-tune、ER；GNN 只用 GCN",14,False,DK),
+ ("一般 CGL 對照為轉移設定；白箱版未做",14,False,DK),
  ("ACM 僅 10 runs，檢定力低",14,False,DK),
  ("兩個資料集；DBLP 未測",14,False,DK),
  ("主表 4 攻擊用統一 10% 預算（各論文原始預算已另在遺忘隔離組重跑）",13,False,GREY),
@@ -185,12 +202,12 @@ txt(s,0.6,1.3,5.9,5.7,[
 txt(s,6.9,1.3,6.0,5.7,[
  ("可能的下一步",18,True,GREEN),
  ("ACM 加跑 runs，縮小 CI、判定微小訊號",14,False,DK),
- ("消融實驗：驗證 TACO 抗性來自粗化還是重放",14,False,DK),
+ ("消融實驗：粗化內部哪個機制提供抗性",14,False,DK),
+ ("白箱版：以目標 CGL 方法當代理重做攻擊",14,False,DK),
  ("針對粗化階段的攻擊／特徵、標籤層面投毒",14,False,DK),
- ("比較其他 CGL 方法，看 TACO 是否特別抗",14,False,DK),
  ("連結預測版本",14,False,DK),
 ])
-notes(s,"這頁列出目前的限制與可能的下一步，想跟老師討論優先順序。最直接的是在 ACM 上多跑幾次，縮小信賴區間；其次是用消融實驗驗證 TACO 為什麼抗，目前那只是推測。")
+notes(s,"這頁列出目前的限制與可能的下一步，想跟老師討論優先順序。一般 CGL 的對照已經指出抗性主要來自粗化合併，下一步可以做粗化內部的消融，確認是哪個機制在起作用；也可以做白箱版本，讓攻擊者直接以目標方法當代理模型；ACM 則可以多跑幾次縮小信賴區間。")
 
 lst=prs.slides._sldIdLst; first=list(lst)[0]; prs.part.drop_rel(first.rId); lst.remove(first)
 prs.save(OUTDIR+"TACO_投毒穩健性_報告.pptx")
