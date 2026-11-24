@@ -88,7 +88,7 @@ ax.bar(x+w/2, daf, w, label='Δ AF (forgetting)', color=ORANGE)
 ax.axhline(0, color=DK, lw=.8)
 for i, s in enumerate(sig):
     if s: ax.text(x[i]-w/2, dap[i]-.05, '*', ha='center', va='top', fontsize=18, color=BLUE, fontweight='bold')
-ax.set_xticks(x); ax.set_xticklabels(names); ax.set_ylabel('Δ vs clean (F1 %)')
+ax.set_xticks(x); ax.set_xticklabels(names); ax.set_ylabel('Δ vs clean (pp)')
 ax.set_title('Kindle, clean-eval: no attack raises forgetting (AF)', fontweight='bold', color=DK)
 ax.legend(frameon=False, loc='lower left'); plt.tight_layout(); plt.savefig(OUT+'main_results.png', dpi=160); plt.close()
 
@@ -99,8 +99,8 @@ for atk, mk, col in (('TGA','o',BLUE), ('LoReTTA','s',ORANGE)):
     a1.plot(b, [sweep[atk][str(i)]['AP'] for i in b], '-'+mk, color=col, label=atk)
     a2.plot(b, [sweep[atk][str(i)]['AF(code)'] for i in b], '-'+mk, color=col, label=atk)
 a1.axhline(data['kindle_clean']['AP'], ls='--', color=GREY, label='clean'); a2.axhline(data['kindle_clean']['AF(code)'], ls='--', color=GREY, label='clean')
-a1.set_title('AP falls with budget', fontweight='bold', color=DK); a2.set_title('AF stays below clean (falls at high budget)', fontweight='bold', color=DK)
-for a, yl in ((a1, 'F1-AP (%)'), (a2, 'F1-AF (%)')):
+a1.set_title('AP falls with budget', fontweight='bold', color=DK); a2.set_title('AF stays below clean', fontweight='bold', color=DK)
+for a, yl in ((a1, 'F1-AP (%)'), (a2, 'F1-AF (pp)')):
     a.set_xlabel('budget (% of task edges)'); a.set_ylabel(yl); a.legend(frameon=False, fontsize=11)
 plt.tight_layout(); plt.savefig(OUT+'budget_sweep.png', dpi=160); plt.close()
 
@@ -117,14 +117,14 @@ def bars(ax, d, title, cols):
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4), sharey=True)
 bars(a1, data['kindle_forget'], 'Kindle (poison task 4 only)', [GREY]*5)
 bars(a2, data['acm_forget'], 'ACM (poison task 9 only)', [BLUE]*4)
-a1.set_ylabel('Δ AF vs clean (F1 pts, 95% CI)'); a1.set_ylim(-1.0, 1.0)
+a1.set_ylabel('Δ AF vs clean (pp, 95% CI)'); a1.set_ylim(-1.0, 1.0)
 plt.tight_layout(); plt.savefig(OUT+'forgetting_both.png', dpi=160); plt.close()
 
 # ---- Fig 4: paper-budget forgetting isolation, Kindle vs ACM, dAF with 95% CI ----
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4), sharey=True)
 bars(a1, data['kindle_forget_paper'], 'Kindle, paper budgets (poison task 4 only)', [GREY]*4)
 bars(a2, data['acm_forget_paper'], 'ACM, paper budgets (poison task 9 only)', [BLUE]*4)
-a1.set_ylabel('Δ AF vs clean (F1 pts, 95% CI)'); a1.set_ylim(-1.6, 1.6)
+a1.set_ylabel('Δ AF vs clean (pp, 95% CI)'); a1.set_ylim(-1.6, 1.6)
 plt.tight_layout(); plt.savefig(OUT+'paper_forgetting_both.png', dpi=160); plt.close()
 
 # ---- print for verification ----

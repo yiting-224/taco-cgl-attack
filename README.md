@@ -37,14 +37,17 @@
 | 文件 | 內容 |
 |---|---|
 | [docs/最終完整報告.md](docs/最終完整報告.md) | 完整報告 |
+| [docs/實驗紀錄.md](docs/實驗紀錄.md) | 實驗 1–5 的目的、設定、結果（含 pp 與相對變化） |
 | [docs/progress_notes.md](docs/progress_notes.md) | 各實驗的進度、困難與解決方案（第 10–18 節為實驗結果） |
 | [docs/attack_design.md](docs/attack_design.md) | 威脅模型、各攻擊的移植設計、評估方式 |
-| [results/attacks/presentation/](results/attacks/presentation/) | 簡報與講稿 |
+| [results/attacks/presentation/](results/attacks/presentation/) | 簡報與講稿：`TACO_投毒實驗報告.pptx`（依 `Graph_Mining_Checkpoint2v2.pptx` 的模板）與先前的 `TACO_投毒穩健性_報告.pptx` |
 
 簡報的圖表與數字由下列兩支腳本從 raw 結果檔產生：
 
 ```bash
-.venv-taco/bin/python scripts/make_presentation_figures.py && .venv-taco/bin/python scripts/build_presentation.py
+.venv-taco/bin/python scripts/make_presentation_figures.py && .venv-taco/bin/python scripts/plot_cgl_baselines.py
+.venv-taco/bin/python scripts/build_report_deck.py      # TACO_投毒實驗報告.pptx
+.venv-taco/bin/python scripts/build_presentation.py     # TACO_投毒穩健性_報告.pptx
 ```
 
 ## 為了讓實驗能跑而做的工程修正

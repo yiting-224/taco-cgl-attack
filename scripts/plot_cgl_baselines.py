@@ -54,7 +54,7 @@ for ax, ds in zip(axes[0], dss):
     last = 4 if ds == 'kindle' else 9
     ax.set_title(f'{"Kindle" if ds == "kindle" else ds}: poison task {last} only (paper budgets)', fontweight='bold', color='#44546A')
     ax.legend(frameon=False)
-axes[0][0].set_ylabel('Δ AF vs own clean (F1 pts, 95% CI)')
+axes[0][0].set_ylabel('Δ AF vs own clean (pp, 95% CI)')
 plt.tight_layout(); plt.savefig(OUT + 'figures/taco_vs_cgl_forgetting.png', dpi=160)
 for ds in dss:
     for lab in res[ds]:
