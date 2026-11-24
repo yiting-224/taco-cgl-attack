@@ -126,7 +126,7 @@ METRIC_NOTE = ('\n\n（指標）AP 是最終平均表現，約等於 LA 減 AF�
 
 # ---------- 1 title ----------
 s = prs.slides.add_slide(L_TITLE)
-s.shapes.title.text = 'GRAPH MINING\n實驗報告'
+s.shapes.title.text = 'Individual Meeting 1202'
 s.placeholders[1].text = '資工所 蔡宜庭 115062556'
 for ph in (s.shapes.title, s.placeholders[1]):
     for p in ph.text_frame.paragraphs:
