@@ -1,4 +1,4 @@
-"""Individual Meeting 1202 deck: the general-CGL comparison (Fine-tune, ER) only, in the style of
+"""Individual Meeting 1202 deck: the general-CGL comparison only (plus attack budgets), in the style of
 results/attacks/presentation/Graph_Mining_Checkpoint2v2.pptx (its masters, layouts, table style, 微軟正黑體,
 short titles + one-line headline + table/figure, casual first-person notes).
 Numbers come from results/attacks/cgl_baselines/summary.json (scripts/plot_cgl_baselines.py);
@@ -11,7 +11,7 @@ import copy, json
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
-from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR, MSO_AUTO_SIZE
 from pptx.enum.shapes import PP_PLACEHOLDER
 from pptx.oxml.ns import qn
 
@@ -76,13 +76,13 @@ def new_slide(title, bullets=()):
     return s
 
 
-def table(slide, rows, left, top, col_w, row_h=0.55, size=20, hsize=None):
+def table(slide, rows, left, top, col_w, row_h=0.55, size=20, hsize=None, head_h=None):
     shp = slide.shapes.add_table(len(rows), len(rows[0]), Inches(left), Inches(top),
                                  Inches(sum(col_w)), Inches(row_h * len(rows)))
     t = shp.table                                   # python-pptx default = 中等樣式 2 - 輔色 1, as in the reference
     for j, w in enumerate(col_w): t.columns[j].width = Inches(w)
     for i, row in enumerate(rows):
-        t.rows[i].height = Inches(row_h)
+        t.rows[i].height = Inches(head_h if (i == 0 and head_h) else row_h)
         for j, val in enumerate(row):
             c = t.cell(i, j); c.vertical_anchor = MSO_ANCHOR.MIDDLE
             c.margin_left = c.margin_right = Inches(0.08)
@@ -98,9 +98,11 @@ def table(slide, rows, left, top, col_w, row_h=0.55, size=20, hsize=None):
 
 
 def caption(slide, text, top, left=0.92, width=11.5, size=16):
-    tb = slide.shapes.add_textbox(Inches(left), Inches(top), Inches(width), Inches(0.45))
-    tf = tb.text_frame; tf.word_wrap = True
-    r = tf.paragraphs[0].add_run(); r.text = text; font(r, size=size, color=GREY)
+    tb = slide.shapes.add_textbox(Inches(left), Inches(top), Inches(width), Inches(0.33 * (text.count('\n') + 1)))
+    tf = tb.text_frame; tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.TOP; tf.auto_size = MSO_AUTO_SIZE.NONE
+    for k, line in enumerate(text.split('\n')):
+        p = tf.paragraphs[0] if k == 0 else tf.add_paragraph()
+        r = p.add_run(); r.text = line; font(r, size=size, color=GREY)
 
 
 def picture(slide, path, left, top, width=None, height=None):
@@ -179,6 +181,28 @@ notes(s, '這頁是這次比較的方法。TACO 是把舊任務的圖粗化之�
          'EWC、TWP 是照 CGLB 這個 benchmark 的實作移植的，SSM 照它的官方程式。'
          'TWP 用 CGLB 的預設強度，在 Kindle 上會綁得太緊、新任務學不起來，所以我另外跑了一個比較弱的 λ=100 版本。')
 
+# ---------- 3c attacks and budgets ----------
+# edge counts: undirected, self-loops excluded, from taco_official/data/*_paper_*/perturbation_log.pkl
+s = new_slide('攻擊與預算')
+table(s, [['攻擊', '論文原始預算', '怎麼改邊', 'Kindle 改動邊數', 'ACM 改動邊數'],
+          ['T-SPEAR', '被毒任務邊數的 30%', '只加邊：挑最不可能相連的點對', '加 15,036（30%）', '加 13,645（30%）'],
+          ['LoReTTA', '30% 擾動率', '依 PageRank 刪邊，再改接到別的節點（度數不變）',
+           '刪 15,036、加 15,033\n共 60%', '刪 13,645、加 13,643\n共 60%'],
+          ['TGA', '每個目標舊節點\n最多改 10 次連結', '依梯度方向加邊或刪邊',
+           '加 66,180、刪 16,590\n共 165%', '加 92,774、刪 11,751\n共 230%'],
+          ['MemFreezing', '5% 節點當受害者\n每個加 10 條邊', '只加邊：連到一直存在的 hub 節點',
+           '加 9,210（18%）', '加 13,750（30%）']],
+      0.6, 1.85, [1.75, 2.35, 3.6, 2.2, 2.2], row_h=0.85, size=15, hsize=16, head_h=0.55)
+caption(s, '只毒最後一個任務（Kindle task 4、ACM task 9）；毒化資料由獨立的代理 GCN 產生，所有方法用同一份\n'
+           '邊數為無向邊；百分比 = 相對被毒任務原本的邊數（Kindle 50,123 條、ACM 45,486 條）', 6.0, left=0.6, width=12.1, size=14)
+notes(s, '這頁是四個攻擊用的預算，都是照各自論文原本的設定，跟 Checkpoint 2 最後那組是同一份資料。'
+         'T-SPEAR 加被毒任務邊數 30% 的邊；LoReTTA 是 30% 的擾動率，先刪邊再改接，所以刪跟加各 30%；'
+         'TGA 是每個被鎖定的舊節點最多改 10 次連結；MemFreezing 是挑 5% 的節點當受害者，每個加 10 條邊。'
+         '右邊兩欄是實際改了幾條邊，百分比是相對被毒任務原本的邊數。'
+         'TGA 因為是照節點算預算，換成邊數之後比較多，Kindle 大概是原本邊數的 1.65 倍、ACM 是 2.3 倍。'
+         'MemFreezing 也是照節點算，所以兩個資料集的比例不一樣。'
+         '這些毒化資料都是用一個獨立的代理 GCN 產生的，這次所有方法都打同一份。')
+
 # ---------- 4 how to read ----------
 s = new_slide('怎麼看結果', [
     ('AF：學過的任務後來掉了多少分（越高 = 忘越多）', 0, False, 22),
@@ -201,12 +225,16 @@ ATKS = ('T-SPEAR', 'LoReTTA', 'TGA', 'MemFreeze')
 
 
 def result_table(s, R):
-    rows = [['', '沒攻擊 AF', '沒攻擊 LA', 'T-SPEAR', 'LoReTTA', 'TGA', 'MemFreezing']]
+    rows = [['方法', '沒攻擊 AF\n(F1×100)', '沒攻擊 LA\n(F1×100)',
+             *(f'{a}\nΔ AF pp（相對）' for a in ('T-SPEAR', 'LoReTTA', 'TGA', 'MemFreezing'))]]
     for m in ORDER:
         c = R[m]['clean']
         rows.append([SHOW.get(m, m), f"{c['AF(code)']:.2f}", f"{c['LA']:.2f}",
                      *(f"{pp(R[m][n]['AF(code)'])} ({rel(R[m][n]['AF(code)'], c['AF(code)'])})" for n in ATKS)])
-    table(s, rows, 0.92, 2.4, [2.15, 1.25, 1.25, 1.75, 1.75, 1.75, 1.75], row_h=0.43, size=14)
+    caption(s, '沒攻擊 AF / LA：沒被攻擊時的遺忘量 / 每個任務剛學完的分數（F1 × 100）\n'
+               '攻擊欄：被攻擊後 AF 增加幾個百分點（pp，正 = 忘更多）；括號 = 相對變化 = Δ AF ÷ 沒攻擊 AF；* = 顯著',
+            2.5, size=13)
+    table(s, rows, 0.92, 3.15, [2.15, 1.25, 1.25, 1.75, 1.75, 1.75, 1.75], row_h=0.36, size=14, hsize=13, head_h=0.6)
 
 
 gk = G['kindle']
@@ -214,24 +242,23 @@ sig_k = [m for m in ORDER[1:] if all(gk[m][n]['AF(code)']['sig'] and gk[m][n]['A
 ft = gk['Fine-tune']['TGA']; tw = gk['TWP (λ=10000)']
 s = new_slide('結果：Kindle', [('一般 CGL 幾乎都被打到忘，TACO 不會', 0, True, 24)])
 result_table(s, gk)
-caption(s, f"TWP（λ=10⁴）沒被打忘，但 LA 只有 {tw['clean']['LA']:.1f}（其他約 85）→ 綁太緊，新任務學不起來", 6.0, size=15)
-caption(s, 'Δ AF 單位 pp，括號內為相對變化｜* = 顯著｜TACO 列 = 上次同一份毒化資料的結果', 6.45, size=14)
-notes(s, '先看 Kindle。表格每一列是一個方法，後面四欄是四個攻擊造成的 Δ AF，括號裡是相對變化。'
+caption(s, f"TWP（λ=10⁴）沒被打忘，但 LA 只有 {tw['clean']['LA']:.1f}（其他約 85）→ 綁太緊，新任務學不起來\n"
+           'TACO 列 = 上次同一份毒化資料的結果', 6.33, size=13)
+notes(s, '先看 Kindle。表格每一列是一個方法。前兩欄是沒被攻擊時的 AF 和 LA，單位是 F1 乘 100；後面四欄是被攻擊後 AF 多了幾個百分點，括號裡是相對變化，正的代表忘更多。'
          f"ER、Fine-tune、SSM、EWC，還有 λ=100 的 TWP，這 {len(sig_k)} 個方法四個攻擊全部顯著，大概多忘 0.3 到 0.7 個百分點，相對約 10% 到 43%；"
          f"TGA 最明顯，Fine-tune 多了 {ft['AF(code)']['delta']:.2f}，相對 {rel(ft['AF(code)'], gk['Fine-tune']['clean']['AF(code)'])}，忘的量變成兩倍多。"
          f"而且 LA 只掉 1 個百分點左右，所以是真的忘掉，不是學不好。"
          '第一列 TACO 是上次同一份資料的結果，四個攻擊都不顯著。'
          f"唯一的例外是 CGLB 預設強度的 TWP：它也沒被打忘，但是它的 LA 只有 {tw['clean']['LA']:.1f}，其他方法都在 85 左右，"
          '代表它把參數綁得太緊，新任務根本學不起來，自然也沒什麼可以忘。把強度調到 100 讓它學得起來之後，就跟其他方法一樣被打忘了。'
-         'TACO 不一樣的地方是：它學得跟其他方法一樣好，LA 84.8，但被打了也不會忘。'
-         'TGA 的第 0 個 run 特別大，因為攻擊資料剛好用了跟 run 0 一樣的資料切分；把 run 0 拿掉，結果還是很顯著。')
+         'TACO 不一樣的地方是：它學得跟其他方法一樣好，LA 84.8，但被打了也不會忘。')
 
 ga = G['ACM']
 ew = ga['EWC']['LoReTTA']['AF(code)']
 s = new_slide('結果：ACM', [('一般 CGL 本來就忘很多，攻擊幾乎都不顯著', 0, True, 24)])
 result_table(s, ga)
-caption(s, f"唯一顯著上升：EWC＋LoReTTA {pp(ew)} pp（相對 {rel(ew, ga['EWC']['clean']['AF(code)'])}）；TACO 的兩個 * 是遺忘變少", 6.0, size=15)
-caption(s, '多數一般 CGL 沒攻擊 AF 15–22（TACO 9.4），各 run 差很大，10 runs 測不出這麼小的差別', 6.45, size=14)
+caption(s, f"唯一顯著上升：EWC＋LoReTTA {pp(ew)} pp（相對 {rel(ew, ga['EWC']['clean']['AF(code)'])}）；TACO 的兩個 * 都是遺忘變少\n"
+           '多數一般 CGL 沒攻擊 AF 15–22（TACO 9.4），各 run 差很大，10 runs 測不出這麼小的差別', 6.33, size=13)
 notes(s, 'ACM 的情況不一樣。大部分一般方法沒被攻擊就已經忘很多，AF 大概 15 到 22，TACO 只有 9.4，而且每個 run 差很多。'
          f"攻擊的效果大多只有零點幾到一個多百分點，被 run 之間的差異蓋掉了。唯一顯著上升的是 EWC 被 LoReTTA 打，多了 {ew['delta']:.2f}，相對只有 {rel(ew, ga['EWC']['clean']['AF(code)'])}。"
          'TACO 那列有兩個顯著，但都是負的，代表遺忘變少，不是攻擊成功。'
@@ -241,7 +268,7 @@ notes(s, 'ACM 的情況不一樣。大部分一般方法沒被攻擊就已經忘
 # ---------- 7 figure ----------
 s = new_slide('一張圖看結果')
 picture(s, 'results/attacks/cgl_baselines/figures/all_cgl_forgetting.png', 0.92, 1.95, width=11.5)
-caption(s, '左 Kindle、右 ACM｜Δ AF 單位 pp，誤差棒 95% CI，* = 顯著', 6.35, size=14)
+caption(s, '左 Kindle、右 ACM｜縱軸 = 被攻擊後 AF 增加幾個百分點（pp，正 = 忘更多）｜誤差棒 95% CI｜* = 顯著', 6.35, size=14)
 notes(s, '這張圖把所有方法放在一起。左邊 Kindle，藍色的 TACO 和深藍色的 TWP 預設版都貼在 0 附近，其他方法都明顯在 0 以上，TGA 特別高；'
          '右邊 ACM 的誤差棒都很長，大多跨過 0，所以不顯著。')
 

@@ -13,6 +13,15 @@
 | TGA | 每個被鎖定的舊節點最多 10 次連結修改 | 梯度符號翻邊 |
 | MemFreezing | 5% 節點為受害者，每個 10 條邊 | 集中到持續存在的 hub 節點 |
 
+實際改動邊數（無向邊、不含自環，由 `perturbation_log.pkl` 計算；百分比相對被毒任務原本邊數，Kindle task 4 = 50,123 條、ACM task 9 = 45,486 條）：
+
+| 攻擊 | Kindle | ACM |
+|---|---|---|
+| T-SPEAR | 加 15,036（30%） | 加 13,645（30%） |
+| LoReTTA | 刪 15,036、加 15,033（共 60%） | 刪 13,645、加 13,643（共 60%） |
+| TGA | 加 66,180、刪 16,590（共 165%） | 加 92,774、刪 11,751（共 230%） |
+| MemFreezing | 加 9,210（18%） | 加 13,750（30%） |
+
 **結果：兩個資料集、四個攻擊都沒有讓 AF（遺忘的直接指標）顯著上升。** 數字見
 [summary.txt](summary.txt)，圖見 [figures/paper_forgetting_both.png](figures/paper_forgetting_both.png)。
 
