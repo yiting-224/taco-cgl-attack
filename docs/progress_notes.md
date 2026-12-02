@@ -475,3 +475,35 @@ TGA 在 Fine-tune 上舊任務 F1 掉 4–8 點，AP 降幅（−5.66）主要�
 - **白箱版本未做**：原本規劃以目標 CGL 方法本身當攻擊的代理模型重新產生毒化資料，這需要修改攻擊程式，本次沒有進行，改用現有資料（轉移設定：攻擊者不知道目標方法）。這也讓三種方法吃的是同一份資料，比較公平。run 0 在倒數第二個任務之後的 checkpoint 已存在 `results/attacks/cgl_baselines/ckpt/`，之後可用於白箱版本。
 
 資料：`results/attacks/cgl_baselines/`。重現：`bash scripts/experiments/cgl_baselines_forgetting.sh kindle`（或 `ACM`），再執行 `scripts/plot_cgl_baselines.py`。
+
+## 19. 一般 CGL 對照補做：SSM、EWC、TWP（2026-12-02）
+
+延續第 18 節，用同一份各論文原始預算的毒化資料（只毒最後一個任務、乾淨評估、10 runs），再加入 TACO 論文比較過的三個 baseline。實作都在 `cgl_baselines/train_baseline.py`，協定和 TACO 相同：
+
+- **EWC**：照 CGLB `ewc_model.py`，λ = 10000（CGLB 預設）。
+- **TWP**：照 CGLB `twp_model.py`（它沿用官方 TWP 程式），λ_l = λ_t = 10000、β = 0.01（CGLB 預設）。另跑 λ_l = λ_t = 100 的版本，原因見 19.2。
+- **SSM**：照官方 QueuQ/SSM（degree-based sampler）。每任務每類 ⌈200/(任務數×類數)⌉ 個中心節點（Kindle 7、ACM 5），總數約等於 TACO / ER 的 200 個 buffer 節點；每個中心每跳平均 5 個鄰居；重放稀疏化的誘導子圖。
+
+### 19.1 結果（ΔAF，pp；括號為相對變化）
+
+| 方法 | Kindle clean AF / LA | Kindle TGA | Kindle 其他三個攻擊 | ACM |
+|---|---|---|---|---|
+| TACO | 3.14 / 84.76 | +0.28（+9%） | 都不顯著 | TGA、MemFreezing 顯著但為負（遺忘減少） |
+| SSM | 3.33 / 84.94 | +3.76\*（+113%） | +0.49\*～+0.59\* | 都不顯著 |
+| EWC | 2.92 / 84.81 | +2.83\*（+97%） | +0.30\*～+0.54\* | 只有 LoReTTA +0.41\*（+3%） |
+| TWP（λ=10000） | 0.70 / 76.38 | +0.36（+51%） | 都不顯著 | 都不顯著（clean LA 65.66） |
+| TWP（λ=100） | 1.67 / 83.56 | +4.22\*（+252%） | +0.52\*～+0.71\* | 都不顯著 |
+
+完整表格見 `results/attacks/cgl_baselines/README.md`。
+
+### 19.2 判讀
+
+- Kindle 上，重放（ER）、子圖重放（SSM）、正則化（EWC、TWP λ=100）都和 Fine-tune 一樣被打到顯著遺忘，只有 TACO 不會。TACO 的抗性不是來自 buffer、子圖重放或參數正則化，主要來自粗化合併；粗化內部是哪個機制，**尚未驗證**。
+- TWP 用 CGLB 預設強度時沒被打忘，但 clean LA 只有 76.4（其他方法約 85），是參數被綁死、新任務學不起來，不是真的抗攻擊。λ=100 時 LA 回到 83.6，就和其他方法一樣被打忘。
+- ACM 仍無法區分 TACO 和一般 CGL：一般 CGL 本身遺忘就很大，10 runs 測不出零點幾 pp 的差異。
+
+### 19.3 困難與解決方案
+
+- **TWP 預設超參數學不動新任務**：先用 1 個 run 比較 λ = 10000 / 1000 / 100 的 LA，選 λ=100 作為第二個版本，兩個版本都報告，不只挑對結論有利的那個。
+- **SSM 的 buffer 大小**：官方預設每類 100 個中心節點、不取鄰居；為了和 TACO / ER 的 200 個 buffer 公平比較，改為總數約 200 個中心，並開啟鄰居取樣（否則等同 ER）。
+- **CGLB 的 TWP 對 GCN 用的是「偽注意力」**：CGLB 的 GCN 層額外計算 edge_softmax(leaky_relu(Σ h_src·tanh(h_dst))) 當拓撲項。TACO 的 GCN 沒有這個輸出，所以另外用第一層的輸出重算，不改動 TACO 的模型。
