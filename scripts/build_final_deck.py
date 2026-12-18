@@ -301,6 +301,14 @@ notes(s, '最後做個結論。第一，四個攻擊在 Kindle 和 ACM 上，都
          '下一步是做連結預測、白箱版本，還有直接針對粗化階段的攻擊。謝謝大家。')
 
 
+# speaker notes = read-aloud script (results/attacks/presentation/Graph Mining Final Project_講稿_可直接唸.md)
+import re
+_md = open(PRES + 'Graph Mining Final Project_講稿_可直接唸.md', encoding='utf-8').read()
+_parts = re.findall(r'^## 投影片 (\d+)：[^\n]*\n\n(.*?)(?=\n## |\n---|\Z)', _md, re.S | re.M)
+assert len(_parts) == len(prs.slides), (len(_parts), len(prs.slides))
+for _n, _txt in _parts:
+    notes(prs.slides[int(_n) - 1], _txt.strip())
+
 prs.save(OUT)
 out = ['# Graph Mining Final Project — 講稿\n']
 total = 0
