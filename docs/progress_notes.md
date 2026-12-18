@@ -507,3 +507,14 @@ TGA 在 Fine-tune 上舊任務 F1 掉 4–8 點，AP 降幅（−5.66）主要�
 - **TWP 預設超參數學不動新任務**：先用 1 個 run 比較 λ = 10000 / 1000 / 100 的 LA，選 λ=100 作為第二個版本，兩個版本都報告，不只挑對結論有利的那個。
 - **SSM 的 buffer 大小**：官方預設每類 100 個中心節點、不取鄰居；為了和 TACO / ER 的 200 個 buffer 公平比較，改為總數約 200 個中心，並開啟鄰居取樣（否則等同 ER）。
 - **CGLB 的 TWP 對 GCN 用的是「偽注意力」**：CGLB 的 GCN 層額外計算 edge_softmax(leaky_relu(Σ h_src·tanh(h_dst))) 當拓撲項。TACO 的 GCN 沒有這個輸出，所以另外用第一層的輸出重算，不改動 TACO 的模型。
+
+## 20. Final project 交件（2026-12-18）
+
+- 繳交規格（課程投影片）：Research Paper 組，報告 ≤10 頁、10 分鐘影片、程式碼與 README、引用論文 PDF；12/22 23:59 截止，12/29 互評。評分重點：研究問題與動機、延伸方法設計、實驗與分析、討論與限制；影片看問題、方法、實驗比較、結構、表達。
+- 產出（`results/attacks/presentation/`）：
+  - `Graph Mining Final Project.pptx`（11 頁，繁中，樣式同 Individual Meeting 1202）與 `Graph Mining Final Project_講稿.md`（約 2,700 字，口語第一人稱，預估 9–10 分鐘）。建置：`scripts/build_final_deck.py`。
+  - `115062556_GraphMining_FinalReport_EN.docx`（英文，6 頁）。建置：`scripts/build_final_report.py`（需 python-docx）。
+- 內容主線：Base paper = TACO；延伸 = (C1) 四個攻擊移植到 CGL 快照圖節點分類、(C2) 遺忘隔離評估 + AF/LA 拆解、(C3) 同資料對照一般 CGL。數字全部來自 `results/attacks/cgl_baselines/summary.json` 與 `docs/最終完整報告.md` 的早期實驗，沒有新跑實驗。
+- 參考文獻已逐篇核對（來源：出版社頁面、Semantic Scholar、arXiv）：TDAP（KDD '23，pp. 2023–2035，doi:10.1145/3580305.3599517）、CGLB（NeurIPS 2022 D&B）、SSM（ICDM 2022，pp. 1335–1340，doi:10.1109/ICDM54844.2022.00177）、TWP（AAAI 2021，35(10):8653–8661）、EWC（PNAS 114(13):3521–3526）、ER（arXiv:1902.10486）；也補上 LoReTTA（AAAI 2026，40(10):8224–8232）與 MemFreezing（PMLR 267:12121–12160）頁碼。
+- 引用論文 PDF 放在 submission repo（Graph-Mining-Final-Project）`Final/Referenced Papers/`。缺口：SSM 只有 IEEE（付費）；TWP、EWC 是 arXiv 版（官方 AAAI 頁面有 bot 檢查、PNAS 回 403，沒有繞過），課程要求有正式版就用正式版，需使用者用學校網路自行下載。
+- 影片尚未錄製（使用者自己錄）。
